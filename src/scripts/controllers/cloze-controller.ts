@@ -105,28 +105,28 @@ export class ClozeController {
     this.jquery = jquery;
     this.isSelectCloze = this.settings.clozeType === ClozeType.Select ? true : false;
 
-    var blanks = this.repository.getBlanks();
+    const blanks = this.repository.getBlanks();
 
     if (this.isSelectCloze && this.settings.selectAlternatives === SelectAlternatives.All) {
-      for (var blank of blanks) {
-        let otherBlanks = blanks.filter(v => v !== blank);
+      for (const blank of blanks) {
+        const otherBlanks = blanks.filter(v => v !== blank);
         blank.loadChoicesFromOtherBlanks(otherBlanks);
       }
     }
 
-    var snippets = this.repository.getSnippets();
+    const snippets = this.repository.getSnippets();
     blanks.forEach(blank => BlankLoader.instance.replaceSnippets(blank, snippets));
 
     this.cloze = ClozeLoader.createCloze(this.repository.getClozeText(), blanks);
 
-    var containers = this.createAndAddContainers(root);
+    const containers = this.createAndAddContainers(root);
     containers.cloze.innerHTML = this.cloze.html;
     this.createRactiveBindings();
   }
 
   checkAll = () => {
     this.cloze.hideAllHighlights();
-    for (var blank of this.cloze.blanks) {
+    for (const blank of this.cloze.blanks) {
       if ((!blank.isCorrect) && blank.enteredText !== "")
         blank.evaluateAttempt(true, true);
     }
@@ -186,8 +186,8 @@ export class ClozeController {
       && ((this.settings.autoCheck && blank.isCorrect && !this.isSolved)
         || !this.settings.autoCheck)) {
       // move to next blank
-      var index = this.cloze.blanks.indexOf(blank);
-      var nextId;
+      let index = this.cloze.blanks.indexOf(blank);
+      let nextId;
       while (index < this.cloze.blanks.length - 1 && !nextId) {
         index++;
         if (!this.cloze.blanks[index].isCorrect)
@@ -210,7 +210,7 @@ export class ClozeController {
   }
 
   private createAndAddContainers(addTo: HTMLElement): { cloze: HTMLDivElement } {
-    var clozeContainerElement = document.createElement('div');
+    const clozeContainerElement = document.createElement('div');
     clozeContainerElement.id = 'h5p-cloze-container';
     if (this.settings.clozeType === ClozeType.Select) {
       clozeContainerElement.className = 'h5p-advanced-blanks-select-mode';
@@ -225,9 +225,10 @@ export class ClozeController {
   }
 
   private createHighlightBinding(highlight: Highlight) {
+    const template = (require('../views/highlight.ractive.html') as { default: string }).default;
     this.highlightRactives[highlight.id] = new Ractive({
       el: '#container_' + highlight.id,
-      template: require('../views/highlight.ractive.html'),
+      template: template,
       data: {
         object: highlight
       }
@@ -235,9 +236,10 @@ export class ClozeController {
   }
 
   private createBlankBinding(blank: Blank) {
-    var ractive = new Ractive({
+    const template = (require('../views/blank.ractive.html') as { default: string }).default;
+    const ractive = new Ractive({
       el: '#container_' + blank.id,
-      template: require('../views/blank.ractive.html'),
+      template: template,
       data: {
         isSelectCloze: this.isSelectCloze,
         blank: blank
@@ -259,11 +261,11 @@ export class ClozeController {
   }
 
   private createRactiveBindings() {
-    for (var highlight of this.cloze.highlights) {
+    for (const highlight of this.cloze.highlights) {
       this.createHighlightBinding(highlight);
     }
 
-    for (var blank of this.cloze.blanks) {
+    for (const blank of this.cloze.blanks) {
       this.createBlankBinding(blank);
     }
   }
@@ -273,13 +275,13 @@ export class ClozeController {
    * was changed
    */
   private refreshCloze() {
-    for (var highlight of this.cloze.highlights) {
-      var highlightRactive = this.highlightRactives[highlight.id];
+    for (const highlight of this.cloze.highlights) {
+      const highlightRactive = this.highlightRactives[highlight.id];
       highlightRactive.set("object", highlight);
     }
 
-    for (var blank of this.cloze.blanks) {
-      var blankRactive = this.blankRactives[blank.id];
+    for (const blank of this.cloze.blanks) {
+      const blankRactive = this.blankRactives[blank.id];
       blankRactive.set("blank", blank);
     }
   }
@@ -312,8 +314,8 @@ export class ClozeController {
   public getCorrectAnswerList(): string[][] {
     if (!this.cloze || this.cloze.blanks.length === 0)
       return [[]];
-    let result = [];
-    for (var blank of this.cloze.blanks) {
+    const result = [];
+    for (const blank of this.cloze.blanks) {
       result.push(blank.getCorrectAnswers());
     }
 

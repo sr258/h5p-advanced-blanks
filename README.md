@@ -27,12 +27,8 @@ Build project with debug info:
 npm run build
 ```
 
-Build project in production mode:
-```bash
-npm run build:prod
-```
+Watch project with debug info:
 
-Copy all relevant files to ``dist`` directory
 ```bash
-npm run dist
+npm run watch
 ```

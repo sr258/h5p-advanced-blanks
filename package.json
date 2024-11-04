@@ -5,9 +5,9 @@
   "private": true,
   "scripts": {
     "test": "npx ava",
-    "build": "cross-env NODE_ENV='development' webpack --mode=development && cp node_modules/ractive/ractive.min.js ./dist",
-    "build:prod": "cross-env NODE_ENV='production' webpack --mode=production && cp node_modules/ractive/ractive.min.js ./dist",
-    "watch": "webpack --watch"
+    "lint": "eslint",
+    "build": "cross-env NODE_ENV='production' webpack --mode=production",
+    "watch": "webpack --watch --mode=development"
   },
   "repository": {
     "type": "git",
@@ -20,30 +20,49 @@
   "author": "Joubel",
   "license": "MIT",
   "devDependencies": {
-    "@types/diff": "^5.0.0",
-    "@types/jquery": "^3.5.5",
+    "@babel/cli": "^7.25.9",
+    "@babel/core": "^7.26.0",
+    "@babel/plugin-transform-runtime": "^7.25.9",
+    "@babel/preset-env": "^7.26.0",
+    "@babel/register": "^7.25.9",
+    "@eslint/js": "^9.14.0",
+    "@types/diff": "^6.0.0",
+    "@types/jquery": "^3.5.32",
     "@types/ractive": "^0.7.27",
-    "autoprefixer": "^9.6.1",
-    "ava": "^3.15.0",
-    "babel-cli": "^6.26.0",
-    "babel-core": "^6.26.3",
-    "babel-loader": "^8.0.6",
+    "@typescript-eslint/eslint-plugin": "^8.12.2",
+    "@typescript-eslint/parser": "^8.12.2",
+    "autoprefixer": "^10.4.20",
+    "ava": "^6.2.0",
+    "babel-loader": "^9.2.1",
     "babel-plugin-transform-object-assign": "^6.22.0",
-    "babel-preset-latest": "^6.24.1",
+    "babel-preset-env": "^0.0.0",
+    "copy-webpack-plugin": "^12.0.2",
     "cross-env": "^7.0.3",
-    "css-loader": "^3.2.0",
-    "diff": "^5.0.0",
-    "html-loader": "^0.5.5",
-    "postcss": "^7.0.36",
-    "postcss-loader": "^3.0.0",
-    "style-loader": "^1.0.0",
-    "ts-lint": "^4.5.1",
-    "ts-loader": "^6.0.4",
-    "typescript": "^3.6.2",
-    "webpack": "^4.39.3",
-    "webpack-cli": "^3.3.8"
+    "css-loader": "^7.1.2",
+    "diff": "^7.0.0",
+    "eslint": "^9.14.0",
+    "globals": "^15.11.0",
+    "html-loader": "^5.1.0",
+    "postcss": "^8.4.47",
+    "postcss-loader": "^8.1.1",
+    "shx": "^0.3.4",
+    "style-loader": "^4.0.0",
+    "ts-loader": "^9.5.1",
+    "typescript": "^5.6.3",
+    "typescript-eslint": "^8.12.2",
+    "webpack": "^5.96.1",
+    "webpack-cli": "^5.1.4"
   },
   "dependencies": {
-    "ractive": "^0.8.14"
+    "@babel/runtime": "^7.26.0",
+    "babel-runtime": "^6.26.0",
+    "core-js": "^3.39.0",
+    "ractive": "^1.4.4"
+  },
+  "resolutions": {
+    "babel-core": "^7.0.0"
+  },
+  "overrides": {
+    "glob": "^9.0.0"
   }
 }
