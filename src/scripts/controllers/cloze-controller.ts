@@ -225,9 +225,10 @@ export class ClozeController {
   }
 
   private createHighlightBinding(highlight: Highlight) {
+    var template = (require('../views/highlight.ractive.html') as { default: string }).default;
     this.highlightRactives[highlight.id] = new Ractive({
       el: '#container_' + highlight.id,
-      template: require('../views/highlight.ractive.html'),
+      template: template,
       data: {
         object: highlight
       }
@@ -235,9 +236,10 @@ export class ClozeController {
   }
 
   private createBlankBinding(blank: Blank) {
+    var template = (require('../views/blank.ractive.html') as { default: string }).default;
     var ractive = new Ractive({
       el: '#container_' + blank.id,
-      template: require('../views/blank.ractive.html'),
+      template: template,
       data: {
         isSelectCloze: this.isSelectCloze,
         blank: blank
