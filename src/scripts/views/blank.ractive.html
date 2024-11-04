@@ -1,4 +1,4 @@
-<span id="container{{id}}" class="blank {{#blank.hasPendingFeedback}}has-pending-feedback{{/if}} {{#blank.hasHint}}has-tip{{/if}} {{#blank.isCorrect}}correct{{/if}} {{#blank.isError}}error{{/if}} {{#blank.isRetry}}retry{{/if}} {{#blank.isShowingSolution}}showing-solution{{/if}}">
+<span id="container{{id}}" class="blank {{#blank.hasPendingFeedback}}has-pending-feedback{{/blank.hasPendingFeedback}} {{#blank.hasHint}}has-tip{{/blank.hasHint}} {{#blank.isCorrect}}correct{{/blank.isCorrect}} {{#blank.isError}}error{{/blank.isError}} {{#blank.isRetry}}retry{{/blank.isRetry}} {{#blank.isShowingSolution}}showing-solution{{/blank.isShowingSolution}}">
   {{#unless isSelectCloze}}
     <span class="h5p-input-wrapper">
       <input id="{{blank.id}}" type="text" value="{{blank.enteredText}}" 
@@ -17,7 +17,7 @@
             <span class="joubel-tip-container" title="Tip" aria-label="Tip" aria-expanded="true" role="button" tabindex="0"><span class="joubel-icon-tip-normal "><span class="h5p-icon-shadow"></span><span class="h5p-icon-speech-bubble"></span><span class="h5p-icon-info"></span></span></span>
           </button>
         </span>
-        {{/if}}
+        {{/blank.hasHint}}
     </span>    
   {{/unless}}
   {{#if isSelectCloze}}
@@ -42,7 +42,7 @@
             <span class="joubel-tip-container" title="Tip" aria-label="Tip" aria-expanded="true" role="button" tabindex="0"><span class="joubel-icon-tip-normal "><span class="h5p-icon-shadow"></span><span class="h5p-icon-speech-bubble"></span><span class="h5p-icon-info"></span></span></span>
           </button>
         </span>
-      {{/if}}     
+      {{/blank.hasHint}}
     </span>
   {{/if}}
 </span>
