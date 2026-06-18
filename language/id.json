@@ -1,0 +1,291 @@
+{
+  "semantics": [
+    {
+      "label": "Media",
+      "fields": [
+        {
+          "label": "Jenis",
+          "description": "Media opsional untuk ditampilkan di atas pertanyaan."
+        },
+        {
+          "label": "Nonaktifkan zoom gambar untuk gambar pertanyaan"
+        }
+      ]
+    },
+    {
+      "label": "Konten kosong",
+      "fields": [
+        {
+          "label": "Deskripsi tugas",
+          "default": "Isi kata hilang.",
+          "description": "Panduan memberitahu pengguna cara mengisi bagian kosong."
+        },
+        {
+          "label": "Teks dengan kosong",
+          "important": {
+            "description": "<ul><li>Kosong harus ditandai dengan __________ (tiga atau lebih garis bawah).</li><li>Jangan letakkan solusi di dalam teks.</li></ul>"
+          },
+          "description": ""
+        },
+        {
+          "label": "Kosong digunakan dalam teks",
+          "entity": "kosong",
+          "widgets": [
+            {
+              "label": "Bawaan"
+            }
+          ],
+          "field": {
+            "label": "Kosong",
+            "fields": [
+              {
+                "label": "Jawaban benar",
+                "description": "Anda dapat memisahkan jawaban alternatif dengan garis miring (/)."
+              },
+              {
+                "label": "Petunjuk"
+              },
+              {
+                "label": "Jawaban salah",
+                "entity": "jawaban salah",
+                "field": {
+                  "label": "Jawaban salah",
+                  "description": "Anda dapat memisahkan jawaban alternatif dengan garis miring (/).",
+                  "fields": [
+                    {
+                      "label": "Teks jawaban salah"
+                    },
+                    {
+                      "label": "Umpan balik",
+                      "description": "Umpan balik harus membantu pengguna menemukan jawaban yang benar dan idealnya disesuaikan dengan jawaban yang dimasukkan oleh pengguna."
+                    },
+                    {
+                      "label": "Tampilkan sorotan dalam teks saat umpan balik ditampilkan",
+                      "description": "Letakkan !! sebelum dan sesudah sepotong teks untuk menandainya sebagai sorotan. (cth. Ini adalah !!sorotan!!)"
+                    },
+                    {
+                      "label": "Posisi sorotan relatif terhadap kosong:",
+                      "options": [
+                        {
+                          "label": "- 1 (tepat sebelum kosong)"
+                        },
+                        {
+                          "label": "- 2 (dua sorotan sebelum kosong)"
+                        },
+                        {
+                          "label": "- 3 (tiga sorotan sebelum kosong)"
+                        },
+                        {
+                          "label": "+ 1 (tepat setelah kosong)"
+                        },
+                        {
+                          "label": "+ 2 (dua sorotan setelah kosong)"
+                        },
+                        {
+                          "label": "+ 3 (tiga sorotan setelah kosong)"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "label": "Cuplikan",
+      "fields": [
+        {
+          "label": "Daftar cuplikan",
+          "description": "Cuplikan adalah teks yang dapat digunakan kembali dalam teks umpan balik dengan memasukkan @snippetname ke dalam teks.",
+          "entity": "cuplikan",
+          "field": {
+            "label": "Cuplikan",
+            "fields": [
+              {
+                "label": "Nama",
+                "description": "Anda hanya dapat menggunakan huruf dan angka untuk nama cuplikan."
+              },
+              {
+                "label": "Teks"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "label": "Umpan Balik Keseluruhan",
+      "fields": [
+        {
+          "widgets": [
+            {
+              "label": "Bawaan"
+            }
+          ],
+          "label": "Definisikan umpan balik khusus untuk setiap rentang skor",
+          "description": "Klik tombol \"Tambahkan rentang\" untuk menambahkan rentang sebanyak Anda butuhkan. Contoh: 0-20% Skor buruk, 21-91% Skor rata-rata, 91-100% Skor bagus!",
+          "entity": "rentang",
+          "field": {
+            "fields": [
+              {
+                "label": "Rentang Skor"
+              },
+              {},
+              {
+                "label": "Umpan balik untuk rentang skor ditentukan",
+                "placeholder": "Isi umpan balik"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "label": "Pengaturan perilaku",
+      "description": "Pengaturan ini memungkinkan Anda untuk mengontrol bagaimana tugas berperilaku.",
+      "fields": [
+        {
+          "label": "Mode jawaban",
+          "description": "Mengindikasikan cara pengguna memberikan jawaban.",
+          "options": [
+            {
+              "label": "Pengguna memilih dari opsi."
+            },
+            {
+              "label": "Pengguna mengetik jawaban."
+            }
+          ]
+        },
+        {
+          "label": "Alternatif ditawarkan untuk pemilihan",
+          "options": [
+            {
+              "label": "Jawaban salah dimasukkan untuk kosong"
+            },
+            {
+              "label": "Jawaban benar dari semua kosong lainnya"
+            }
+          ]
+        },
+        {
+          "label": "Jumlah maksimum alternatif lain ditawarkan untuk pemilihan",
+          "description": "Masukkan 0 untuk tidak terbatas."
+        },
+        {
+          "label": "Perilaku ketika pengguna melakukan galat ejaan",
+          "options": [
+            {
+              "label": "Terima sebagai jawaban benar"
+            },
+            {
+              "label": "Tegur pengguna tentang galat"
+            },
+            {
+              "label": "Anggap sebagai kesalahan biasa"
+            }
+          ]
+        },
+        {
+          "label": "Sensitif huruf besar/kecil",
+          "description": "Jika diaktifkan, huruf besar/kecil yang berbeda dari solusi dianggap sebagai galat."
+        },
+        {
+          "label": "Periksa jawaban otomatis setelah masukan"
+        },
+        {
+          "label": "Aktifkan tombol \"Tampilkan solusi\""
+        },
+        {
+          "label": "Perlukan semua kolom dijawab sebelum solusi dapat dilihat"
+        },
+        {
+          "label": "Aktifkan \"Coba lagi\""
+        },
+        {
+          "label": "Aktifkan tombol \"Periksa\""
+        },
+        {
+          "label": "Tampilkan dialog konfirmasi saat \"Periksa\"",
+          "description": "Opsi ini tidak kompatibel dengan opsi \"Periksa jawaban otomatis setelah masukan\""
+        },
+        {
+          "label": "Tampilkan dialog konfirmasi saat \"Coba lagi\""
+        }
+      ]
+    },
+    {
+      "label": "Teks untuk tombol \"Tampilkan solusi\"",
+      "default": "Tampilkan solusi"
+    },
+    {
+      "label": "Teks untuk tombol \"Coba lagi\"",
+      "default": "Coba lagi"
+    },
+    {
+      "label": "Teks untuk tombol \"Periksa\"",
+      "default": "Periksa"
+    },
+    {
+      "label": "Teks untuk pesan \"Tidak diisi\"",
+      "default": "Harap isi semua kolom untuk melihat solusi"
+    },
+    {
+      "label": "Label ikon petunjuk",
+      "default": "Petunjuk"
+    },
+    {
+      "label": "Peringatan galat ejaan",
+      "description": "Ini adalah pesan yang ditampilkan kepada pengguna ketika mereka membuat galat ejaan. Masukkan @mistake untuk menunjukkan apa yang salah.",
+      "default": "Periksa ejaan Anda: @mistake"
+    },
+    {
+      "label": "Dialog konfirmasi periksa",
+      "fields": [
+        {
+          "label": "Teks header",
+          "default": "Selesai?"
+        },
+        {
+          "label": "Teks isi",
+          "default": "Apakah Anda yakin ingin selesai?"
+        },
+        {
+          "label": "Label tombol batal",
+          "default": "Batal"
+        },
+        {
+          "label": "Label tombol konfirmasi",
+          "default": "Selesai"
+        }
+      ]
+    },
+    {
+      "label": "Dialog konfirmasi coba lagi",
+      "fields": [
+        {
+          "label": "Teks header",
+          "default": "Coba lagi?"
+        },
+        {
+          "label": "Teks isi",
+          "default": "Apakah Anda yakin ingin mencoba lagi?"
+        },
+        {
+          "label": "Label tombol batal",
+          "default": "Batal"
+        },
+        {
+          "label": "Label tombol konfirmasi",
+          "default": "Konfirmasikan"
+        }
+      ]
+    },
+    {
+      "label": "Representasi tekstual dari bilah skor untuk mereka yang menggunakan pembaca layar",
+      "default": "Anda mendapatkan :num dari :total poin"
+    }
+  ]
+}
