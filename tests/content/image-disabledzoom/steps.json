@@ -1,0 +1,15 @@
+{
+    "shows": "An image that can't be zoomed",
+    "format": "1.0",
+    "steps": [
+        {
+            "answer": [
+                "Correct 1",
+                "Correct 2",
+                "Correct 3",
+                "Correct 4"
+            ]
+        },
+        "check"
+    ]
+}

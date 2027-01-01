@@ -4,7 +4,7 @@ import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { baseSnapshots } from './history.ts';
-import { checkRequirements, ranTests } from './requirements.ts';
+import { checkRequirements, listedTests, ranTests } from './requirements.ts';
 
 const root = path.resolve(import.meta.dirname, '../../..');
 const files = {
@@ -13,7 +13,7 @@ const files = {
 };
 
 /** Runs the tests, because only a run knows the expanded titles and what was skipped. */
-function testNames(): string[] {
+function unitTests(): string[] {
     const folder = mkdtempSync(path.join(tmpdir(), 'requirements-'));
     const report = path.join(folder, 'report.json');
     try {
@@ -39,11 +39,21 @@ function testNames(): string[] {
     }
 }
 
+/** End-to-end tests are only listed, because running them takes a while and "npm run e2e" does it. */
+function endToEndTests(): string[] {
+    const list = execFileSync(
+        'npx',
+        ['--no', '--', 'playwright', 'test', '--list', '--reporter=json'],
+        { cwd: root, encoding: 'utf-8', maxBuffer: 2 ** 26 }
+    );
+    return listedTests(JSON.parse(list).suites);
+}
+
 const bases = baseSnapshots(root, files);
 const errors = checkRequirements({
     requirements: readFileSync(path.join(root, files.requirements), 'utf-8'),
     untested: readFileSync(path.join(root, files.untested), 'utf-8'),
-    testNames: testNames(),
+    testNames: [...unitTests(), ...endToEndTests()],
     bases
 });
 

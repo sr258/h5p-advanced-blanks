@@ -1,0 +1,25 @@
+{
+    "shows": "At most two options from the answers of all blanks",
+    "format": "1.0",
+    "randomOptions": true,
+    "steps": [
+        {
+            "answer": [
+                "Correct 1",
+                "Correct 2",
+                "Correct 3",
+                null
+            ]
+        },
+        "check",
+        {
+            "answer": [
+                null,
+                null,
+                null,
+                "Correct 4"
+            ]
+        },
+        "check"
+    ]
+}

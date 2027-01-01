@@ -1,0 +1,30 @@
+{
+    "shows": "Options are the wrong answers of the same blank",
+    "format": "1.0",
+    "steps": [
+        {
+            "answer": [
+                "Correct 1",
+                "Incorrect 2-1",
+                "Incorrect 3",
+                null
+            ]
+        },
+        "check",
+        {
+            "open": 1
+        },
+        {
+            "open": 2
+        },
+        {
+            "answer": [
+                null,
+                "Correct 2"
+            ]
+        },
+        "check",
+        "solution",
+        "retry"
+    ]
+}

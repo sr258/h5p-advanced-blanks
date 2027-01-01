@@ -1,0 +1,36 @@
+{
+    "shows": "Enter moves on to the next blank",
+    "format": "1.1",
+    "steps": [
+        {
+            "answer": [
+                null,
+                "two"
+            ]
+        },
+        "check",
+        {
+            "answer": [
+                "x"
+            ]
+        },
+        {
+            "enter": 0
+        },
+        {
+            "enter": 2
+        },
+        "retry",
+        {
+            "answer": [
+                "x"
+            ]
+        },
+        {
+            "enter": 0
+        },
+        {
+            "enter": 2
+        }
+    ]
+}

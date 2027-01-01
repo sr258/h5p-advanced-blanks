@@ -1,0 +1,1357 @@
+{
+ "exercise": {
+  "task": "<p>Fill in the missing words.</p>\n",
+  "text": "<div class=\"h5p-advanced-blanks\"><div class=\"h5p-advanced-blanks-type-mode\"><p><span><span>Yesterday</span></span> she <span><span>often</span></span> <span>[0]</span> home <span><span>early</span></span>.</p>\n<p>He <span>[1]</span> <span><span>now</span></span> or <span>[2]</span>.</p>\n</div></div>"
+ },
+ "moments": [
+  {
+   "after": "start",
+   "score": 0,
+   "maxScore": 3,
+   "answerGiven": false,
+   "blanks": [
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [
+    "Check"
+   ],
+   "overallFeedback": null,
+   "scoreBar": null,
+   "dialog": null,
+   "focus": null,
+   "savedState": [
+    "",
+    "",
+    ""
+   ],
+   "answered": []
+  },
+  {
+   "after": {
+    "answer": [
+     "goes",
+     "went",
+     "stay"
+    ]
+   },
+   "score": 0,
+   "maxScore": 3,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "goes",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "went",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "stay",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [
+    "Check"
+   ],
+   "overallFeedback": null,
+   "scoreBar": null,
+   "dialog": null,
+   "focus": null,
+   "savedState": [
+    "goes",
+    "went",
+    "stay"
+   ],
+   "answered": []
+  },
+  {
+   "after": "check",
+   "score": 0,
+   "maxScore": 3,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "goes",
+     "mark": "wrong",
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "went",
+     "mark": "wrong",
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "stay",
+     "mark": "wrong",
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [
+    "Show solution",
+    "Retry"
+   ],
+   "overallFeedback": "Feedback",
+   "scoreBar": "You got 0 out of 3 points 0/3",
+   "dialog": null,
+   "focus": "Show solution",
+   "savedState": [
+    "goes",
+    "went",
+    "stay"
+   ],
+   "answered": [
+    {
+     "result": {
+      "score": {
+       "min": 0,
+       "max": 3,
+       "raw": 0,
+       "scaled": 0
+      },
+      "completion": true,
+      "response": "goes[,]went[,]stay"
+     },
+     "definition": {
+      "extensions": {
+       "https://h5p.org/x-api/case-sensitivity": false,
+       "https://h5p.org/x-api/alternatives": [
+        [
+         "went"
+        ],
+        [
+         "goes"
+        ],
+        [
+         "stays"
+        ]
+       ]
+      },
+      "name": {
+       "en-US": "Harness"
+      },
+      "description": {
+       "en-US": "<p><p>Fill in the missing words.</p>\n</p><p>!!Yesterday!! she !!often!! __________ home !!early!!.</p>\n<p>He __________ !!now!! or __________.</p>\n"
+      },
+      "type": "http://adlnet.gov/expapi/activities/cmi.interaction",
+      "interactionType": "fill-in",
+      "correctResponsesPattern": [
+       "{case_matters=false}went[,]goes[,]stays"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "after": {
+    "focus": 0
+   },
+   "score": 0,
+   "maxScore": 3,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "goes",
+     "mark": "wrong",
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "went",
+     "mark": "wrong",
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "stay",
+     "mark": "wrong",
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": "Look at the time.",
+   "highlighted": [
+    "Yesterday"
+   ],
+   "buttons": [
+    "Show solution",
+    "Retry"
+   ],
+   "overallFeedback": "Feedback",
+   "scoreBar": "You got 0 out of 3 points 0/3",
+   "dialog": null,
+   "focus": 0,
+   "savedState": [
+    "goes",
+    "went",
+    "stay"
+   ],
+   "answered": []
+  },
+  {
+   "after": {
+    "open": 0
+   },
+   "notPossible": true
+  },
+  {
+   "after": {
+    "focus": 1
+   },
+   "score": 0,
+   "maxScore": 3,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "goes",
+     "mark": "wrong",
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "went",
+     "mark": "wrong",
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "stay",
+     "mark": "wrong",
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": "Third after.",
+   "highlighted": [
+    "Yesterday"
+   ],
+   "buttons": [
+    "Show solution",
+    "Retry"
+   ],
+   "overallFeedback": "Feedback",
+   "scoreBar": "You got 0 out of 3 points 0/3",
+   "dialog": null,
+   "focus": 1,
+   "savedState": [
+    "goes",
+    "went",
+    "stay"
+   ],
+   "answered": []
+  },
+  {
+   "after": {
+    "open": 1
+   },
+   "notPossible": true
+  },
+  {
+   "after": {
+    "focus": 2
+   },
+   "score": 0,
+   "maxScore": 3,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "goes",
+     "mark": "wrong",
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "went",
+     "mark": "wrong",
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "stay",
+     "mark": "wrong",
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": "Nothing follows.",
+   "highlighted": [
+    "Yesterday"
+   ],
+   "buttons": [
+    "Show solution",
+    "Retry"
+   ],
+   "overallFeedback": "Feedback",
+   "scoreBar": "You got 0 out of 3 points 0/3",
+   "dialog": null,
+   "focus": 2,
+   "savedState": [
+    "goes",
+    "went",
+    "stay"
+   ],
+   "answered": []
+  },
+  {
+   "after": {
+    "open": 2
+   },
+   "notPossible": true
+  },
+  {
+   "after": {
+    "answer": [
+     "go",
+     "go"
+    ]
+   },
+   "score": 0,
+   "maxScore": 3,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "go",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "go",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "stay",
+     "mark": "wrong",
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": null,
+   "highlighted": [
+    "Yesterday"
+   ],
+   "buttons": [
+    "Check"
+   ],
+   "overallFeedback": "Feedback",
+   "scoreBar": "You got 0 out of 3 points 0/3",
+   "dialog": null,
+   "focus": null,
+   "savedState": [
+    "go",
+    "go",
+    "stay"
+   ],
+   "answered": []
+  },
+  {
+   "after": "check",
+   "score": 0,
+   "maxScore": 3,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "go",
+     "mark": "wrong",
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "go",
+     "mark": "wrong",
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "stay",
+     "mark": "wrong",
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [
+    "Show solution",
+    "Retry"
+   ],
+   "overallFeedback": "Feedback",
+   "scoreBar": "You got 0 out of 3 points 0/3",
+   "dialog": null,
+   "focus": "Show solution",
+   "savedState": [
+    "go",
+    "go",
+    "stay"
+   ],
+   "answered": [
+    {
+     "result": {
+      "score": {
+       "min": 0,
+       "max": 3,
+       "raw": 0,
+       "scaled": 0
+      },
+      "completion": true,
+      "response": "go[,]go[,]stay"
+     },
+     "definition": {
+      "extensions": {
+       "https://h5p.org/x-api/case-sensitivity": false,
+       "https://h5p.org/x-api/alternatives": [
+        [
+         "went"
+        ],
+        [
+         "goes"
+        ],
+        [
+         "stays"
+        ]
+       ]
+      },
+      "name": {
+       "en-US": "Harness"
+      },
+      "description": {
+       "en-US": "<p><p>Fill in the missing words.</p>\n</p><p>!!Yesterday!! she !!often!! __________ home !!early!!.</p>\n<p>He __________ !!now!! or __________.</p>\n"
+      },
+      "type": "http://adlnet.gov/expapi/activities/cmi.interaction",
+      "interactionType": "fill-in",
+      "correctResponsesPattern": [
+       "{case_matters=false}went[,]goes[,]stays"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "after": {
+    "focus": 0
+   },
+   "score": 0,
+   "maxScore": 3,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "go",
+     "mark": "wrong",
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "go",
+     "mark": "wrong",
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "stay",
+     "mark": "wrong",
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": "Look at the word before.",
+   "highlighted": [
+    "often"
+   ],
+   "buttons": [
+    "Show solution",
+    "Retry"
+   ],
+   "overallFeedback": "Feedback",
+   "scoreBar": "You got 0 out of 3 points 0/3",
+   "dialog": null,
+   "focus": 0,
+   "savedState": [
+    "go",
+    "go",
+    "stay"
+   ],
+   "answered": []
+  },
+  {
+   "after": {
+    "open": 0
+   },
+   "notPossible": true
+  },
+  {
+   "after": {
+    "focus": 1
+   },
+   "score": 0,
+   "maxScore": 3,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "go",
+     "mark": "wrong",
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "go",
+     "mark": "wrong",
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "stay",
+     "mark": "wrong",
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": "Second before.",
+   "highlighted": [
+    "often"
+   ],
+   "buttons": [
+    "Show solution",
+    "Retry"
+   ],
+   "overallFeedback": "Feedback",
+   "scoreBar": "You got 0 out of 3 points 0/3",
+   "dialog": null,
+   "focus": 1,
+   "savedState": [
+    "go",
+    "go",
+    "stay"
+   ],
+   "answered": []
+  },
+  {
+   "after": {
+    "open": 1
+   },
+   "notPossible": true
+  },
+  {
+   "after": {
+    "escape": 1
+   },
+   "score": 0,
+   "maxScore": 3,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "go",
+     "mark": "wrong",
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "go",
+     "mark": "wrong",
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "stay",
+     "mark": "wrong",
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": null,
+   "highlighted": [
+    "often"
+   ],
+   "buttons": [
+    "Show solution",
+    "Retry"
+   ],
+   "overallFeedback": "Feedback",
+   "scoreBar": "You got 0 out of 3 points 0/3",
+   "dialog": null,
+   "focus": 1,
+   "savedState": [
+    "go",
+    "go",
+    "stay"
+   ],
+   "answered": []
+  },
+  {
+   "after": {
+    "answer": [
+     "gone"
+    ]
+   },
+   "score": 0,
+   "maxScore": 3,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "gone",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "go",
+     "mark": "wrong",
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "stay",
+     "mark": "wrong",
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": null,
+   "highlighted": [
+    "often"
+   ],
+   "buttons": [
+    "Check"
+   ],
+   "overallFeedback": "Feedback",
+   "scoreBar": "You got 0 out of 3 points 0/3",
+   "dialog": null,
+   "focus": null,
+   "savedState": [
+    "gone",
+    "go",
+    "stay"
+   ],
+   "answered": []
+  },
+  {
+   "after": "check",
+   "score": 0,
+   "maxScore": 3,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "gone",
+     "mark": "wrong",
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "go",
+     "mark": "wrong",
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "stay",
+     "mark": "wrong",
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [
+    "Show solution",
+    "Retry"
+   ],
+   "overallFeedback": "Feedback",
+   "scoreBar": "You got 0 out of 3 points 0/3",
+   "dialog": null,
+   "focus": "Show solution",
+   "savedState": [
+    "gone",
+    "go",
+    "stay"
+   ],
+   "answered": [
+    {
+     "result": {
+      "score": {
+       "min": 0,
+       "max": 3,
+       "raw": 0,
+       "scaled": 0
+      },
+      "completion": true,
+      "response": "gone[,]go[,]stay"
+     },
+     "definition": {
+      "extensions": {
+       "https://h5p.org/x-api/case-sensitivity": false,
+       "https://h5p.org/x-api/alternatives": [
+        [
+         "went"
+        ],
+        [
+         "goes"
+        ],
+        [
+         "stays"
+        ]
+       ]
+      },
+      "name": {
+       "en-US": "Harness"
+      },
+      "description": {
+       "en-US": "<p><p>Fill in the missing words.</p>\n</p><p>!!Yesterday!! she !!often!! __________ home !!early!!.</p>\n<p>He __________ !!now!! or __________.</p>\n"
+      },
+      "type": "http://adlnet.gov/expapi/activities/cmi.interaction",
+      "interactionType": "fill-in",
+      "correctResponsesPattern": [
+       "{case_matters=false}went[,]goes[,]stays"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "after": {
+    "focus": 0
+   },
+   "score": 0,
+   "maxScore": 3,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "gone",
+     "mark": "wrong",
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "go",
+     "mark": "wrong",
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "stay",
+     "mark": "wrong",
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": "Look after the blank.",
+   "highlighted": [
+    "early"
+   ],
+   "buttons": [
+    "Show solution",
+    "Retry"
+   ],
+   "overallFeedback": "Feedback",
+   "scoreBar": "You got 0 out of 3 points 0/3",
+   "dialog": null,
+   "focus": 0,
+   "savedState": [
+    "gone",
+    "go",
+    "stay"
+   ],
+   "answered": []
+  },
+  {
+   "after": {
+    "open": 0
+   },
+   "notPossible": true
+  },
+  {
+   "after": "retry",
+   "score": 0,
+   "maxScore": 3,
+   "answerGiven": false,
+   "blanks": [
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [
+    "Check"
+   ],
+   "overallFeedback": null,
+   "scoreBar": null,
+   "dialog": null,
+   "focus": "Check",
+   "savedState": [
+    "",
+    "",
+    ""
+   ],
+   "answered": []
+  },
+  {
+   "after": {
+    "answer": [
+     "go",
+     "go",
+     "stay"
+    ]
+   },
+   "score": 0,
+   "maxScore": 3,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "go",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "go",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "stay",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [
+    "Check"
+   ],
+   "overallFeedback": null,
+   "scoreBar": null,
+   "dialog": null,
+   "focus": null,
+   "savedState": [
+    "go",
+    "go",
+    "stay"
+   ],
+   "answered": []
+  },
+  {
+   "after": "check",
+   "score": 0,
+   "maxScore": 3,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "go",
+     "mark": "wrong",
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "go",
+     "mark": "wrong",
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "stay",
+     "mark": "wrong",
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [
+    "Show solution",
+    "Retry"
+   ],
+   "overallFeedback": "Feedback",
+   "scoreBar": "You got 0 out of 3 points 0/3",
+   "dialog": null,
+   "focus": "Show solution",
+   "savedState": [
+    "go",
+    "go",
+    "stay"
+   ],
+   "answered": [
+    {
+     "result": {
+      "score": {
+       "min": 0,
+       "max": 3,
+       "raw": 0,
+       "scaled": 0
+      },
+      "completion": true,
+      "response": "go[,]go[,]stay"
+     },
+     "definition": {
+      "extensions": {
+       "https://h5p.org/x-api/case-sensitivity": false,
+       "https://h5p.org/x-api/alternatives": [
+        [
+         "went"
+        ],
+        [
+         "goes"
+        ],
+        [
+         "stays"
+        ]
+       ]
+      },
+      "name": {
+       "en-US": "Harness"
+      },
+      "description": {
+       "en-US": "<p><p>Fill in the missing words.</p>\n</p><p>!!Yesterday!! she !!often!! __________ home !!early!!.</p>\n<p>He __________ !!now!! or __________.</p>\n"
+      },
+      "type": "http://adlnet.gov/expapi/activities/cmi.interaction",
+      "interactionType": "fill-in",
+      "correctResponsesPattern": [
+       "{case_matters=false}went[,]goes[,]stays"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "after": {
+    "focus": 0
+   },
+   "score": 0,
+   "maxScore": 3,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "go",
+     "mark": "wrong",
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "go",
+     "mark": "wrong",
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "stay",
+     "mark": "wrong",
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": "Look at the word before.",
+   "highlighted": [
+    "often"
+   ],
+   "buttons": [
+    "Show solution",
+    "Retry"
+   ],
+   "overallFeedback": "Feedback",
+   "scoreBar": "You got 0 out of 3 points 0/3",
+   "dialog": null,
+   "focus": 0,
+   "savedState": [
+    "go",
+    "go",
+    "stay"
+   ],
+   "answered": []
+  },
+  {
+   "after": {
+    "open": 0
+   },
+   "notPossible": true
+  },
+  {
+   "after": {
+    "focus": 1
+   },
+   "score": 0,
+   "maxScore": 3,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "go",
+     "mark": "wrong",
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "go",
+     "mark": "wrong",
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "stay",
+     "mark": "wrong",
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": "Second before.",
+   "highlighted": [
+    "often"
+   ],
+   "buttons": [
+    "Show solution",
+    "Retry"
+   ],
+   "overallFeedback": "Feedback",
+   "scoreBar": "You got 0 out of 3 points 0/3",
+   "dialog": null,
+   "focus": 1,
+   "savedState": [
+    "go",
+    "go",
+    "stay"
+   ],
+   "answered": []
+  },
+  {
+   "after": {
+    "open": 1
+   },
+   "notPossible": true
+  },
+  {
+   "after": "retry",
+   "score": 0,
+   "maxScore": 3,
+   "answerGiven": false,
+   "blanks": [
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [
+    "Check"
+   ],
+   "overallFeedback": null,
+   "scoreBar": null,
+   "dialog": null,
+   "focus": "Check",
+   "savedState": [
+    "",
+    "",
+    ""
+   ],
+   "answered": []
+  },
+  {
+   "after": {
+    "answer": [
+     "gone",
+     "went"
+    ]
+   },
+   "score": 0,
+   "maxScore": 3,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "gone",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "went",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [
+    "Check"
+   ],
+   "overallFeedback": null,
+   "scoreBar": null,
+   "dialog": null,
+   "focus": null,
+   "savedState": [
+    "gone",
+    "went",
+    ""
+   ],
+   "answered": []
+  },
+  {
+   "after": "check",
+   "score": 0,
+   "maxScore": 3,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "gone",
+     "mark": "wrong",
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "went",
+     "mark": "wrong",
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [
+    "Retry"
+   ],
+   "overallFeedback": "Feedback",
+   "scoreBar": "You got 0 out of 3 points 0/3",
+   "dialog": null,
+   "focus": "Retry",
+   "savedState": [
+    "gone",
+    "went",
+    ""
+   ],
+   "answered": [
+    {
+     "result": {
+      "score": {
+       "min": 0,
+       "max": 3,
+       "raw": 0,
+       "scaled": 0
+      },
+      "completion": true,
+      "response": "gone[,]went[,]"
+     },
+     "definition": {
+      "extensions": {
+       "https://h5p.org/x-api/case-sensitivity": false,
+       "https://h5p.org/x-api/alternatives": [
+        [
+         "went"
+        ],
+        [
+         "goes"
+        ],
+        [
+         "stays"
+        ]
+       ]
+      },
+      "name": {
+       "en-US": "Harness"
+      },
+      "description": {
+       "en-US": "<p><p>Fill in the missing words.</p>\n</p><p>!!Yesterday!! she !!often!! __________ home !!early!!.</p>\n<p>He __________ !!now!! or __________.</p>\n"
+      },
+      "type": "http://adlnet.gov/expapi/activities/cmi.interaction",
+      "interactionType": "fill-in",
+      "correctResponsesPattern": [
+       "{case_matters=false}went[,]goes[,]stays"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "after": {
+    "focus": 0
+   },
+   "score": 0,
+   "maxScore": 3,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "gone",
+     "mark": "wrong",
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "went",
+     "mark": "wrong",
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": "Look after the blank.",
+   "highlighted": [
+    "early"
+   ],
+   "buttons": [
+    "Retry"
+   ],
+   "overallFeedback": "Feedback",
+   "scoreBar": "You got 0 out of 3 points 0/3",
+   "dialog": null,
+   "focus": 0,
+   "savedState": [
+    "gone",
+    "went",
+    ""
+   ],
+   "answered": []
+  },
+  {
+   "after": {
+    "open": 0
+   },
+   "notPossible": true
+  }
+ ]
+}

@@ -33,7 +33,7 @@ describe('CI', () => {
     // A push in a fork runs nothing here; a branch of this repository mustn't run twice
     it('checks pull requests from forks, and only those', () => {
         expect(workflow).toMatch(/^ {4}pull_request:/m);
-        expect(jobs.slice(1)).toHaveLength(5);
+        expect(jobs.slice(1)).toHaveLength(6);
         for (const job of jobs.slice(1)) {
             expect(job).toContain(
                 'github.event.pull_request.head.repo.full_name != github.repository'

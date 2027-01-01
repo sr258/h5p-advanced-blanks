@@ -1,0 +1,42 @@
+{
+    "shows": "Hints before, during and after answering",
+    "format": "1.1",
+    "steps": [
+        {
+            "hint": 0
+        },
+        {
+            "answer": [
+                "one"
+            ]
+        },
+        {
+            "hint": 1
+        },
+        {
+            "escape": 1
+        },
+        {
+            "answer": [
+                null,
+                "zwei",
+                "x"
+            ]
+        },
+        "check",
+        {
+            "hint": 0
+        },
+        {
+            "hint": 1
+        },
+        {
+            "focus": 1
+        },
+        "solution",
+        {
+            "hint": 1
+        },
+        "reload"
+    ]
+}

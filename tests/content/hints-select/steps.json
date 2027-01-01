@@ -1,0 +1,28 @@
+{
+    "shows": "Hints in a dropdown exercise",
+    "format": "1.1",
+    "steps": [
+        {
+            "hint": 0
+        },
+        {
+            "answer": [
+                "eins",
+                "two"
+            ]
+        },
+        "check",
+        {
+            "hint": 0
+        },
+        {
+            "answer": [
+                "one"
+            ]
+        },
+        "check",
+        {
+            "hint": 0
+        }
+    ]
+}

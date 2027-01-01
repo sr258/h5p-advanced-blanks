@@ -1,0 +1,215 @@
+{
+ "exercise": {
+  "task": "Fill in the missing words.",
+  "text": "<div class=\"h5p-advanced-blanks\"><div class=\"h5p-advanced-blanks-type-mode\"><p>Blank 1: <span>[0]</span></p>\n<p>Blank 2: <span>[1]</span></p>\n<p>Blank 3: <span>[2]</span></p>\n<p>Blank 4: <span>[3]</span></p>\n</div></div>"
+ },
+ "moments": [
+  {
+   "after": "start",
+   "score": 0,
+   "maxScore": 4,
+   "answerGiven": false,
+   "blanks": [
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": "Tip"
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [
+    "Check"
+   ],
+   "overallFeedback": null,
+   "scoreBar": null,
+   "dialog": null,
+   "focus": null,
+   "savedState": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "answered": []
+  },
+  {
+   "after": {
+    "answer": [
+     "correct 1",
+     "Correct 2",
+     "CORRECT 3",
+     " Correct  4 "
+    ]
+   },
+   "score": 1,
+   "maxScore": 4,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "correct 1",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "Correct 2",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "CORRECT 3",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": " Correct  4 ",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": "Tip"
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [
+    "Check"
+   ],
+   "overallFeedback": null,
+   "scoreBar": null,
+   "dialog": null,
+   "focus": null,
+   "savedState": [
+    "correct 1",
+    "Correct 2",
+    "CORRECT 3",
+    " Correct  4 "
+   ],
+   "answered": []
+  },
+  {
+   "after": "check",
+   "score": 1,
+   "maxScore": 4,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "correct 1",
+     "mark": "wrong",
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "Correct 2",
+     "mark": "correct",
+     "locked": true,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "CORRECT 3",
+     "mark": "wrong",
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": " Correct  4 ",
+     "mark": "correct",
+     "locked": true,
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [
+    "Show solution",
+    "Retry"
+   ],
+   "overallFeedback": "Feedback",
+   "scoreBar": "You got 1 out of 4 points 1/4",
+   "dialog": null,
+   "focus": "Show solution",
+   "savedState": [
+    "correct 1",
+    "Correct 2",
+    "CORRECT 3",
+    " Correct  4 "
+   ],
+   "answered": [
+    {
+     "result": {
+      "score": {
+       "min": 0,
+       "max": 4,
+       "raw": 1,
+       "scaled": 0.25
+      },
+      "completion": true,
+      "response": "correct 1[,]Correct 2[,]CORRECT 3[,] Correct  4 "
+     },
+     "definition": {
+      "extensions": {
+       "https://h5p.org/x-api/case-sensitivity": true,
+       "https://h5p.org/x-api/alternatives": [
+        [
+         "Correct 1"
+        ],
+        [
+         "Correct 2"
+        ],
+        [
+         "Correct 3"
+        ],
+        [
+         "Correct 4"
+        ]
+       ]
+      },
+      "name": {
+       "en-US": "Harness"
+      },
+      "description": {
+       "en-US": "<p>Fill in the missing words.</p><p>Blank 1: __________</p>\n<p>Blank 2: __________</p>\n<p>Blank 3: __________</p>\n<p>Blank 4: __________</p>\n"
+      },
+      "type": "http://adlnet.gov/expapi/activities/cmi.interaction",
+      "interactionType": "fill-in",
+      "correctResponsesPattern": [
+       "{case_matters=true}Correct 1[,]Correct 2[,]Correct 3[,]Correct 4"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,342 @@
+{
+ "exercise": {
+  "task": "<p>Fill in the missing words.</p>\n",
+  "text": "<div class=\"h5p-advanced-blanks-content\"><div class=\"h5p-cloze-container h5p-advanced-blanks-type-mode\"><p>Paragraph 1 of a long text.</p>\n<p>Paragraph 2 of a long text.</p>\n<p>Paragraph 3 of a long text.</p>\n<p>Paragraph 4 of a long text.</p>\n<p>Paragraph 5 of a long text.</p>\n<p>Paragraph 6 of a long text.</p>\n<p>Paragraph 7 of a long text.</p>\n<p>Paragraph 8 of a long text.</p>\n<p>Paragraph 9 of a long text.</p>\n<p>Paragraph 10 of a long text.</p>\n<p>Paragraph 11 of a long text.</p>\n<p>Paragraph 12 of a long text.</p>\n<p>Paragraph 13 of a long text.</p>\n<p>Paragraph 14 of a long text.</p>\n<p>Paragraph 15 of a long text.</p>\n<p>Paragraph 16 of a long text.</p>\n<p>Paragraph 17 of a long text.</p>\n<p>Paragraph 18 of a long text.</p>\n<p>Paragraph 19 of a long text.</p>\n<p>Paragraph 20 of a long text.</p>\n<p>Paragraph 21 of a long text.</p>\n<p>Paragraph 22 of a long text.</p>\n<p>Paragraph 23 of a long text.</p>\n<p>Paragraph 24 of a long text.</p>\n<p>Paragraph 25 of a long text.</p>\n<p>Paragraph 26 of a long text.</p>\n<p>Paragraph 27 of a long text.</p>\n<p>Paragraph 28 of a long text.</p>\n<p>Paragraph 29 of a long text.</p>\n<p>Paragraph 30 of a long text.</p>\n<p>Paragraph 31 of a long text.</p>\n<p>Paragraph 32 of a long text.</p>\n<p>Paragraph 33 of a long text.</p>\n<p>Paragraph 34 of a long text.</p>\n<p>Paragraph 35 of a long text.</p>\n<p>Paragraph 36 of a long text.</p>\n<p>Paragraph 37 of a long text.</p>\n<p>Paragraph 38 of a long text.</p>\n<p>Paragraph 39 of a long text.</p>\n<p>Paragraph 40 of a long text.</p>\n<p>A <span>[0]</span> B <span>[1]</span></p>\n</div></div>"
+ },
+ "moments": [
+  {
+   "after": "start",
+   "score": 0,
+   "maxScore": 2,
+   "answerGiven": false,
+   "blanks": [
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [
+    "Check"
+   ],
+   "overallFeedback": null,
+   "scoreBar": null,
+   "dialog": null,
+   "focus": null,
+   "savedState": [
+    "",
+    ""
+   ],
+   "answered": []
+  },
+  {
+   "after": {
+    "answer": [
+     "one",
+     "x"
+    ]
+   },
+   "score": 1,
+   "maxScore": 2,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "one",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "x",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [
+    "Check"
+   ],
+   "overallFeedback": null,
+   "scoreBar": null,
+   "dialog": null,
+   "focus": null,
+   "savedState": [
+    "one",
+    "x"
+   ],
+   "answered": []
+  },
+  {
+   "after": "check",
+   "score": 1,
+   "maxScore": 2,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "one",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "x",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [
+    "Check"
+   ],
+   "overallFeedback": null,
+   "scoreBar": null,
+   "dialog": "Finish ?",
+   "focus": "Check",
+   "savedState": [
+    "one",
+    "x"
+   ],
+   "answered": []
+  },
+  {
+   "after": "confirm",
+   "score": 1,
+   "maxScore": 2,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "one",
+     "mark": "correct",
+     "locked": true,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "x",
+     "mark": "wrong",
+     "locked": true,
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [
+    "Show solution",
+    "Retry"
+   ],
+   "overallFeedback": "Feedback",
+   "scoreBar": "You got 1 out of 2 points 1/2",
+   "dialog": null,
+   "focus": "Show solution",
+   "savedState": [
+    "one",
+    "x"
+   ],
+   "answered": [
+    {
+     "result": {
+      "score": {
+       "min": 0,
+       "max": 2,
+       "raw": 1,
+       "scaled": 0.5
+      },
+      "completion": true,
+      "response": "one[,]x"
+     },
+     "definition": {
+      "extensions": {
+       "https://h5p.org/x-api/case-sensitivity": false,
+       "https://h5p.org/x-api/alternatives": [
+        [
+         "one"
+        ],
+        [
+         "two"
+        ]
+       ]
+      },
+      "name": {
+       "en-US": "Harness"
+      },
+      "description": {
+       "en-US": "<p><p>Fill in the missing words.</p>\n</p><p>Paragraph 1 of a long text.</p>\n<p>Paragraph 2 of a long text.</p>\n<p>Paragraph 3 of a long text.</p>\n<p>Paragraph 4 of a long text.</p>\n<p>Paragraph 5 of a long text.</p>\n<p>Paragraph 6 of a long text.</p>\n<p>Paragraph 7 of a long text.</p>\n<p>Paragraph 8 of a long text.</p>\n<p>Paragraph 9 of a long text.</p>\n<p>Paragraph 10 of a long text.</p>\n<p>Paragraph 11 of a long text.</p>\n<p>Paragraph 12 of a long text.</p>\n<p>Paragraph 13 of a long text.</p>\n<p>Paragraph 14 of a long text.</p>\n<p>Paragraph 15 of a long text.</p>\n<p>Paragraph 16 of a long text.</p>\n<p>Paragraph 17 of a long text.</p>\n<p>Paragraph 18 of a long text.</p>\n<p>Paragraph 19 of a long text.</p>\n<p>Paragraph 20 of a long text.</p>\n<p>Paragraph 21 of a long text.</p>\n<p>Paragraph 22 of a long text.</p>\n<p>Paragraph 23 of a long text.</p>\n<p>Paragraph 24 of a long text.</p>\n<p>Paragraph 25 of a long text.</p>\n<p>Paragraph 26 of a long text.</p>\n<p>Paragraph 27 of a long text.</p>\n<p>Paragraph 28 of a long text.</p>\n<p>Paragraph 29 of a long text.</p>\n<p>Paragraph 30 of a long text.</p>\n<p>Paragraph 31 of a long text.</p>\n<p>Paragraph 32 of a long text.</p>\n<p>Paragraph 33 of a long text.</p>\n<p>Paragraph 34 of a long text.</p>\n<p>Paragraph 35 of a long text.</p>\n<p>Paragraph 36 of a long text.</p>\n<p>Paragraph 37 of a long text.</p>\n<p>Paragraph 38 of a long text.</p>\n<p>Paragraph 39 of a long text.</p>\n<p>Paragraph 40 of a long text.</p>\n<p>A __________ B __________</p>\n"
+      },
+      "type": "http://adlnet.gov/expapi/activities/cmi.interaction",
+      "interactionType": "fill-in",
+      "correctResponsesPattern": [
+       "{case_matters=false}one[,]two"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "after": "retry",
+   "score": 1,
+   "maxScore": 2,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "one",
+     "mark": "correct",
+     "locked": true,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "x",
+     "mark": "wrong",
+     "locked": true,
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [
+    "Show solution",
+    "Retry"
+   ],
+   "overallFeedback": "Feedback",
+   "scoreBar": "You got 1 out of 2 points 1/2",
+   "dialog": "Retry ?",
+   "focus": "Retry",
+   "savedState": [
+    "one",
+    "x"
+   ],
+   "answered": []
+  },
+  {
+   "after": "cancel",
+   "score": 1,
+   "maxScore": 2,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "one",
+     "mark": "correct",
+     "locked": true,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "x",
+     "mark": "wrong",
+     "locked": true,
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [
+    "Show solution",
+    "Retry"
+   ],
+   "overallFeedback": "Feedback",
+   "scoreBar": "You got 1 out of 2 points 1/2",
+   "dialog": null,
+   "focus": "Retry",
+   "savedState": [
+    "one",
+    "x"
+   ],
+   "answered": []
+  },
+  {
+   "after": "retry",
+   "score": 1,
+   "maxScore": 2,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "one",
+     "mark": "correct",
+     "locked": true,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "x",
+     "mark": "wrong",
+     "locked": true,
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [
+    "Show solution",
+    "Retry"
+   ],
+   "overallFeedback": "Feedback",
+   "scoreBar": "You got 1 out of 2 points 1/2",
+   "dialog": "Retry ?",
+   "focus": "Retry",
+   "savedState": [
+    "one",
+    "x"
+   ],
+   "answered": []
+  },
+  {
+   "after": "confirm",
+   "score": 0,
+   "maxScore": 2,
+   "answerGiven": false,
+   "blanks": [
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [
+    "Check"
+   ],
+   "overallFeedback": null,
+   "scoreBar": null,
+   "dialog": null,
+   "focus": "Check",
+   "savedState": [
+    "",
+    ""
+   ],
+   "answered": []
+  }
+ ]
+}

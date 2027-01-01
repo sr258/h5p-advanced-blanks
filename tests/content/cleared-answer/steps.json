@@ -1,0 +1,34 @@
+{
+    "shows": "The learner deletes a wrong answer and checks again",
+    "format": "1.1",
+    "steps": [
+        {
+            "answer": [
+                "one",
+                "x"
+            ]
+        },
+        "check",
+        {
+            "answer": [
+                null,
+                ""
+            ]
+        },
+        "check",
+        "retry",
+        {
+            "answer": [
+                "x",
+                "two"
+            ]
+        },
+        {
+            "answer": [
+                "",
+                null
+            ]
+        },
+        "check"
+    ]
+}

@@ -20,7 +20,7 @@ Related: [requirements](REQUIREMENTS.md), [architecture](architecture/README.md)
 | --- | --- | --- |
 | Setup: plan, requirements, docs, agent files | 👀 sign-off | – |
 | P1 Toolchain | 🔄 only P1.9 left, in S7 | – |
-| P0 Safety net | ⬜ | P1 |
+| P0 Safety net | ✅ | P1 |
 | P2 Core | ⬜ | P0 |
 | P3 Player | ⬜ | P2 |
 | P4 Editor | ⬜ | P2 (parallel to P3) |
@@ -32,6 +32,8 @@ Related: [requirements](REQUIREMENTS.md), [architecture](architecture/README.md)
 - ✅ **R1** The [requirements](REQUIREMENTS.md) are reviewed and Q1 to Q8 answered (2027-01-01). Each session still
       refines its own in the planning phase.
 - ✅ **R2** Version number: 2.20.0 ([ADR 0003](decisions/0003-version-number.md)).
+- ✅ **R4** 1.1.0 is the reference where old versions disagree, but good ideas of the others are welcome
+      ([ADR 0008](decisions/0008-recorded-references.md)).
 - ✅ **R3** Secret scanning is on, `main` is the default branch and Renovate runs (2027-01-01).
 
 ## Sessions
@@ -43,8 +45,8 @@ The split is a proposal; each planning phase can change it.
 | Session | Tasks | State | After | To check at sign-off |
 | --- | --- | --- | --- | --- |
 | S1 Toolchain | P1.1–P1.8 | ✅ | – | All checks pass locally, and in CI once you have pushed |
-| S2 Harness and references | P0.1–P0.7 | ⬜ | S1 | Old versions run in Lumi; defect list confirmed |
-| S3 Reading content | P2.1–P2.3, P2.7 | ⬜ | S2 | Every old shape gives the same model |
+| S2 Harness and references | P0.1–P0.7 | ✅ | S1 | Old versions run in Lumi; defect list confirmed |
+| S3 Reading content | P2.0–P2.3, P2.7 | ⬜ | S2 | Every old shape gives the same model |
 | S4 Evaluation and score | P2.4–P2.6 | ⬜ | S3 | Same results as the recordings |
 | S5 Editor spike | P4.1 | ⬜ | S3 | Try a first blank in the Lumi editor |
 | S6 Player basics | P3.1–P3.3 | ⬜ | S4 | Solve an exercise in every mode |
@@ -66,17 +68,17 @@ The split is a proposal; each planning phase can change it.
 
 Record what the existing versions do before anything is replaced.
 
-- ⬜ P0.1 `packages/harness`: Lumi server with H5P core and editor at pinned commits; Playwright, and the e2e
+- ✅ P0.1 `packages/harness`: Lumi server with H5P core and editor at pinned commits; Playwright, and the e2e
       step in CI
-- ⬜ P0.2 Build and install the references: 1.1.0, h5p 1.2.7, NDLA 1.4.0, NDLA 1.5.1
+- ✅ P0.2 Build and install the references: 1.1.0, h5p 1.2.7, NDLA 1.4.0, NDLA 1.5.1
       (1.1.0 from its tag needs `npm install`, because its lock file is broken)
-- ⬜ P0.3 Fixtures: the 17 cases in `tests/content`, plus new ones for highlights, feedback, snippets,
+- ✅ P0.3 Fixtures: the 17 cases in `tests/content`, plus new ones for highlights, feedback, snippets,
       hints, tables, several correct answers, missing answers, 10+ underscores, "any other answer",
       highlights over 40 characters, `!!` as punctuation
-- ⬜ P0.4 Local-only run over the 10 real packages in the private `h5p-content-fixtures` repository
-- ⬜ P0.5 Record score, feedback, saved state and xAPI per fixture and version
-- ⬜ P0.6 Reproduce #69 "green blank" and confirm the defects listed below
-- ⬜ P0.7 Skill `verify-in-lumi`: start the harness, load a fixture, check it, take a screenshot
+- ✅ P0.4 Local-only run over the 10 real packages in the private `h5p-content-fixtures` repository
+- ✅ P0.5 Record score, feedback, saved state and xAPI per fixture and version
+- ✅ P0.6 Reproduce #69 "green blank" and confirm the [defects](#defects-of-the-old-versions)
+- ✅ P0.7 Skill `verify-in-lumi`: start the harness, load a fixture, check it, take a screenshot
 
 **Gate:** all references load in Lumi and their results are stored in the repository.
 
@@ -96,6 +98,8 @@ Record what the existing versions do before anything is replaced.
 
 ## P2 Core (`packages/core`, no DOM)
 
+- ⬜ P2.0 First: fix the findings of round 5 in [S2](sessions/S2-harness.md#review) (missing fixtures and entries, labels that
+      contain each other)
 - ⬜ P2.1 Types for the [content format](architecture/content-format.md); settle its open points first
 - ⬜ P2.2 Normaliser for every known input shape
 - ⬜ P2.3 Text parser: blanks, and highlights of any length and distance; `!!` in old content stays as it was
@@ -170,19 +174,42 @@ All lineages use the machine name `H5P.AdvancedBlanks`. None is in the public Hu
 | NDLANO | 1.4.0 | Active; own format |
 | NDLANO `new-select-options` | 1.5.1 | Unmerged; format changed again |
 
-### Defects found by reading the code (confirm in P0.6)
+### Defects of the old versions
 
-1. Blank ids repeat across instances and are looked up globally; `BlankLoader` is a global singleton (#3, #44).
-2. Blanks without a correct answer are skipped, which shifts all later blanks.
-3. The (i) button exists only in dropdown mode (#5, #45, #58).
-4. Highlights longer than 40 characters are ignored silently.
-5. Learner input is inserted as HTML in the spelling message.
-6. Highlight positions are stored as numbers, but selects work with strings (#17).
-7. Snippets are replaced once per text, and `@ab` also matches inside `@abc`.
-8. Before "Check", a correct answer with different case or extra spaces scores 0. Matters in Question Set.
-9. With auto-check, restoring saved answers sends "answered" again.
-10. 10+ underscores break the H5P report view (h5p PR #15).
-11. The labels "not filled out" and "Tip" can be translated but are never used.
+Confirmed in S2. Each has a test in `packages/harness/test/defects.test.ts`; 1 and 6 are in
+`packages/harness/e2e/harness.spec.ts`. The fixtures are in `tests/content`.
+
+| No. | Defect | In | Fixture |
+| --- | --- | --- | --- |
+| 1 | Several exercises on one page get mixed up: the second one is empty (#3, #44) | 1.1, 1.2 | two at once |
+| 2 | A blank without a correct answer is skipped, which shifts all later blanks | all | `missing-answer` |
+| 3 | The (i) button exists only in dropdowns (#5, #45, #58). Entering the blank does open the feedback | 1.1, 1.2 | `feedback-typing` |
+| 4 | Passages longer than 40 characters are ignored silently | all | `highlights-long` |
+| 5 | HTML that a learner types gets into the page in the message about typos | all | `html-input` |
+| 6 | The editor shows the wrong highlight after reopening (#17). 1.1 has numbers as options but stores texts; the later versions have texts and don't find the numbers of 1.1 | all | `highlights` |
+| 7 | Snippets are replaced once per text, and `@ab` also matches inside `@abc` | all | `snippets` |
+| 8 | Before "Check", a right answer with another case or extra spaces scores 0 | all | `_base` |
+| 9 | With auto-check, coming back sends "answered" again | all | `autocheck` |
+| 10 | Ten or more underscores in the **task** count as a blank in the H5P report view (h5p PR #15). Long gaps in the text are fine | all | `long-gaps` |
+| 11 | The label "Tip" is ignored (1.1, 1.2). "Please fill in all blanks…" is never shown (all) | see left | `labels` |
+| 12 | **#69 "green blank"**: special or repeated spaces in the right answer cost the point, and a dropdown goes empty | all | `spaces`, `spaces-select` |
+| 13 | A slash at the start or end of the right answer gives a point without an answer | 1.1, 1.2, 1.4 | `slash-at-the-end` |
+| 14 | After "Show solution", coming back later gives the points for the solution | 1.1, 1.2 | `solution-reload` |
+| 15 | "Stop!! \_\_\_ Go!!": a gap between exclamation marks is no gap, and later answers shift | all | `exclamation-marks` |
+| 16 | In a dropdown, an option that differs from the right one only in case counts as right | all | `typos-select` |
+| 17 | Escape and Enter cause an error, so Enter doesn't move on | 1.4, 1.5 | `hints`, `enter-key` |
+| 18 | Dropdowns aren't locked after "Check", other blanks are | 1.4, 1.5 | `feedback-select` |
+| 19 | Answers in dropdowns are lost when the learner comes back | 1.4 | `select-alternatives-autocheck` |
+| 20 | Only the first answer marked as correct counts. 1.5 also loses those separated by a slash | 1.4, 1.5 | `ndla-1.4-select`, `several-answers` |
+| 21 | With auto-check, typing a space already checks, sends "answered", and can mix up the words | 1.4, 1.5 | `autocheck-words` |
+| 22 | A passage stays highlighted when other feedback opens | all | `highlights` |
+| 23 | If case matters, extra spaces that the learner types cost the point, although the blank is green | all | `case-sensitive` |
+| 24 | With auto-check, coming back marks wrong and empty blanks as wrong and locks them, so the exercise can't be continued | 1.4, 1.5 | `autocheck` |
+| 25 | The (i) button disappears once the feedback was opened. Entering a dropdown after "Check" removes its mark | all | `feedback-select` |
+| 26 | With auto-check, Enter on a right answer sends "answered" twice | all | `enter-key-autocheck` |
+| 27 | With accepted typos, a wrong answer close to the right one is marked as wrong, but gives the point | all | `typos-accept` |
+| 28 | **A snippet that isn't a paragraph stops the whole exercise.** The editor stores a snippet of one sentence like that | all | `snippets-plain` |
+| 29 | `$$` and `$&` in a snippet are replaced by something else | all | `snippets-special` |
 
 ### Risks
 

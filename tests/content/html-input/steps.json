@@ -1,0 +1,34 @@
+{
+    "shows": "Learners type HTML",
+    "format": "1.1",
+    "steps": [
+        {
+            "answer": [
+                "The quick brown fox jumps <hr>over the lazy dog",
+                "x < y"
+            ]
+        },
+        "check",
+        {
+            "focus": 0
+        },
+        {
+            "open": 0
+        },
+        {
+            "answer": [
+                "<img src=x>"
+            ]
+        },
+        "check",
+        "reload",
+        "retry",
+        {
+            "answer": [
+                "<img src=x>",
+                "x < y"
+            ]
+        },
+        "check"
+    ]
+}

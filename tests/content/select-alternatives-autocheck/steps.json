@@ -1,0 +1,39 @@
+{
+    "shows": "A dropdown that is checked at once",
+    "format": "1.0",
+    "steps": [
+        {
+            "answer": [
+                "Incorrect 1-1"
+            ]
+        },
+        {
+            "answer": [
+                "Correct 1"
+            ]
+        },
+        {
+            "answer": [
+                null,
+                "Correct 2"
+            ]
+        },
+        {
+            "answer": [
+                null,
+                null,
+                "Incorrect 3"
+            ]
+        },
+        {
+            "answer": [
+                null,
+                null,
+                null,
+                "Correct 4"
+            ]
+        },
+        "solution",
+        "reload"
+    ]
+}

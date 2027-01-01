@@ -1,0 +1,36 @@
+{
+    "shows": "Typos that count as correct, next to a wrong answer",
+    "format": "1.1",
+    "steps": [
+        {
+            "answer": [
+                "cut",
+                "enciclopedya",
+                "mousse"
+            ]
+        },
+        "check",
+        {
+            "focus": 2
+        },
+        {
+            "open": 2
+        },
+        "retry",
+        {
+            "answer": [
+                "car",
+                "encyclopedia",
+                "mouse"
+            ]
+        },
+        "check",
+        {
+            "focus": 0
+        },
+        {
+            "open": 0
+        },
+        "solution"
+    ]
+}

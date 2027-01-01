@@ -1,0 +1,43 @@
+{
+    "shows": "Enter checks and moves on if the answer is correct",
+    "format": "1.1",
+    "steps": [
+        {
+            "answer": [
+                "x"
+            ]
+        },
+        {
+            "enter": 0
+        },
+        {
+            "answer": [
+                null,
+                "two"
+            ]
+        },
+        {
+            "enter": 2
+        },
+        {
+            "answer": [
+                "one",
+                null,
+                "three"
+            ]
+        },
+        "retry",
+        {
+            "enter": 0,
+            "text": "one"
+        },
+        {
+            "enter": 1,
+            "text": "x"
+        },
+        {
+            "enter": 2,
+            "text": "three"
+        }
+    ]
+}

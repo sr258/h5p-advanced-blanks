@@ -1,0 +1,332 @@
+{
+ "exercise": {
+  "task": "<p>Fill in the missing words.</p>\n",
+  "text": "<div class=\"h5p-advanced-blanks-content\"><div class=\"h5p-cloze-container h5p-advanced-blanks-select-mode\"><p>A <span>[0]</span> B <span>[1]</span> C <span>[2]</span> D <span>[3]</span></p>\n</div></div>"
+ },
+ "moments": [
+  {
+   "after": "start",
+   "score": 0,
+   "maxScore": 4,
+   "answerGiven": false,
+   "blanks": [
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "options": [
+      "",
+      "at 8  o'clock",
+      "other"
+     ],
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "options": [
+      "",
+      "New York",
+      "other"
+     ],
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "options": [
+      "",
+      "  a   b  ",
+      "other"
+     ],
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "options": [
+      "",
+      "other",
+      "plain"
+     ],
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [
+    "Check"
+   ],
+   "overallFeedback": null,
+   "scoreBar": null,
+   "dialog": null,
+   "focus": null,
+   "savedState": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "answered": []
+  },
+  {
+   "after": {
+    "answer": [
+     "at 8  o'clock",
+     "New York",
+     "a   b",
+     "plain"
+    ]
+   },
+   "score": 3,
+   "maxScore": 4,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "at 8 o'clock",
+     "mark": null,
+     "locked": false,
+     "options": [
+      "",
+      "at 8  o'clock",
+      "other"
+     ],
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "New York",
+     "mark": null,
+     "locked": false,
+     "options": [
+      "",
+      "New York",
+      "other"
+     ],
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "a   b",
+     "mark": null,
+     "locked": false,
+     "options": [
+      "",
+      "  a   b  ",
+      "other"
+     ],
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "plain",
+     "mark": null,
+     "locked": false,
+     "options": [
+      "",
+      "other",
+      "plain"
+     ],
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [
+    "Check"
+   ],
+   "overallFeedback": null,
+   "scoreBar": null,
+   "dialog": null,
+   "focus": null,
+   "savedState": [
+    "at 8 o'clock",
+    "New York",
+    "a   b",
+    "plain"
+   ],
+   "answered": []
+  },
+  {
+   "after": "check",
+   "score": 2,
+   "maxScore": 4,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "at 8 o'clock",
+     "mark": "correct",
+     "locked": false,
+     "options": [
+      "",
+      "at 8  o'clock",
+      "other"
+     ],
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "New York",
+     "mark": "correct",
+     "locked": false,
+     "options": [
+      "",
+      "New York",
+      "other"
+     ],
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "",
+     "mark": "correct",
+     "locked": false,
+     "options": [
+      "",
+      "  a   b  ",
+      "other"
+     ],
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "plain",
+     "mark": "correct",
+     "locked": false,
+     "options": [
+      "",
+      "other",
+      "plain"
+     ],
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [
+    "Retry"
+   ],
+   "overallFeedback": "Feedback",
+   "scoreBar": "2/4",
+   "dialog": null,
+   "focus": "Retry",
+   "savedState": [
+    "at 8 o'clock",
+    "New York",
+    "",
+    "plain"
+   ],
+   "answered": [
+    {
+     "result": {
+      "score": {
+       "min": 0,
+       "max": 4,
+       "raw": 2,
+       "scaled": 0.5
+      },
+      "completion": true,
+      "response": "at 8 o'clock[,]New York[,][,]plain"
+     },
+     "definition": {
+      "extensions": {
+       "https://h5p.org/x-api/case-sensitivity": false
+      },
+      "name": {
+       "en-US": "Harness"
+      },
+      "description": {
+       "en-US": "<p><p>Fill in the missing words.</p>\n</p><p>A __________ B __________ C __________ D __________</p>\n"
+      },
+      "type": "http://adlnet.gov/expapi/activities/cmi.interaction",
+      "interactionType": "fill-in",
+      "correctResponsesPattern": [
+       "{case_matters=false}at 8  o'clock[,]New York[,]a   b[,]plain"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "after": "reload",
+   "score": 2,
+   "maxScore": 4,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "at 8 o'clock",
+     "mark": null,
+     "locked": false,
+     "options": [
+      "",
+      "at 8  o'clock",
+      "other"
+     ],
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "New York",
+     "mark": null,
+     "locked": false,
+     "options": [
+      "",
+      "New York",
+      "other"
+     ],
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "options": [
+      "",
+      "  a   b  ",
+      "other"
+     ],
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "plain",
+     "mark": null,
+     "locked": false,
+     "options": [
+      "",
+      "other",
+      "plain"
+     ],
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [
+    "Check"
+   ],
+   "overallFeedback": null,
+   "scoreBar": null,
+   "dialog": null,
+   "focus": null,
+   "savedState": [
+    "at 8 o'clock",
+    "New York",
+    "",
+    "plain"
+   ],
+   "answered": []
+  }
+ ]
+}

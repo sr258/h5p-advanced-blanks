@@ -1,6 +1,7 @@
 # reference code and fixtures must stay as they are
 legacy/
 tests/content/
+tests/references/
 dist/
 out/
 package-lock.json

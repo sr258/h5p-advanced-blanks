@@ -1,0 +1,25 @@
+{
+    "shows": "Options are the answers of all blanks",
+    "format": "1.0",
+    "steps": [
+        {
+            "answer": [
+                "Correct 1",
+                "Correct 3",
+                "Correct 2",
+                null
+            ]
+        },
+        "check",
+        {
+            "answer": [
+                null,
+                "Correct 2",
+                "Correct 3",
+                "Correct 4"
+            ]
+        },
+        "check",
+        "reload"
+    ]
+}

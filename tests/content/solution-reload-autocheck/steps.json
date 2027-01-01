@@ -1,0 +1,19 @@
+{
+    "shows": "The learner sees the solution and comes back later, with automatic checks",
+    "format": "1.1",
+    "steps": [
+        {
+            "answer": [
+                "one"
+            ]
+        },
+        {
+            "answer": [
+                null,
+                "x"
+            ]
+        },
+        "solution",
+        "reload"
+    ]
+}

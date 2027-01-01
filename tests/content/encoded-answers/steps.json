@@ -1,0 +1,29 @@
+{
+    "shows": "Special characters, stored as HTML the way the editor does it",
+    "format": "1.1",
+    "steps": [
+        {
+            "answer": [
+                "it's",
+                "Rock & Roll",
+                "5 > 3"
+            ]
+        },
+        "check",
+        "retry",
+        {
+            "answer": [
+                "its",
+                "Rock &amp; Roll",
+                "5 &gt; 3"
+            ]
+        },
+        "check",
+        {
+            "focus": 0
+        },
+        {
+            "open": 0
+        }
+    ]
+}

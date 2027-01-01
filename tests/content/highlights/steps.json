@@ -1,0 +1,101 @@
+{
+    "shows": "Feedback points to passages before and after the blank, also to one that is missing",
+    "format": "1.1",
+    "steps": [
+        {
+            "answer": [
+                "goes",
+                "went",
+                "stay"
+            ]
+        },
+        "check",
+        {
+            "focus": 0
+        },
+        {
+            "open": 0
+        },
+        {
+            "focus": 1
+        },
+        {
+            "open": 1
+        },
+        {
+            "focus": 2
+        },
+        {
+            "open": 2
+        },
+        {
+            "answer": [
+                "go",
+                "go"
+            ]
+        },
+        "check",
+        {
+            "focus": 0
+        },
+        {
+            "open": 0
+        },
+        {
+            "focus": 1
+        },
+        {
+            "open": 1
+        },
+        {
+            "escape": 1
+        },
+        {
+            "answer": [
+                "gone"
+            ]
+        },
+        "check",
+        {
+            "focus": 0
+        },
+        {
+            "open": 0
+        },
+        "retry",
+        {
+            "answer": [
+                "go",
+                "go",
+                "stay"
+            ]
+        },
+        "check",
+        {
+            "focus": 0
+        },
+        {
+            "open": 0
+        },
+        {
+            "focus": 1
+        },
+        {
+            "open": 1
+        },
+        "retry",
+        {
+            "answer": [
+                "gone",
+                "went"
+            ]
+        },
+        "check",
+        {
+            "focus": 0
+        },
+        {
+            "open": 0
+        }
+    ]
+}

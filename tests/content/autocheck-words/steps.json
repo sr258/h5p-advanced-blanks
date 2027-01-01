@@ -1,0 +1,19 @@
+{
+    "shows": "Answers of several words with automatic checks, before and after starting again",
+    "format": "1.1",
+    "steps": [
+        {
+            "answer": [
+                "we could",
+                "they had been"
+            ]
+        },
+        "retry",
+        {
+            "answer": [
+                "we could",
+                "they had been"
+            ]
+        }
+    ]
+}

@@ -1,0 +1,127 @@
+{
+    "shows": "Typos in short and long answers, and answers that are close to a wrong one",
+    "format": "1.1",
+    "steps": [
+        {
+            "answer": [
+                "car",
+                "enciclopedya",
+                "mousse",
+                "i have ben their",
+                "at"
+            ]
+        },
+        "check",
+        {
+            "focus": 0
+        },
+        {
+            "open": 0
+        },
+        {
+            "focus": 1
+        },
+        {
+            "open": 1
+        },
+        {
+            "focus": 2
+        },
+        {
+            "open": 2
+        },
+        {
+            "focus": 3
+        },
+        {
+            "open": 3
+        },
+        {
+            "focus": 4
+        },
+        {
+            "open": 4
+        },
+        {
+            "answer": [
+                "cut",
+                "encyclopedi",
+                "hous",
+                "I had bin there",
+                "x"
+            ]
+        },
+        "check",
+        {
+            "focus": 0
+        },
+        {
+            "open": 0
+        },
+        {
+            "focus": 1
+        },
+        {
+            "open": 1
+        },
+        {
+            "focus": 2
+        },
+        {
+            "open": 2
+        },
+        {
+            "focus": 3
+        },
+        {
+            "open": 3
+        },
+        {
+            "focus": 4
+        },
+        {
+            "open": 4
+        },
+        "retry",
+        {
+            "answer": [
+                "cut",
+                "encyclopedi",
+                "hous",
+                "I had bin there",
+                "x"
+            ]
+        },
+        "check",
+        {
+            "focus": 0
+        },
+        {
+            "open": 0
+        },
+        {
+            "focus": 1
+        },
+        {
+            "open": 1
+        },
+        {
+            "focus": 2
+        },
+        {
+            "open": 2
+        },
+        {
+            "focus": 3
+        },
+        {
+            "open": 3
+        },
+        {
+            "focus": 4
+        },
+        {
+            "open": 4
+        }
+    ]
+}

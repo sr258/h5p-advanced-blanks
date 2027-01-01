@@ -19,6 +19,7 @@ Don't improve it; build the new code in `packages/`.
 | What must it do? | `docs/REQUIREMENTS.md` |
 | How is it built? | `docs/architecture/README.md` |
 | How is content stored? | `docs/architecture/content-format.md` |
+| How is it tested? What did the old versions do? | `docs/architecture/testing.md` |
 | Why is it like this? | `docs/decisions/README.md` |
 
 ## Rules
@@ -46,6 +47,8 @@ Don't improve it; build the new code in `packages/`.
 - A group with only one field is stored without the group.
 - Language files must have the same structure as `semantics.json`.
 - Select values are strings.
+- Lumi's editor registers at the H5P Hub and loads the content types from there. Use the harness for trials, it prevents
+  that.
 - Several instances can be on one page. No fixed DOM ids, no global state, no lookups in `document`.
 - `getScore`, `showSolutions` and `getXAPIData` must not send xAPI or change answers.
 
@@ -63,7 +66,8 @@ Fresh checkouts and worktrees need `scripts/worktree-setup.sh` once (a session-s
 agents).
 
 ```bash
-npm run check                # everything that CI runs, in parallel
+npm run check                # everything that CI runs, in parallel (two minutes)
+npm run check:quick          # the same without package, browser tests and audit (seconds), for work in between
 npm test                     # unit tests; npx vitest run <name> for some of them
 npm run typecheck
 npm run lint                 # and: npm run format
@@ -71,10 +75,15 @@ npm run lint:docs            # agent files, links, requirement and decision ids
 npm run check:requirements   # every requirement is tested or listed in tests/requirements-untested.txt
 npm run pack                 # build and write out/H5P.AdvancedBlanks.h5p
 npm run check:size           # player size, after a build
+npm run test:e2e             # pack, then Playwright tests in the Lumi harness; npm run e2e -- -g <title> for some
+npm run harness              # local Lumi server with the old versions and all fixtures
+npm run harness:show -- <fixture> <version>  # play a fixture, print the result, take pictures
+npm run record               # add recordings that are missing; never changes one
 ```
 
 A requirement counts as tested if the title of a test names its id. Then remove the id from the list.
-There are no end-to-end tests until the Lumi harness exists (P0.1).
+The first e2e run downloads and builds the old versions into `~/.cache/h5p-advanced-blanks`. It needs a browser:
+`npm run harness:setup` installs both.
 
 ## Git hooks and commits
 
@@ -103,3 +112,4 @@ Write them for any agent: no product-specific tool names. Add new ones here and 
 - `change-content-format`: change semantics or stored data
 - `write-adr`: record a decision
 - `update-translations`: sync the language files
+- `verify-in-lumi`: play a fixture in the local Lumi server and look at it

@@ -1,0 +1,15 @@
+{
+    "shows": "Typos count as correct",
+    "format": "1.0",
+    "steps": [
+        {
+            "answer": [
+                "Corect 1",
+                "Korrect 2",
+                "Corct 3",
+                "Incorrect 4"
+            ]
+        },
+        "check"
+    ]
+}

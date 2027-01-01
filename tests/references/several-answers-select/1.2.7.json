@@ -1,0 +1,496 @@
+{
+ "exercise": {
+  "task": "<p>Fill in the missing words.</p>\n",
+  "text": "<div class=\"h5p-advanced-blanks\"><div class=\"h5p-advanced-blanks-select-mode\"><p>She <span>[0]</span> home. He <span>[1]</span> home.</p>\n</div></div>"
+ },
+ "moments": [
+  {
+   "after": "start",
+   "score": 0,
+   "maxScore": 2,
+   "answerGiven": false,
+   "blanks": [
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "options": [
+      "",
+      "goed",
+      "goed",
+      "ran",
+      "went",
+      "wented"
+     ],
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "options": [
+      "",
+      "went",
+      "went"
+     ],
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [
+    "Check"
+   ],
+   "overallFeedback": null,
+   "scoreBar": null,
+   "dialog": null,
+   "focus": null,
+   "savedState": [
+    "",
+    ""
+   ],
+   "answered": []
+  },
+  {
+   "after": {
+    "answer": [
+     "ran",
+     "went"
+    ]
+   },
+   "score": 2,
+   "maxScore": 2,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "ran",
+     "mark": null,
+     "locked": false,
+     "options": [
+      "",
+      "goed",
+      "goed",
+      "ran",
+      "went",
+      "wented"
+     ],
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "went",
+     "mark": null,
+     "locked": false,
+     "options": [
+      "",
+      "went",
+      "went"
+     ],
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [
+    "Check"
+   ],
+   "overallFeedback": null,
+   "scoreBar": null,
+   "dialog": null,
+   "focus": null,
+   "savedState": [
+    "ran",
+    "went"
+   ],
+   "answered": []
+  },
+  {
+   "after": "check",
+   "score": 2,
+   "maxScore": 2,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "ran",
+     "mark": "correct",
+     "locked": true,
+     "options": [
+      "",
+      "goed",
+      "goed",
+      "ran",
+      "went",
+      "wented"
+     ],
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "went",
+     "mark": "correct",
+     "locked": true,
+     "options": [
+      "",
+      "went",
+      "went"
+     ],
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [
+    "Retry"
+   ],
+   "overallFeedback": "Feedback",
+   "scoreBar": "You got 2 out of 2 points 2/2",
+   "dialog": null,
+   "focus": "Retry",
+   "savedState": [
+    "ran",
+    "went"
+   ],
+   "answered": [
+    {
+     "result": {
+      "score": {
+       "min": 0,
+       "max": 2,
+       "raw": 2,
+       "scaled": 1
+      },
+      "completion": true,
+      "response": "ran[,]went"
+     },
+     "definition": {
+      "extensions": {
+       "https://h5p.org/x-api/case-sensitivity": false,
+       "https://h5p.org/x-api/alternatives": [
+        [
+         "went",
+         "ran"
+        ],
+        [
+         "went"
+        ]
+       ]
+      },
+      "name": {
+       "en-US": "Harness"
+      },
+      "description": {
+       "en-US": "<p><p>Fill in the missing words.</p>\n</p><p>She __________ home. He __________ home.</p>\n"
+      },
+      "type": "http://adlnet.gov/expapi/activities/cmi.interaction",
+      "interactionType": "fill-in",
+      "correctResponsesPattern": [
+       "{case_matters=false}went[,]went"
+      ]
+     },
+     "extensions": {
+      "https://h5p.org/x-api/h5p-reporting-version": "1.0.0"
+     }
+    }
+   ]
+  },
+  {
+   "after": "retry",
+   "score": 0,
+   "maxScore": 2,
+   "answerGiven": false,
+   "blanks": [
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "options": [
+      "",
+      "goed",
+      "goed",
+      "ran",
+      "went",
+      "wented"
+     ],
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "options": [
+      "",
+      "went",
+      "went"
+     ],
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [
+    "Check"
+   ],
+   "overallFeedback": null,
+   "scoreBar": null,
+   "dialog": null,
+   "focus": "Check",
+   "savedState": [
+    "",
+    ""
+   ],
+   "answered": []
+  },
+  {
+   "after": {
+    "answer": [
+     "wented",
+     "went"
+    ]
+   },
+   "score": 1,
+   "maxScore": 2,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "wented",
+     "mark": null,
+     "locked": false,
+     "options": [
+      "",
+      "goed",
+      "goed",
+      "ran",
+      "went",
+      "wented"
+     ],
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "went",
+     "mark": null,
+     "locked": false,
+     "options": [
+      "",
+      "went",
+      "went"
+     ],
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [
+    "Check"
+   ],
+   "overallFeedback": null,
+   "scoreBar": null,
+   "dialog": null,
+   "focus": null,
+   "savedState": [
+    "wented",
+    "went"
+   ],
+   "answered": []
+  },
+  {
+   "after": "check",
+   "score": 1,
+   "maxScore": 2,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "wented",
+     "mark": "wrong",
+     "locked": false,
+     "options": [
+      "",
+      "goed",
+      "goed",
+      "ran",
+      "went",
+      "wented"
+     ],
+     "feedbackButton": true,
+     "hintButton": null
+    },
+    {
+     "value": "went",
+     "mark": "correct",
+     "locked": true,
+     "options": [
+      "",
+      "went",
+      "went"
+     ],
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [
+    "Show solution",
+    "Retry"
+   ],
+   "overallFeedback": "Feedback",
+   "scoreBar": "You got 1 out of 2 points 1/2",
+   "dialog": null,
+   "focus": "Show solution",
+   "savedState": [
+    "wented",
+    "went"
+   ],
+   "answered": [
+    {
+     "result": {
+      "score": {
+       "min": 0,
+       "max": 2,
+       "raw": 1,
+       "scaled": 0.5
+      },
+      "completion": true,
+      "response": "wented[,]went"
+     },
+     "definition": {
+      "extensions": {
+       "https://h5p.org/x-api/case-sensitivity": false,
+       "https://h5p.org/x-api/alternatives": [
+        [
+         "went",
+         "ran"
+        ],
+        [
+         "went"
+        ]
+       ]
+      },
+      "name": {
+       "en-US": "Harness"
+      },
+      "description": {
+       "en-US": "<p><p>Fill in the missing words.</p>\n</p><p>She __________ home. He __________ home.</p>\n"
+      },
+      "type": "http://adlnet.gov/expapi/activities/cmi.interaction",
+      "interactionType": "fill-in",
+      "correctResponsesPattern": [
+       "{case_matters=false}went[,]went"
+      ]
+     },
+     "extensions": {
+      "https://h5p.org/x-api/h5p-reporting-version": "1.0.0"
+     }
+    }
+   ]
+  },
+  {
+   "after": {
+    "open": 0
+   },
+   "score": 1,
+   "maxScore": 2,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "wented",
+     "mark": "wrong",
+     "locked": false,
+     "options": [
+      "",
+      "goed",
+      "goed",
+      "ran",
+      "went",
+      "wented"
+     ],
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "went",
+     "mark": "correct",
+     "locked": true,
+     "options": [
+      "",
+      "went",
+      "went"
+     ],
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": "Irregular.",
+   "highlighted": [],
+   "buttons": [
+    "Show solution",
+    "Retry"
+   ],
+   "overallFeedback": "Feedback",
+   "scoreBar": "You got 1 out of 2 points 1/2",
+   "dialog": null,
+   "focus": null,
+   "savedState": [
+    "wented",
+    "went"
+   ],
+   "answered": []
+  },
+  {
+   "after": "solution",
+   "score": 1,
+   "maxScore": 2,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "went",
+     "mark": "solution",
+     "locked": true,
+     "options": [
+      "",
+      "goed",
+      "goed",
+      "ran",
+      "went",
+      "wented"
+     ],
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "went",
+     "mark": "correct",
+     "locked": true,
+     "options": [
+      "",
+      "went",
+      "went"
+     ],
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [
+    "Retry"
+   ],
+   "overallFeedback": "Feedback",
+   "scoreBar": "You got 1 out of 2 points 1/2",
+   "dialog": null,
+   "focus": "Retry",
+   "savedState": [
+    "went",
+    "went"
+   ],
+   "answered": []
+  }
+ ]
+}

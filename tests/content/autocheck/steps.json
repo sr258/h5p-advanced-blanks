@@ -1,0 +1,41 @@
+{
+    "shows": "Each blank is checked when the learner leaves it",
+    "format": "1.0",
+    "steps": [
+        {
+            "answer": [
+                "correct 1"
+            ]
+        },
+        {
+            "answer": [
+                null,
+                "Incorrect 2-1"
+            ]
+        },
+        {
+            "answer": [
+                null,
+                "Correct 2"
+            ]
+        },
+        {
+            "answer": [
+                null,
+                null,
+                "something"
+            ]
+        },
+        {
+            "answer": [
+                null,
+                null,
+                null,
+                "Correct 4"
+            ]
+        },
+        "solution",
+        "retry",
+        "reload"
+    ]
+}

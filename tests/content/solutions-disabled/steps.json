@@ -1,0 +1,15 @@
+{
+    "shows": "No \"Show solution\" button",
+    "format": "1.0",
+    "steps": [
+        {
+            "answer": [
+                "x",
+                "x",
+                "x",
+                "x"
+            ]
+        },
+        "check"
+    ]
+}

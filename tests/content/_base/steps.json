@@ -1,0 +1,55 @@
+{
+    "shows": "All defaults: right, wrong, unknown and empty answers, correcting, solution, retry",
+    "format": "1.0",
+    "steps": [
+        {
+            "answer": [
+                "correct 1",
+                "Incorrect 2-1",
+                "something",
+                null
+            ]
+        },
+        "check",
+        {
+            "open": 1
+        },
+        {
+            "focus": 1
+        },
+        {
+            "hint": 3
+        },
+        {
+            "answer": [
+                null,
+                "Correct 2",
+                null,
+                "nothing"
+            ]
+        },
+        "check",
+        "solution",
+        "retry",
+        {
+            "answer": [
+                "Correct 1",
+                "Correct 2",
+                "Correct 3",
+                "Correct 4"
+            ]
+        },
+        "check",
+        "reload",
+        {
+            "answer": [
+                "Correct 1",
+                "Correct 2",
+                "x",
+                "nothing"
+            ]
+        },
+        "check",
+        "solution"
+    ]
+}

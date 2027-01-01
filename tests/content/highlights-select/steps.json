@@ -1,0 +1,21 @@
+{
+    "shows": "Feedback points to a passage in a dropdown exercise that is checked at once",
+    "format": "1.1",
+    "steps": [
+        {
+            "answer": [
+                "goes"
+            ]
+        },
+        {
+            "answer": [
+                "gone"
+            ]
+        },
+        {
+            "answer": [
+                "went"
+            ]
+        }
+    ]
+}

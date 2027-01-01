@@ -1,0 +1,38 @@
+{
+    "shows": "Feedback appears as soon as the learner leaves the blank",
+    "format": "1.1",
+    "steps": [
+        {
+            "answer": [
+                "goed"
+            ]
+        },
+        {
+            "escape": 0
+        },
+        {
+            "answer": [
+                null,
+                "buyed"
+            ]
+        },
+        {
+            "answer": [
+                "went"
+            ]
+        },
+        {
+            "answer": [
+                null,
+                "bought"
+            ]
+        },
+        {
+            "answer": [
+                null,
+                null,
+                "the"
+            ]
+        }
+    ]
+}

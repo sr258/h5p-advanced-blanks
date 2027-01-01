@@ -1,0 +1,19 @@
+{
+    "shows": "A snippet with characters that mean something in replacements",
+    "format": "1.1",
+    "steps": [
+        {
+            "answer": [
+                "x",
+                "two"
+            ]
+        },
+        "check",
+        {
+            "focus": 0
+        },
+        {
+            "open": 0
+        }
+    ]
+}

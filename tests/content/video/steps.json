@@ -1,0 +1,13 @@
+{
+    "shows": "A video above the exercise",
+    "format": "1.1",
+    "steps": [
+        {
+            "answer": [
+                "one",
+                "two"
+            ]
+        },
+        "check"
+    ]
+}

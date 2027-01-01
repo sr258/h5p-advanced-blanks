@@ -1,0 +1,415 @@
+{
+ "exercise": {
+  "task": "<p>Fill in the missing words.</p>\n",
+  "text": "<div class=\"h5p-advanced-blanks\"><div class=\"h5p-advanced-blanks-select-mode\"><p>A <span>[0]</span> B <span>[1]</span></p>\n</div></div>"
+ },
+ "moments": [
+  {
+   "after": "start",
+   "score": 0,
+   "maxScore": 2,
+   "answerGiven": false,
+   "blanks": [
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "options": [
+      "",
+      "it's",
+      "its"
+     ],
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "options": [
+      "",
+      "<b>",
+      "Rock & Roll"
+     ],
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [
+    "Check"
+   ],
+   "overallFeedback": null,
+   "scoreBar": null,
+   "dialog": null,
+   "focus": null,
+   "savedState": [
+    "",
+    ""
+   ],
+   "answered": []
+  },
+  {
+   "after": {
+    "answer": [
+     "it's",
+     "Rock & Roll"
+    ]
+   },
+   "score": 2,
+   "maxScore": 2,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "it's",
+     "mark": null,
+     "locked": false,
+     "options": [
+      "",
+      "it's",
+      "its"
+     ],
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "Rock & Roll",
+     "mark": null,
+     "locked": false,
+     "options": [
+      "",
+      "<b>",
+      "Rock & Roll"
+     ],
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [
+    "Check"
+   ],
+   "overallFeedback": null,
+   "scoreBar": null,
+   "dialog": null,
+   "focus": null,
+   "savedState": [
+    "it's",
+    "Rock & Roll"
+   ],
+   "answered": []
+  },
+  {
+   "after": "check",
+   "score": 2,
+   "maxScore": 2,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "it's",
+     "mark": "correct",
+     "locked": true,
+     "options": [
+      "",
+      "it's",
+      "its"
+     ],
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "Rock & Roll",
+     "mark": "correct",
+     "locked": true,
+     "options": [
+      "",
+      "<b>",
+      "Rock & Roll"
+     ],
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [
+    "Retry"
+   ],
+   "overallFeedback": "Feedback",
+   "scoreBar": "You got 2 out of 2 points 2/2",
+   "dialog": null,
+   "focus": "Retry",
+   "savedState": [
+    "it's",
+    "Rock & Roll"
+   ],
+   "answered": [
+    {
+     "result": {
+      "score": {
+       "min": 0,
+       "max": 2,
+       "raw": 2,
+       "scaled": 1
+      },
+      "completion": true,
+      "response": "it's[,]Rock & Roll"
+     },
+     "definition": {
+      "extensions": {
+       "https://h5p.org/x-api/case-sensitivity": false,
+       "https://h5p.org/x-api/alternatives": [
+        [
+         "it's"
+        ],
+        [
+         "Rock & Roll"
+        ]
+       ]
+      },
+      "name": {
+       "en-US": "Harness"
+      },
+      "description": {
+       "en-US": "<p><p>Fill in the missing words.</p>\n</p><p>A __________ B __________</p>\n"
+      },
+      "type": "http://adlnet.gov/expapi/activities/cmi.interaction",
+      "interactionType": "fill-in",
+      "correctResponsesPattern": [
+       "{case_matters=false}it's[,]Rock & Roll"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "after": "retry",
+   "score": 0,
+   "maxScore": 2,
+   "answerGiven": false,
+   "blanks": [
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "options": [
+      "",
+      "it's",
+      "its"
+     ],
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "options": [
+      "",
+      "<b>",
+      "Rock & Roll"
+     ],
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [
+    "Check"
+   ],
+   "overallFeedback": null,
+   "scoreBar": null,
+   "dialog": null,
+   "focus": "Check",
+   "savedState": [
+    "",
+    ""
+   ],
+   "answered": []
+  },
+  {
+   "after": {
+    "answer": [
+     "its",
+     "<b>"
+    ]
+   },
+   "score": 0,
+   "maxScore": 2,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "its",
+     "mark": null,
+     "locked": false,
+     "options": [
+      "",
+      "it's",
+      "its"
+     ],
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "<b>",
+     "mark": null,
+     "locked": false,
+     "options": [
+      "",
+      "<b>",
+      "Rock & Roll"
+     ],
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [
+    "Check"
+   ],
+   "overallFeedback": null,
+   "scoreBar": null,
+   "dialog": null,
+   "focus": null,
+   "savedState": [
+    "its",
+    "<b>"
+   ],
+   "answered": []
+  },
+  {
+   "after": "check",
+   "score": 0,
+   "maxScore": 2,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "its",
+     "mark": "wrong",
+     "locked": false,
+     "options": [
+      "",
+      "it's",
+      "its"
+     ],
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "<b>",
+     "mark": "wrong",
+     "locked": false,
+     "options": [
+      "",
+      "<b>",
+      "Rock & Roll"
+     ],
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [
+    "Show solution",
+    "Retry"
+   ],
+   "overallFeedback": "Feedback",
+   "scoreBar": "You got 0 out of 2 points 0/2",
+   "dialog": null,
+   "focus": "Show solution",
+   "savedState": [
+    "its",
+    "<b>"
+   ],
+   "answered": [
+    {
+     "result": {
+      "score": {
+       "min": 0,
+       "max": 2,
+       "raw": 0,
+       "scaled": 0
+      },
+      "completion": true,
+      "response": "its[,]<b>"
+     },
+     "definition": {
+      "extensions": {
+       "https://h5p.org/x-api/case-sensitivity": false,
+       "https://h5p.org/x-api/alternatives": [
+        [
+         "it's"
+        ],
+        [
+         "Rock & Roll"
+        ]
+       ]
+      },
+      "name": {
+       "en-US": "Harness"
+      },
+      "description": {
+       "en-US": "<p><p>Fill in the missing words.</p>\n</p><p>A __________ B __________</p>\n"
+      },
+      "type": "http://adlnet.gov/expapi/activities/cmi.interaction",
+      "interactionType": "fill-in",
+      "correctResponsesPattern": [
+       "{case_matters=false}it's[,]Rock & Roll"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "after": "solution",
+   "score": 0,
+   "maxScore": 2,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "it's",
+     "mark": "solution",
+     "locked": true,
+     "options": [
+      "",
+      "it's",
+      "its"
+     ],
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "Rock & Roll",
+     "mark": "solution",
+     "locked": true,
+     "options": [
+      "",
+      "<b>",
+      "Rock & Roll"
+     ],
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [
+    "Retry"
+   ],
+   "overallFeedback": "Feedback",
+   "scoreBar": "You got 0 out of 2 points 0/2",
+   "dialog": null,
+   "focus": "Retry",
+   "savedState": [
+    "it's",
+    "Rock & Roll"
+   ],
+   "answered": []
+  }
+ ]
+}

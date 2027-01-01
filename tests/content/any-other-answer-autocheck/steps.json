@@ -1,0 +1,21 @@
+{
+    "shows": "A wrong answer without text, checked at once",
+    "format": "1.1",
+    "steps": [
+        {
+            "answer": [
+                "walked"
+            ]
+        },
+        {
+            "answer": [
+                "goed"
+            ]
+        },
+        {
+            "answer": [
+                "went"
+            ]
+        }
+    ]
+}

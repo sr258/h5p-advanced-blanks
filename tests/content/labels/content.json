@@ -1,0 +1,64 @@
+{
+    "media": {
+        "disableImageZooming": false
+    },
+    "content": {
+        "task": "<p>Fill in the missing words.</p>\n",
+        "blanksText": "<p>A _____ B _____</p>\n",
+        "blanksList": [
+            {
+                "correctAnswerText": "one",
+                "hint": "Hint",
+                "incorrectAnswersList": [
+                    {
+                        "incorrectAnswerText": "x",
+                        "incorrectAnswerFeedback": "Feedback"
+                    }
+                ]
+            },
+            {
+                "correctAnswerText": "two"
+            }
+        ]
+    },
+    "overallFeedback": [
+        {
+            "from": 0,
+            "to": 100,
+            "feedback": "Feedback"
+        }
+    ],
+    "behaviour": {
+        "mode": "typing",
+        "selectAlternatives": "alternatives",
+        "selectAlternativeRestriction": 5,
+        "spellingErrorBehaviour": "mistake",
+        "caseSensitive": false,
+        "autoCheck": false,
+        "enableSolutionsButton": true,
+        "showSolutionsRequiresInput": true,
+        "enableRetry": true,
+        "enableCheckButton": true,
+        "confirmCheckDialog": false,
+        "confirmRetryDialog": false
+    },
+    "showSolutions": "Solution please",
+    "tryAgain": "Once more, it&#039;s easy",
+    "checkAnswer": "Check it",
+    "notFilledOut": "Fill in everything first",
+    "tipLabel": "Need help?",
+    "spellingMistakeWarning": "You've made a spelling mistake: @mistake",
+    "confirmCheck": {
+        "header": "Finish ?",
+        "body": "Are you sure you wish to finish ?",
+        "cancelLabel": "Cancel",
+        "confirmLabel": "Finish"
+    },
+    "confirmRetry": {
+        "header": "Retry ?",
+        "body": "Are you sure you wish to retry ?",
+        "cancelLabel": "Cancel",
+        "confirmLabel": "Confirm"
+    },
+    "scoreBarLabel": ":num points of :total"
+}

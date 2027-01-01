@@ -1,0 +1,17 @@
+{
+    "shows": "Repeated and special spaces in the answers of the author",
+    "format": "1.1",
+    "steps": [
+        {
+            "answer": [
+                "at 8 o'clock",
+                "New York",
+                "a b",
+                " plain "
+            ]
+        },
+        "check",
+        "solution",
+        "reload"
+    ]
+}

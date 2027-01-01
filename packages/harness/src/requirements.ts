@@ -26,6 +26,24 @@ export function ranTests(report: TestReport): string[] {
         .map((test) => test.fullName);
 }
 
+export interface PlaywrightSuite {
+    title: string;
+    specs?: { title: string; tests: { expectedStatus: string }[] }[];
+    suites?: PlaywrightSuite[];
+}
+
+/** The names of the end-to-end tests in Playwright's list, without those marked as skipped. */
+export function listedTests(suites: PlaywrightSuite[]): string[] {
+    return suites.flatMap(({ title, specs = [], suites: inner = [] }) => [
+        ...specs
+            .filter(({ tests }) =>
+                tests.some(({ expectedStatus }) => expectedStatus !== 'skipped')
+            )
+            .map((spec) => `${title} ${spec.title}`),
+        ...listedTests(inner).map((name) => `${title} ${name}`)
+    ]);
+}
+
 const definedIds = (markdown: string) =>
     [...markdown.matchAll(/^### (REQ-[A-Z0-9]+-\d+)/gm)].map(
         (match) => match[1] ?? ''

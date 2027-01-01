@@ -1,0 +1,29 @@
+{
+    "shows": "Several correct answers, separated by a slash",
+    "format": "1.1",
+    "steps": [
+        {
+            "answer": [
+                "RAN home",
+                "15 minute"
+            ]
+        },
+        "check",
+        {
+            "answer": [
+                null,
+                "15 minutes"
+            ]
+        },
+        "check",
+        "retry",
+        {
+            "answer": [
+                "walked home",
+                "x"
+            ]
+        },
+        "check",
+        "solution"
+    ]
+}

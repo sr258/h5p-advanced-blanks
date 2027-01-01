@@ -38,7 +38,8 @@ the session. When you continue a session, read it first and go on at the phase i
    Find out everything you can yourself. Try out risky assumptions in a temporary directory.
 3. **Refine the requirements.** Go through each requirement of the session with the user: is the story right,
    are the acceptance criteria complete and testable, what happens in edge cases? Suggest a concrete wording or
-   example and recommend an answer instead of asking openly. Ask in small groups, the most important first.
+   example and recommend an answer instead of asking openly. Compare new or changed ones with all others about the same
+   button or state: can the learner or author get stuck between them? Ask in small groups, the most important first.
    Write the results into `docs/REQUIREMENTS.md` and set 👍, ✏️ or 👎 there. Repeat until nothing is open.
    If tasks have no requirement, as with tooling, agree on acceptance criteria for each task instead and write
    them into the session file.
@@ -77,7 +78,8 @@ For each task:
 If a test still fails after three different attempts, park the task and write down what you tried. Never
 weaken a test or a recorded reference to get on.
 
-At the end run all checks, also the slow ones. Fix what fails before phase 3.
+At the end, go through every requirement and acceptance criterion of the session once: compare what was built, recorded or
+written with its text, and add what is missing. Then run all checks, also the slow ones. Fix what fails before phase 3.
 
 ## 3. Review (without the user)
 
@@ -93,7 +95,8 @@ Repeat for **at most five rounds**:
 
 A round is clean only if both reviewers saw the final code and every finding is rejected or open for the user.
 Each change to the code needs another round. If round five still has findings that you accept, **don't fix
-them**: list them for the user.
+them**: list them for the user. Only documentation may still be corrected; say in the handover that nobody has reviewed
+that.
 
 ## 4. Sign-off (Abnahme)
 

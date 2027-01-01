@@ -1,0 +1,29 @@
+{
+    "shows": "Content made with NDLA 1.4: a hint at the answer, feedback, a highlight and a slash",
+    "format": "1.4",
+    "steps": [
+        {
+            "hint": 0
+        },
+        {
+            "answer": [
+                "goed",
+                "came"
+            ]
+        },
+        "check",
+        {
+            "open": 0
+        },
+        "solution",
+        "retry",
+        {
+            "answer": [
+                "ran",
+                "x"
+            ]
+        },
+        "check",
+        "reload"
+    ]
+}

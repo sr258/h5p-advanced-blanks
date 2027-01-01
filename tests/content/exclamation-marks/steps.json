@@ -1,0 +1,34 @@
+{
+    "shows": "Exclamation marks as normal text, close together, with a gap between them",
+    "format": "1.1",
+    "steps": [
+        {
+            "answer": [
+                "one",
+                "two",
+                "three"
+            ]
+        },
+        "check",
+        "retry",
+        {
+            "answer": [
+                "x",
+                "x"
+            ]
+        },
+        "check",
+        {
+            "focus": 0
+        },
+        {
+            "open": 0
+        },
+        {
+            "focus": 1
+        },
+        {
+            "open": 1
+        }
+    ]
+}
