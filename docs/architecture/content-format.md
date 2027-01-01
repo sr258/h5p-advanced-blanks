@@ -1,0 +1,63 @@
+# Content format
+
+Status: draft. Decision: [ADR 0002](../decisions/0002-content-format.md). Based on NDLA 1.5.1.
+
+```jsonc
+{
+  "media": { "type": {}, "disableImageZooming": false },
+  "content": {
+    "task": "<p>Fill in the missing words.</p>",
+    "blanksText": "<p>Yesterday she !!has!! _____ home.</p>",
+    "blanksList": [
+      {
+        "mode": "global",              // global | typing | typingNumber | selection | selectionMultiple
+        "hint": "Past tense",          // ours: NDLA stores it at the correct answer
+        "tolerance": 0,                // ours: only for typingNumber
+        "alternativesList": [
+          { "text": "went", "isCorrect": true },
+          { "text": "travelled", "isCorrect": true },   // ours: several correct answers in every mode
+          {
+            "text": "goed",
+            "isCorrect": false,
+            "optionsIncorrect": {
+              "incorrectAnswerFeedback": "<p>Irregular verb!</p>",
+              "showHighlight": true,
+              "highlight": "-1"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "snippets": [{ "snippetName": "irregular", "snippetText": "<p>…</p>" }],
+  "behaviour": {
+    "mode": "typing",
+    "selectionSettings": { "selectAlternatives": "alternatives", "randomAnswers": true, "selectAlternativeRestriction": 5 },
+    "typingSettings": { "spellingErrorBehaviour": "mistake", "caseSensitive": false }
+  }
+}
+```
+
+## Rules
+
+- The n-th group of three or more underscores belongs to the n-th entry of `blanksList`. The editor always
+  writes both together. An entry without a correct answer still keeps its place.
+- `!!text!!` marks a highlight. `highlight` counts from the blank: `-1` is the nearest before, `1` after.
+- `text` is taken literally. `/` has no meaning.
+- Order matters: the first correct answer is the one shown as solution.
+
+## Known input shapes
+
+| Version | `blanksList` entry | To convert |
+| --- | --- | --- |
+| 1.0 | Object with `correctAnswerText` | as 1.1; media is not in a group, `disableImageZooming` is in `behaviour` |
+| 1.1, 1.2 | Object with `correctAnswerText`, `hint`, `incorrectAnswersList` | split at `/`; highlight may be a number |
+| NDLA 1.4 | Array of alternatives | split at `/`; move hint to the blank |
+| NDLA 1.5 | Object with `alternativesList` | move hint to the blank; **don't** split at `/` |
+| ours | Object with `alternativesList` | nothing |
+
+## Open
+
+- Highlights further than 3 away need more select options (requirements, Q6).
+- Does NDLA's version keep our extra fields when it saves? Probably not: unknown fields are dropped.
+- Number format of `tolerance`, and which decimal separators are read.
