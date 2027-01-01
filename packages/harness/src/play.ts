@@ -1,7 +1,7 @@
 /**
  * Plays an exercise the way a learner does and writes down what happens. Works with every old version.
  */
-import type { Locator, Page } from '@playwright/test';
+import type { Locator, Page, Request, Response } from '@playwright/test';
 import type { Step } from './fixtures.ts';
 import { decodeText } from './text.ts';
 import type { Params } from './upgrade.ts';
@@ -231,6 +231,60 @@ function look(
     };
 }
 
+/**
+ * Opens a page of the harness with all its scripts. Chromium drops requests when the network of the computer
+ * changes, for example because a container starts, so it tries again. `ready` waits for more than the page.
+ */
+export async function load(
+    page: Page,
+    url: string,
+    {
+        ready = async () => {},
+        again = () => {}
+    }: { ready?: () => Promise<void>; again?: () => void } = {}
+): Promise<void> {
+    for (let left = 2; ; left--) {
+        const missing: string[] = [];
+        const isScript = (request: Request) =>
+            request.resourceType() === 'script';
+        const onFailed = (request: Request) => {
+            if (isScript(request)) {
+                missing.push(
+                    `${request.url()} (${request.failure()?.errorText})`
+                );
+            }
+        };
+        const onResponse = (response: Response) => {
+            if (!response.ok() && isScript(response.request())) {
+                missing.push(`${response.url()} (${response.status()})`);
+            }
+        };
+        page.on('requestfailed', onFailed);
+        page.on('response', onResponse);
+        try {
+            await page.goto(url);
+            if (missing.length === 0) {
+                await ready();
+            }
+        } catch (error) {
+            if (missing.length === 0 && !/ERR_NETWORK/.test(String(error))) {
+                throw error;
+            }
+            missing.push((error as Error).message);
+        } finally {
+            page.off('requestfailed', onFailed);
+            page.off('response', onResponse);
+        }
+        if (missing.length === 0) {
+            return;
+        }
+        if (left === 0) {
+            throw new Error(`Not loaded: ${missing.join(', ')}`);
+        }
+        again();
+    }
+}
+
 /** Prepares a page before it is opened: the same "random" numbers each time, and a clock we control */
 export async function preparePage(page: Page): Promise<void> {
     // Tall, because H5P's dialogs expect that the whole exercise can be seen
@@ -268,8 +322,6 @@ export class Player {
     readonly #randomOptions: boolean;
     readonly #askForScore: boolean;
     #errors: string[] = [];
-    /** Scripts that the browser didn't get. That is a fault of the harness, not of the exercise. */
-    readonly #missing: string[] = [];
 
     /**
      * `nth` is the position of the exercise on the page. 1.0 must be played without `askForScore`,
@@ -290,28 +342,12 @@ export class Player {
         this.#randomOptions = options.randomOptions ?? false;
         this.#askForScore = options.askForScore ?? true;
         page.on('pageerror', ({ message }) => this.#errors.push(message));
-        page.on('requestfailed', (request) => {
-            if (request.resourceType() === 'script') {
-                this.#missing.push(
-                    `${request.url()} (${request.failure()?.errorText})`
-                );
-            }
-        });
-        page.on('response', (response) => {
-            if (
-                !response.ok() &&
-                response.request().resourceType() === 'script'
-            ) {
-                this.#missing.push(`${response.url()} (${response.status()})`);
-            }
-        });
     }
 
     async open(url: string): Promise<void> {
-        await this.#page.goto(url);
-        if (this.#missing.length > 0) {
-            throw new Error(`Not loaded: ${this.#missing.join(', ')}`);
-        }
+        await load(this.#page, url, {
+            again: () => this.#errors.splice(0)
+        });
         // Playwright only clicks what stands still, and the (i) button wiggles for seconds
         await this.#page.addStyleTag({
             content: `

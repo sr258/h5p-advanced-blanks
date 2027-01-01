@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import type { Page } from '@playwright/test';
 import { readFixture } from '../src/fixtures.ts';
-import { Player, preparePage } from '../src/play.ts';
+import { load, Player, preparePage } from '../src/play.ts';
 import { versions } from '../src/references.ts';
 import { startHarness, type Harness } from '../src/server.ts';
 import { expect, test } from './harness.ts';
@@ -22,9 +22,10 @@ async function stored(page: Page, harness: Harness, id: string) {
 }
 
 async function openEditor(page: Page, harness: Harness, id: string) {
-    await page.goto(`${harness.url}/edit/${id}`);
     const form = page.frameLocator('iframe');
-    await form.locator('.field-name-blanksText').waitFor();
+    await load(page, `${harness.url}/edit/${id}`, {
+        ready: () => form.locator('.field-name-blanksText').waitFor()
+    });
     return form;
 }
 
@@ -92,6 +93,25 @@ test('a script that is not loaded is not taken for a fault of the exercise', asy
     await expect(player.open(`${harness.url}/exercise/${id}`)).rejects.toThrow(
         /Not loaded: .*H5P\.Components/
     );
+});
+
+test('an exercise is loaded again if the network of the computer changes', async ({
+    page,
+    harness
+}) => {
+    const fixture = readFixture('hints');
+    const id = await harness.addFixture(fixture, '1.5.1');
+    let failures = 0;
+    await page.route(/H5P\.Components.*\.js/, (route) =>
+        failures++ === 0 ? route.abort() : route.continue()
+    );
+    await preparePage(page);
+    const player = new Player(page, fixture.content, fixture);
+    await player.open(`${harness.url}/exercise/${id}`);
+    const start = await player.look('start');
+    expect(start.blanks).toHaveLength(3);
+    expect(start.errors).toBeUndefined();
+    expect(failures).toBe(2);
 });
 
 test('unknown fixtures, versions and actions are refused', async ({

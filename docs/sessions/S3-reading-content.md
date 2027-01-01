@@ -93,8 +93,8 @@ against `semantics.json` in the same way (read, not run).
 **Found:**
 
 - The focus in a dialog depended on the speed of the computer, in all tests with a dialog. Fixed.
-- `labels in 1.5.1` failed once, because a library was missing in the browser. It didn't happen again in two full runs
-  on a busier computer, so the reason isn't known. The harness now names scripts that aren't loaded.
+- Tests failed now and then because Chromium drops requests when the network of the computer changes, for example when a
+  container starts (`ERR_NETWORK_CHANGED`). The harness now loads the page again, and names scripts that stay missing.
 - `retry-confirm in 1.1.0` failed once before the fix for the dialogs was complete. Its difference wasn't kept.
 - Defects 30 to 34 are new.
 - Lumi keeps every field of the format, also when its plain form is opened and saved. It then adds empty fields to correct
