@@ -1,0 +1,1 @@
+npx --no -- concurrently -g npm:typecheck npm:test npm:pack

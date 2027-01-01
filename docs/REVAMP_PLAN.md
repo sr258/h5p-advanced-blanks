@@ -83,7 +83,7 @@ Record what the existing versions do before anything is replaced.
 - 👀 P1.1 npm workspaces, `.nvmrc`, strict TypeScript, Vite, Vitest, ESLint, Prettier
 - 👀 P1.2 Script that packs `.h5p` files and checks `library.json`, `semantics.json` and languages
 - ⬜ P1.3 CI: lint, types, unit, pack, docs check, `npm audit` (e2e comes with P0.1)
-- ⬜ P1.4 Extend the Husky hooks: lint and format before a commit, tests before a push
+- 👀 P1.4 Extend the Husky hooks: lint and format before a commit, tests before a push
 - ⬜ P1.5 `scripts/worktree-setup.sh` and a session-start hook, as in h5p-nodejs-library
 - ⬜ P1.6 Grouped dependency updates; secret scanning (👀 needs a repository setting)
 - 👀 P1.7 Check that every requirement id is named by at least one test
