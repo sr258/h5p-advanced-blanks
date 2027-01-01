@@ -75,10 +75,9 @@ deleting the old code (P1.9), pushing.
   in `language/en.json` and `de.json`.
 - "50 kB" is 50 000 bytes: each file that `library.json` lists, compressed with gzip level 9. Limit in
   `packages/harness/src/check-size.ts`.
-- "The list only shrinks" is checked by comparing with where the branch left `main` (local and `origin`) and
-  on `main` itself with the commit before. A new requirement may go straight onto the list; directly on
-  `main`, write both in one commit. Not caught: an id put back several
-  commits ago and pushed to `main` without ever running the check on a branch.
+- "The list only shrinks" is checked by comparing with where the branch left `main` (local and `origin`) and,
+  after a merge commit on `main`, with `main` before it. A new requirement may go straight onto the list. Not
+  caught: an id put back by commits that reach `main` without a merge commit and were never checked on a branch.
 - The hooks run what the plan names. The requirement check, size limit and audit run in `npm run check` and CI,
   not before a push.
 - The pack and check scripts are in `packages/harness`, where the architecture puts packing. Node runs the
@@ -113,6 +112,9 @@ the files. **Not checked:** CI and Renovate running on GitHub, installing the pa
 | 2 | A new requirement listed one commit later is rejected (both reviewers) | fixed |
 | 2 | A wrong `embedTypes` is packed | fixed |
 | 2 | Question: `./dist/...` gives an odd name in the zip | fixed |
+| 3 | A fast-forward merge makes the requirement check fail on `main` (both reviewers) | fixed |
+| 3 | Broken select options and `library` fields are packed | fixed |
+| 3 | Pull requests from forks get no CI | fixed |
 
 ## Sign-off
 

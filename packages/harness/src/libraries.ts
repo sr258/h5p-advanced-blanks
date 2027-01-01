@@ -152,6 +152,27 @@ function checkLibraryJson(
     return errors;
 }
 
+function checkOptions(options: unknown[], at: string, errors: string[]): void {
+    if (options.length === 0) {
+        errors.push(`${at}: a select needs "options"`);
+    }
+    const values = new Set<unknown>();
+    for (const option of options) {
+        if (
+            !isObject(option) ||
+            typeof option['value'] !== 'string' ||
+            typeof option['label'] !== 'string'
+        ) {
+            errors.push(`${at}: every option needs a text "value" and "label"`);
+            continue;
+        }
+        if (values.has(option['value'])) {
+            errors.push(`${at}: the option "${option['value']}" is used twice`);
+        }
+        values.add(option['value']);
+    }
+}
+
 function checkField(field: unknown, where: string, errors: string[]): void {
     if (!isObject(field) || typeof field['name'] !== 'string') {
         errors.push(`${where}: every field needs a "name"`);
@@ -175,8 +196,19 @@ function checkField(field: unknown, where: string, errors: string[]): void {
             checkField(field['field'], at, errors);
         }
     }
-    if (type === 'select' && list(field['options']).length === 0) {
-        errors.push(`${at}: a select needs "options"`);
+    if (type === 'select') {
+        checkOptions(list(field['options']), at, errors);
+    }
+    // The libraries that may be chosen, such as "H5P.Image 1.1"
+    if (type === 'library') {
+        const options = list(field['options']);
+        const named = (option: unknown) =>
+            typeof option === 'string' && /^[\w.-]+ \d+\.\d+$/.test(option);
+        if (options.length === 0 || !options.every(named)) {
+            errors.push(
+                `${at}: a library field needs "options" with names and versions`
+            );
+        }
     }
 }
 

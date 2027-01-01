@@ -66,9 +66,23 @@ describe('baseSnapshots', () => {
         expect(lists()).toEqual(['main']);
     });
 
-    it('compares with the commit before when on main itself', () => {
+    it('compares with main as it was before a merge commit', () => {
         commit('before');
-        commit('after');
+        git('switch', '-qc', 'work');
+        commit('work');
+        git('switch', '-q', 'main');
+        git('merge', '-q', '--no-ff', '--no-verify', '-m', 'merge', 'work');
         expect(lists()).toContain('before');
+    });
+
+    // The branch was checked already, and its commits may add a requirement and then list it
+    it('leaves out the commit before after a fast-forward merge', () => {
+        commit('main');
+        git('switch', '-qc', 'work');
+        commit('requirement');
+        commit('list');
+        git('switch', '-q', 'main');
+        git('merge', '-q', '--ff-only', 'work');
+        expect(lists()).not.toContain('requirement');
     });
 });

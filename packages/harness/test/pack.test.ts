@@ -225,6 +225,47 @@ describe('checkLibraries', () => {
     });
 
     it.each([
+        [
+            'an option without value',
+            [{ label: 'A' }],
+            'text "value" and "label"'
+        ],
+        [
+            'an option without label',
+            [{ value: 'a' }],
+            'text "value" and "label"'
+        ],
+        [
+            'a number as value',
+            [{ value: 1, label: 'A' }],
+            'text "value" and "label"'
+        ],
+        [
+            'a value used twice',
+            [
+                { value: 'a', label: 'A' },
+                { value: 'a', label: 'B' }
+            ],
+            'used twice'
+        ]
+    ])('reports a select with %s', (_case, options, message) => {
+        write(path.join(player, 'semantics.json'), [
+            { name: 'a', type: 'select', options }
+        ]);
+        expect(errors()).toContain(message);
+    });
+
+    it.each([[undefined], [[]], [['H5P.Image']]])(
+        'reports a library field with the options %j',
+        (options) => {
+            write(path.join(player, 'semantics.json'), [
+                { name: 'a', type: 'library', options }
+            ]);
+            expect(errors()).toContain('"options"');
+        }
+    );
+
+    it.each([
         ['a missing entry', (t: ReturnType<typeof translation>) => t.slice(1)],
         [
             'a missing label',

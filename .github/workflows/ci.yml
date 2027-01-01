@@ -1,11 +1,12 @@
 name: CI
 
-# The same checks as "npm run check", in parallel jobs. No pull_request trigger: the results of the
-# push already show on the pull request.
+# The same checks as "npm run check", in parallel jobs. A push to a branch here already shows on its
+# pull request, so jobs of the pull_request trigger only run for forks.
 on:
     push:
         branches:
             - '**'
+    pull_request:
     workflow_dispatch:
 
 permissions:
@@ -13,6 +14,9 @@ permissions:
 
 jobs:
     lint:
+        if: >-
+            github.event_name != 'pull_request' ||
+            github.event.pull_request.head.repo.full_name != github.repository
         runs-on: ubuntu-latest
         steps:
             - uses: actions/checkout@v7
@@ -26,6 +30,9 @@ jobs:
             - run: npm run lint:docs
 
     types:
+        if: >-
+            github.event_name != 'pull_request' ||
+            github.event.pull_request.head.repo.full_name != github.repository
         runs-on: ubuntu-latest
         steps:
             - uses: actions/checkout@v7
@@ -37,6 +44,9 @@ jobs:
             - run: npm run typecheck
 
     tests:
+        if: >-
+            github.event_name != 'pull_request' ||
+            github.event.pull_request.head.repo.full_name != github.repository
         runs-on: ubuntu-latest
         steps:
             - uses: actions/checkout@v7
@@ -52,6 +62,9 @@ jobs:
             - run: npm run check:requirements
 
     package:
+        if: >-
+            github.event_name != 'pull_request' ||
+            github.event.pull_request.head.repo.full_name != github.repository
         runs-on: ubuntu-latest
         steps:
             - uses: actions/checkout@v7
@@ -68,6 +81,9 @@ jobs:
                   path: out/*.h5p
 
     audit:
+        if: >-
+            github.event_name != 'pull_request' ||
+            github.event.pull_request.head.repo.full_name != github.repository
         runs-on: ubuntu-latest
         steps:
             - uses: actions/checkout@v7
