@@ -59,17 +59,29 @@ Don't improve it; build the new code in `packages/`.
 
 ## Commands
 
+Fresh checkouts and worktrees need `scripts/worktree-setup.sh` once (a session-start hook does it for some
+agents).
+
 ```bash
-npm run lint:docs   # agent files, links, requirement and decision ids
+npm run check                # everything that CI runs, in parallel
+npm test                     # unit tests; npx vitest run <name> for some of them
+npm run typecheck
+npm run lint                 # and: npm run format
+npm run lint:docs            # agent files, links, requirement and decision ids
+npm run check:requirements   # every requirement is tested or listed in tests/requirements-untested.txt
+npm run pack                 # build and write out/H5P.AdvancedBlanks.h5p
+npm run check:size           # player size, after a build
 ```
 
-Build and test commands are added in P0 and P1. Until then none of the old npm scripts is reliable.
+A requirement counts as tested if the title of a test names its id. Then remove the id from the list.
+There are no end-to-end tests until the Lumi harness exists (P0.1).
 
 ## Git hooks and commits
 
 Husky runs after `npm install`. Never skip it with `--no-verify`.
 
-- **pre-commit:** `npm run lint:docs` (more checks follow in P1)
+- **pre-commit:** lint, format check, docs check
+- **pre-push:** types, unit tests, pack
 - **commit-msg:** commitlint (conventional commits)
 
 Commit format: `type(scope): description`, scope optional
