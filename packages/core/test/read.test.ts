@@ -238,6 +238,25 @@ describe('content with problems', () => {
         });
     });
 
+    it('REQ-CNT-01: a gap without an answer is one in every mode', () => {
+        expect(
+            readContent(
+                ours('A ___', [{ alternativesList: [] }], 'selectionMultiple')
+            )
+        ).toMatchObject({
+            text: ['A '],
+            problems: [{ type: 'no correct answer', entry: 0 }]
+        });
+    });
+
+    it('REQ-CNT-01: a medium without a library is left out', () => {
+        for (const media of [{}, { type: {} }, { type: { params: {} } }]) {
+            expect(readContent({ ...ours('', []), media }).media).toEqual({
+                disableImageZooming: false
+            });
+        }
+    });
+
     it('REQ-CNT-01: an answer without a gap is reported', () => {
         expect(
             readContent(

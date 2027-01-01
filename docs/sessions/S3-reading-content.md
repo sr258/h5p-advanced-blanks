@@ -85,7 +85,7 @@ against `semantics.json` in the same way (read, not run).
   because every offered text must be used (REQ-L10N-01).
 - Choosing several options is an option in `semantics.json`, marked as not supported. Otherwise servers would replace the
   value when saving.
-- New fixtures that the plan didn't name, because reading needs them: `missing-answer-unused`, `exclamation-marks-fit`,
+- New fixtures that the plan didn't name, because reading needs them: `missing-answer-unused`, `exclamation-marks-fit`, `exclamation-marks-unused`,
   `highlights-formatted`, `snippets-nested`, `labels-alike`, `all-fields`.
 - 12 requirements are no longer in the list of untested ones, but some are only tested for reading. What is left: points and
   player for ANS-06, ANS-07, CHK-03, SCO-03 and FBK-04, and the display of passages and messages for HLT-01 and CNT-01.
@@ -119,6 +119,15 @@ against `semantics.json` in the same way (read, not run).
 | 1 | Question: after a repaired gap, `!!word!!` stays text | solved by keeping the passage |
 | 1 | Some small rules have no test: entries skipped in 1.4 and 1.5, old `<mark>` tags, negative tolerance | tests added |
 | 1 | 50,000 unclosed tags take half a minute | fixed |
+| 2 | A working exercise changes if it has a gap in `!!` and also an entry without an answer | fixed: such gaps only count if there are entries for all gaps |
+| 2 | Entries of 1.5 with mode `global` are skipped wrongly if the exercise has the mode for several options (both) | fixed, and the test now tests the rule |
+| 2 | A gap without any answer is reported as "several options" in that mode | fixed |
+| 2 | A hint is lost if NDLA's upgrade has moved it to an empty wrong answer | fixed |
+| 2 | No test notices if the fixed order of options gets lost | test added |
+| 2 | The last word of a paragraph and the first of the next one become one word in passages | fixed |
+| 2 | An empty medium isn't left out in our own format | fixed |
+| 2 | Question: what H5P's text editor does with `<mark>` | added to P4.1 (S5) |
+| 2 | Question: a correct answer that is only `/` makes a blank in 1.1 that should stay empty. We don't show it | open for the sign-off |
 
 ## Sign-off
 

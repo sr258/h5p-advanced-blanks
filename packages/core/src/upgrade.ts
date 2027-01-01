@@ -92,10 +92,13 @@ function fromGroup(entry: Json): OldBlank {
 function fromAlternatives(
     alternatives: Json[],
     mode: unknown,
+    exerciseMode: unknown,
     slashSeparates: boolean
 ): OldBlank {
     const correct = alternatives.filter(({ isCorrect }) => isCorrect === true);
-    const hint = correct
+    const hasCorrect = correct.some((answer) => string(answer['text']) !== '');
+    // NDLA's upgrade leaves the hint at a wrong answer if there is no correct one
+    const hint = (hasCorrect ? correct : alternatives)
         .map((answer) => string(answer['hint']))
         .find((text) => text !== '');
     const blank = {
@@ -113,22 +116,30 @@ function fromAlternatives(
                 : wrongAnswers(texts, object(answer['optionsIncorrect']));
         })
     };
-    const counts = mode === 'selectionMultiple' ? correct : correct.slice(0, 1);
+    const usedMode = blank.mode === 'global' ? exerciseMode : blank.mode;
+    const counts =
+        usedMode === 'selectionMultiple' ? correct : correct.slice(0, 1);
     return {
         blank,
         isSkipped: !counts.some((answer) => string(answer['text']) !== '')
     };
 }
 
-function readBlank(entry: unknown): OldBlank {
+function readBlank(entry: unknown, exerciseMode: unknown): OldBlank {
     if (Array.isArray(entry)) {
-        return fromAlternatives(entry.map(object), 'global', true);
+        return fromAlternatives(
+            entry.map(object),
+            'global',
+            exerciseMode,
+            true
+        );
     }
     const group = object(entry);
     return Array.isArray(group['alternativesList'])
         ? fromAlternatives(
               list(group['alternativesList']).map(object),
               group['mode'],
+              exerciseMode,
               false
           )
         : fromGroup(group);
@@ -180,7 +191,8 @@ const textOf = (html: string): string =>
 /**
  * Old versions give the gaps to the entries one after the other, without skipped entries and gaps
  * inside of passages. If that leaves no gap or answer over, the author saw a working exercise, and
- * nothing changes. Otherwise each answer belongs to the gap it was written for.
+ * nothing changes. Otherwise each answer belongs to the gap it was written for. Gaps inside of passages
+ * only count if there are entries for all gaps. If not, the author didn't mean them.
  */
 function convertBlanks(
     text: string,
@@ -189,8 +201,12 @@ function convertBlanks(
     const used = entries.filter(({ isSkipped }) => !isSkipped);
     const skipped = entries.filter(({ isSkipped }) => isSkipped);
     const asBefore = convertText(text, false);
-    const fits = gapsIn(asBefore) === used.length;
-    const converted = fits ? asBefore : convertText(text, true);
+    const withAllGaps = convertText(text, true);
+    const converted =
+        gapsIn(asBefore) !== used.length &&
+        gapsIn(withAllGaps) <= entries.length
+            ? withAllGaps
+            : asBefore;
     const keepsPlaces = gapsIn(converted) > used.length;
     return {
         text: converted,
@@ -248,7 +264,11 @@ function convertBehaviour(old: Json, isNdla: boolean): StoredBehaviour {
     };
 }
 
-function convertMedia(media: Json, behaviour: Json): StoredContent['media'] {
+/** Leaves out an empty medium, which H5P's editor stores while none is chosen. */
+export function readMedia(
+    media: Json,
+    behaviour: Json
+): StoredContent['media'] {
     // In 1.0 the medium isn't in a group, and the switch is in the behaviour
     const isGroup = 'type' in media || 'disableImageZooming' in media;
     const type = object(isGroup ? media['type'] : media);
@@ -278,11 +298,11 @@ export function upgradeContent(params: unknown): StoredContent {
         );
     const { text, blanks } = convertBlanks(
         string(content['blanksText']),
-        entries.map(readBlank)
+        entries.map((entry) => readBlank(entry, behaviour['mode']))
     );
     return {
         ...old,
-        media: convertMedia(object(old['media']), behaviour),
+        media: readMedia(object(old['media']), behaviour),
         content: {
             task: string(content['task']),
             blanksText: text,

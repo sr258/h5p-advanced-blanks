@@ -255,7 +255,7 @@ export async function load(
             }
         };
         const onResponse = (response: Response) => {
-            if (!response.ok() && isScript(response.request())) {
+            if (response.status() >= 400 && isScript(response.request())) {
                 missing.push(`${response.url()} (${response.status()})`);
             }
         };

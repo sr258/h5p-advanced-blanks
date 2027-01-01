@@ -7,7 +7,11 @@ import {
 
 /** As the learner sees it */
 const plain = (html: string) =>
-    decodeEntities(html.replace(/<[^>]*>/g, ''))
+    decodeEntities(
+        html
+            .replace(/<(?:\/(?:p|div|li)|br)\b[^>]*>/g, ' ')
+            .replace(/<[^>]*>/g, '')
+    )
         .replace(/\s+/g, ' ')
         .trim();
 
@@ -53,7 +57,10 @@ export function describeExercise(exercise: Exercise): string {
         .replace(
             /<mark data-passage="(\d+)">([^<]*(?:<\/mark><mark data-passage="\1">[^<]*)*)<\/mark>/g,
             (_, _passage, words: string) =>
-                `{${words.replace(/<[^>]*>/g, '').trim()}}`
+                words
+                    .replace(/<[^>]*>/g, '')
+                    // Spaces at the edges stay outside
+                    .replace(/^(\s*)(.*?)(\s*)$/s, '$1{$2}$3')
         );
     return [
         // One line for each paragraph, row or item

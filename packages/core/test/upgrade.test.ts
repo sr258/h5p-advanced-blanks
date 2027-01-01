@@ -273,6 +273,34 @@ describe('upgradeContent', () => {
         expect(look(ours)).toBe('<p>Stop!! now!! [went|ran]</p>');
     });
 
+    it('REQ-ANS-05: the fixed order of 1.4 and 1.5 stays', () => {
+        for (const behaviour of [
+            { randomAnswers: false },
+            { selectionSettings: { randomAnswers: false } }
+        ]) {
+            expect(
+                upgradeContent({ behaviour }).behaviour.selectionSettings
+                    .randomAnswers
+            ).toBe(false);
+        }
+    });
+
+    it('REQ-EDT-04: a hint is kept if its entry has no correct answer', () => {
+        const hintOf = (...answers: object[]) =>
+            upgradeContent({
+                content: { blanksText: '___', blanksList: [answers] }
+            }).content.blanksList[0]?.hint;
+        // The upgrade to 1.4 stores it like this
+        expect(hintOf({ text: '', isCorrect: false, hint: 'x' })).toBe('x');
+        // Not shown in 1.4, because it belongs to a wrong answer
+        expect(
+            hintOf(
+                { text: 'a', isCorrect: true },
+                { text: 'b', isCorrect: false, hint: 'x' }
+            )
+        ).toBeUndefined();
+    });
+
     it('REQ-EDT-04: switches that are missing are off, as in the old versions', () => {
         const { behaviour } = upgradeContent({ behaviour: {} });
         expect(behaviour).toMatchObject({
@@ -437,6 +465,39 @@ describe('gaps and answers that do not line up', () => {
         );
     });
 
+    it.each([
+        // As many gaps as entries, if the one in the passage stays text
+        [
+            'Stop!! Fill the ___ now!! She ___. He ___.',
+            ['went', ''],
+            'Stop Fill the __ now She [went]. He .'
+        ],
+        [
+            'Stop!! Fill the ___ now!! She ___. He ___. I ___.',
+            ['went', '', 'did'],
+            'Stop Fill the __ now She [went]. He . I [did].'
+        ],
+        // Not enough entries for all gaps
+        [
+            'Stop!! ___ Go!! Then ___ and ___.',
+            ['x'],
+            'Stop __ Go Then [x] and .'
+        ],
+        // Enough, also if some are left
+        [
+            'Stop!! ___ Go!! Then ___.',
+            ['one', 'two', 'three'],
+            'Stop [one] Go Then [two].'
+        ]
+    ])(
+        'REQ-EDT-04: a gap between exclamation marks only counts if there are entries for all gaps (%s, %j)',
+        (html, answers, expected) => {
+            expect(look(old(html, answers)).replace(/<[^>]*>/g, '')).toBe(
+                expected
+            );
+        }
+    );
+
     it('REQ-HLT-02: a gap that counts does not change which passage is meant', () => {
         const at = (highlight: number) =>
             readContent({
@@ -458,7 +519,7 @@ describe('gaps and answers that do not line up', () => {
                     ]
                 }
             });
-        expect(at(-1).passages).toEqual(['Yesterday', 'he  home']);
+        expect(at(-1).passages).toEqual(['Yesterday', 'he home']);
         expect(
             [-1, -2].map(
                 (highlight) =>
@@ -489,21 +550,30 @@ describe('gaps and answers that do not line up', () => {
                 { alternativesList: [answer('two')] }
             ])
         ).toBe('A [one] B [two]');
-        // With several options, any of them does
-        expect(
+        // With several options, any of them does, also if that is the mode of the exercise
+        const several = (own: string, whole: string) =>
             readContent({
                 content: {
-                    blanksText: 'A ___ B ___',
+                    blanksText: 'A ___',
                     blanksList: [
                         {
-                            mode: 'selectionMultiple',
+                            mode: own,
                             alternativesList: [answer(''), answer('one')]
                         },
-                        { alternativesList: [answer('two')] }
+                        { mode: 'typing', alternativesList: [answer('two')] }
                     ]
-                }
-            }).text
-        ).toEqual(['A ', { unsupported: 0 }, ' B ', { blank: 0 }]);
+                },
+                behaviour: { mode: whole }
+            }).text;
+        expect(several('selectionMultiple', 'typing')).toEqual([
+            'A ',
+            { unsupported: 0 }
+        ]);
+        expect(several('global', 'selectionMultiple')).toEqual([
+            'A ',
+            { unsupported: 0 }
+        ]);
+        expect(several('global', 'typing')).toEqual(['A ', { blank: 0 }]);
     });
 
     it('REQ-EDT-04: what the author wrote for an unused entry is kept', () => {

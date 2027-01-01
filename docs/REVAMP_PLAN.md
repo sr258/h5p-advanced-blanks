@@ -127,6 +127,7 @@ Record what the existing versions do before anything is replaced.
 ## P4 Editor (`packages/editor`)
 
 - ⬜ P4.1 **Spike:** chip, popover, save and reload in the Lumi editor, standalone and inside a container.
+      Passages must survive, also the empty `<mark></mark>` between two. H5P's own text editor wasn't tested with them.
       If it fails, stop and reopen [ADR 0005](decisions/0005-prosemirror-editor.md)
 - ⬜ P4.2 Text formatting equal to the current field
 - ⬜ P4.3 Blank chips: insert, convert selection, move, copy, delete, undo

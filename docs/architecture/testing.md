@@ -89,7 +89,7 @@ Where our version won't do what the recordings say. Add a line with the requirem
 | Special spaces in the right answer cost the point, and a dropdown goes empty (#69) | The answer stays visible and gives the point | REQ-ANS-02 |
 | Another case or extra spaces score 0 before the check. If case matters, extra spaces also do after it | The same score before and after, with the point | REQ-ANS-02, REQ-SCO-01 |
 | A blank without a correct answer is skipped, and later answers shift to the gap before, if there are more gaps than answers | Each answer goes to the gap it was written for. The gap without an answer isn't shown | REQ-EDT-04, REQ-CNT-01 |
-| "Stop!! \_\_\_ Go!!" is a passage with underscores as text, and later answers shift | If there are not as many gaps as answers, the gap in it counts. It stays a passage. Otherwise the same as before, with two underscores | REQ-EDT-04 |
+| "Stop!! \_\_\_ Go!!" is a passage with underscores as text, and later answers shift | If the gaps don't fit the answers, but there are entries for all gaps, the gap in it counts. It stays a passage. Otherwise the same as before, with two underscores | REQ-EDT-04 |
 | A slash at the start or end of the right answer gives the point for an empty blank | It doesn't | REQ-ANS-03 |
 | An answer of only spaces counts as an answer, and is marked as wrong | To decide in S4 | REQ-CHK-01, REQ-SOL-02 |
 | With accepted typos, a wrong answer close to the right one is marked as wrong, but gives the point | To decide in S4: marked as wrong, but the point? | REQ-ANS-04 |

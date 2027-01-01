@@ -36,6 +36,9 @@ export function parseCloze(html: string): Cloze {
     /** What follows the last passage. `undefined` if the next mark can't belong to it. */
     let between: { text: string; hasBlock: boolean } | undefined;
 
+    /** A block has ended or started since the last words of the passage */
+    let isNewBlock = false;
+
     const add = (part: string) => {
         const last = parts.at(-1);
         if (typeof last === 'string') {
@@ -62,6 +65,7 @@ export function parseCloze(html: string): Cloze {
             (between.text === '' || between.hasBlock);
         if (!goesOn) {
             passages.push('');
+            isNewBlock = false;
         }
     };
     const addText = (text: string) => {
@@ -73,7 +77,9 @@ export function parseCloze(html: string): Cloze {
             return;
         }
         startContent();
-        passages[passages.length - 1] += decodeEntities(text);
+        passages[passages.length - 1] +=
+            (isNewBlock ? ' ' : '') + decodeEntities(text);
+        isNewBlock = false;
         // Each text has its own mark, so that marks never overlap with other tags
         add(
             /^\s*\n\s*$/.test(text)
@@ -107,10 +113,17 @@ export function parseCloze(html: string): Cloze {
             hasContent = false;
         } else {
             add(part);
-            if (between && block.test(part)) {
-                between.hasBlock = true;
+            if (block.test(part)) {
+                isNewBlock = true;
+                if (between) {
+                    between.hasBlock = true;
+                }
             }
         }
     }
-    return { parts, gaps, passages };
+    return {
+        parts,
+        gaps,
+        passages: passages.map((words) => words.replace(/\s+/g, ' '))
+    };
 }

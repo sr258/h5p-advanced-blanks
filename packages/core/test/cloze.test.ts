@@ -61,10 +61,18 @@ describe('parseCloze', () => {
         const { passages, parts } = parseCloze(
             '<p>a <mark>end</mark></p>\n<p><mark>start</mark> b</p>'
         );
-        expect(passages).toEqual(['endstart']);
+        // A new paragraph also separates words
+        expect(passages).toEqual(['end start']);
         expect(parts.join('')).toBe(
             '<p>a <mark data-passage="0">end</mark></p>\n<p><mark data-passage="0">start</mark> b</p>'
         );
+    });
+
+    it('REQ-HLT-02: words of two blocks in one mark do not become one', () => {
+        expect(
+            parseCloze('<mark><p>a</p>\n<p>b<br>c<em>d</em></p></mark>')
+                .passages
+        ).toEqual(['a b cd']);
     });
 
     it('REQ-HLT-02: an empty mark keeps neighbours apart', () => {
@@ -87,7 +95,7 @@ describe('parseCloze', () => {
         const long = 'word '.repeat(100);
         expect(parseCloze(`<mark>${long}</mark>___`).passages).toEqual([long]);
         expect(parseCloze('<mark>has ___ been</mark> ___')).toMatchObject({
-            passages: ['has  been'],
+            passages: ['has been'],
             gaps: [1, 1]
         });
     });

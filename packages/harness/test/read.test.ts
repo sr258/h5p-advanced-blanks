@@ -52,6 +52,15 @@ PROBLEM: entry 3: the passage for "stay" is missing`);
         expect(show('hints')).toContain('hint: It is <even> & small');
     });
 
+    it('keeps the words of two paragraphs apart', () => {
+        expect(show('exclamation-marks-unused')).toContain(
+            'Stop {Fill the __ now}'
+        );
+        expect(show('highlights-formatted')).toContain(
+            '{highlights: end start}'
+        );
+    });
+
     it('runs, and names what it does not know', () => {
         expect(
             execFileSync('node', [command, 'hints'], { encoding: 'utf-8' })

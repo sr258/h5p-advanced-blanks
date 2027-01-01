@@ -11,6 +11,10 @@ import type { Moment } from './play.ts';
 import type { Recording } from './recordings.ts';
 import type { Params } from './upgrade.ts';
 
+/** Words without spaces, because browsers join the words of two paragraphs */
+const wordsOf = (passages: string[]) =>
+    passages.map((words) => words.replace(/\s+/g, ''));
+
 /** Without the elements that the versions put around the text, the blanks and the passages */
 const bare = (html: string) =>
     html
@@ -41,6 +45,7 @@ const intended: [fixture: string, versions: string[], what: string[]][] = [
     // REQ-EDT-04: answers go to the gap they were written for
     ['missing-answer', all, ['text']],
     ['exclamation-marks', all, ['text', 'points', 'feedback, passage']],
+    ['exclamation-marks-unused', all, ['text']],
     // REQ-EDT-04: two underscores instead of three, because three are a gap
     ['exclamation-marks-fit', all, ['text', 'feedback, passage']],
     // REQ-HLT-02: valid HTML, and formatting instead of visible tags
@@ -132,7 +137,9 @@ export function differences(params: Params, recording: Recording): string[] {
         const isSame =
             words === undefined
                 ? moment.highlighted.every((old) => before.includes(old))
-                : moment.highlighted.includes(words);
+                : wordsOf(moment.highlighted).includes(
+                      wordsOf([words])[0] ?? ''
+                  );
         if (!isSame) {
             compare(`${what}, passage`, words ?? null, moment.highlighted);
         }

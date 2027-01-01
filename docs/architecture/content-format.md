@@ -86,7 +86,7 @@ In all old versions:
   exclamation marks stay. A passage that is only tags gets a space, because passages are counted.
 - **Gaps and answers that don't line up:** the old versions skip entries without a correct answer, and don't see a gap in a
   passage. If that leaves as many gaps as answers, nothing changes; a gap in a passage gets two underscores, so that it
-  isn't one. Otherwise such gaps count, and the passage stays around them. If there are still more gaps than answers, the entries without an answer keep their
+  isn't one. Otherwise such gaps count if there are entries for all gaps, and the passage stays around them. If there are still more gaps than answers, the entries without an answer keep their
   place. If not, they move to the end of the list, or are left out if they are empty.
 - **Empty answers** from a slash at the start or end are left out, and wrong answers with neither text, feedback nor highlight.
 - **Missing switches** are off, as the old versions read them. Only the random order is on.

@@ -13,7 +13,7 @@ import {
 } from './format.ts';
 import { insertSnippets } from './snippets.ts';
 import { cleanText, decodeEntities, escapeHtml, parseNumber } from './text.ts';
-import { isObject, list, upgradeContent } from './upgrade.ts';
+import { isObject, list, readMedia, upgradeContent } from './upgrade.ts';
 
 /** A feedback or a hint */
 export interface Message {
@@ -156,11 +156,6 @@ function readBlank(
 ): Blank | undefined {
     const ownMode = blankModes.find((mode) => mode === stored.mode);
     const mode = ownMode === 'global' || !ownMode ? exerciseMode : ownMode;
-    if (mode === 'selectionMultiple') {
-        problems.push({ type: 'several options', entry });
-        return undefined;
-    }
-
     const answers = list(stored.alternativesList).filter(isObject);
     const correctAnswers = [
         ...new Set(
@@ -172,6 +167,10 @@ function readBlank(
     ];
     if (correctAnswers.length === 0) {
         problems.push({ type: 'no correct answer', entry });
+        return undefined;
+    }
+    if (mode === 'selectionMultiple') {
+        problems.push({ type: 'several options', entry });
         return undefined;
     }
 
@@ -296,9 +295,7 @@ export function readContent(params: unknown): Exercise {
         }),
         passages: cloze.passages,
         blanks,
-        media: isObject(stored.media)
-            ? stored.media
-            : { disableImageZooming: false },
+        media: readMedia(isObject(stored.media) ? stored.media : {}, {}),
         behaviour,
         problems
     };
