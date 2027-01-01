@@ -180,7 +180,7 @@ Round 5 was the last one, so its findings aren't fixed. Findings per round (code
 - The findings of round 5 are fixed at the start of S3 (P2.0). The blank without an answer is a question for its planning.
 - Three ideas from NDLA are taken over: the solution next to the answer (REQ-SOL-01), hints that stay usable (REQ-FBK-03),
   and a message if there are no blanks (REQ-CNT-01).
-- CI: the new job has never run, it needs a push.
+- CI passed on GitHub at the first push, also the browser tests (run 53184095874).
 
 **Checked / not checked:** `npm run check` passes: 293 unit tests and 260 browser tests, about two minutes. Each recording was
 played again many times with the same result. A fresh clone with an empty cache worked after the implementation (before the
