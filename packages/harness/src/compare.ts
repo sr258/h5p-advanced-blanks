@@ -1,0 +1,189 @@
+/**
+ * Compares how our version reads an exercise with what an old version showed.
+ */
+import {
+    cleanText,
+    readContent,
+    type Exercise,
+    type Message
+} from '@advanced-blanks/core';
+import type { Moment } from './play.ts';
+import type { Recording } from './recordings.ts';
+import type { Params } from './upgrade.ts';
+
+/** Without the elements that the versions put around the text, the blanks and the passages */
+const bare = (html: string) =>
+    html
+        // Browsers write these as they are
+        .replaceAll('&quot;', '"')
+        .replaceAll('&#039;', "'")
+        .replace(/<\/?(div|span|mark)( (class|data-passage)="[^"]*")?>/g, '')
+        .trim();
+
+const textOf = ({ text }: Exercise) =>
+    text
+        .map((part) => (typeof part === 'string' ? part : `[${part.blank}]`))
+        .join('');
+
+/**
+ * The differences that we want. All others are mistakes. The reasons are in docs/architecture/testing.md.
+ * "feedback" stands for the feedback of any blank, and so on.
+ */
+const all = ['1.1.0', '1.2.7', '1.4.0', '1.5.1'];
+const ndla = ['1.4.0', '1.5.1'];
+const intended: [fixture: string, versions: string[], what: string[]][] = [
+    // REQ-EDT-04: answers go to the gap they were written for
+    ['missing-answer', all, ['text']],
+    ['exclamation-marks', all, ['text', 'points']],
+    // REQ-EDT-04: two underscores instead of three, because three are a gap
+    ['exclamation-marks-fit', all, ['text', 'feedback, passage']],
+    // REQ-HLT-02: valid HTML, and formatting instead of visible tags
+    ['highlights-formatted', all, ['text']],
+    ['highlights-formatted', ndla, ['feedback, passage']],
+    // REQ-ANS-02: spaces
+    ['spaces', all, ['solution']],
+    ['spaces-select', all, ['options']],
+    // REQ-ANS-03: 1.5 loses all correct answers but the first
+    ['several-answers-select', ['1.5.1'], ['options']],
+    // REQ-ANS-06: not supported yet
+    ['ndla-1.5-modes', ['1.5.1'], ['text', 'points', 'options', 'solution']],
+    // REQ-CNT-01: the player will show its own message
+    ['no-blanks', ndla, ['task', 'text']],
+    // REQ-CNT-02
+    ['snippets', all, ['feedback']],
+    ['snippets-nested', all, ['feedback']],
+    ['snippets-plain', all, ["the old version doesn't start"]],
+    ['snippets-special', all, ['feedback']]
+];
+
+export const intendedFor = (fixture: string, version: string): string[] =>
+    intended
+        .filter(
+            ([name, versions]) => name === fixture && versions.includes(version)
+        )
+        .flatMap(([, , what]) => what)
+        .sort();
+
+/** "feedback, passage" for "feedback 0, passage: ..." */
+export const kindsOf = (found: string[]): string[] =>
+    [
+        ...new Set(
+            found.map((text) => text.replace(/:.*$/s, '').replace(/ \d+/, ''))
+        )
+    ].sort();
+
+/** What belongs to an answer. `undefined` if it fits none exactly, which only the evaluation can judge. */
+function feedbackFor(
+    { blanks, behaviour }: Exercise,
+    index: number,
+    value: string
+): Message | null | undefined {
+    const blank = blanks[index];
+    const same = (answer: string) =>
+        cleanText(answer).toLowerCase() === cleanText(value).toLowerCase();
+    if (!blank || blank.correctAnswers.some(same)) {
+        return undefined;
+    }
+    const wrong = blank.wrongAnswers.find(({ text }) => same(text));
+    if (wrong) {
+        return wrong.feedback ?? null;
+    }
+    return behaviour.typingSettings.spellingErrorBehaviour === 'mistake'
+        ? (blank.anyOtherAnswer ?? null)
+        : undefined;
+}
+
+/** Names what is different. The same thing is named only once. */
+export function differences(params: Params, recording: Recording): string[] {
+    const exercise = readContent(params);
+    if ('doesNotStart' in recording) {
+        return ["the old version doesn't start"];
+    }
+    const found = new Set<string>();
+    const compare = (what: string, ours: unknown, old: unknown) => {
+        if (JSON.stringify(ours) !== JSON.stringify(old)) {
+            found.add(
+                `${what}: ${JSON.stringify(ours)} instead of ${JSON.stringify(old)}`
+            );
+        }
+    };
+    const compareMessage = (
+        what: string,
+        message: Message | null,
+        moment: Moment
+    ) => {
+        compare(
+            what,
+            message && bare(message.html),
+            moment.message && bare(moment.message)
+        );
+        const words =
+            message?.passage === undefined
+                ? undefined
+                : exercise.passages[message.passage];
+        // Old versions leave earlier passages highlighted, so only the needed one is looked for
+        if (words !== undefined && !moment.highlighted.includes(words)) {
+            compare(`${what}, passage`, words, moment.highlighted);
+        }
+    };
+
+    compare('task', exercise.task, recording.exercise.task);
+    compare('text', bare(textOf(exercise)), bare(recording.exercise.text));
+    for (const moment of recording.moments) {
+        if (!('blanks' in moment) || moment.notPossible) {
+            continue;
+        }
+        compare('points', exercise.blanks.length, moment.maxScore);
+        moment.blanks.forEach((blank, index) => {
+            const ours = exercise.blanks[index];
+            const solution =
+                blank.solution ??
+                (blank.mark === 'solution' && blank.value !== ''
+                    ? blank.value
+                    : undefined);
+            if (solution !== undefined) {
+                compare(`solution ${index}`, ours?.correctAnswers[0], solution);
+            }
+            if (
+                Array.isArray(blank.options) &&
+                exercise.behaviour.selectionSettings.selectAlternatives ===
+                    'alternatives'
+            ) {
+                compare(
+                    `options ${index}`,
+                    [
+                        ...(ours?.correctAnswers ?? []),
+                        ...(ours?.wrongAnswers.map(({ text }) => text) ?? [])
+                    ].sort(),
+                    blank.options.filter((option) => option !== '').sort()
+                );
+            }
+        });
+        const { after } = moment;
+        if (typeof after !== 'object') {
+            continue;
+        }
+        if ('hint' in after) {
+            compareMessage(
+                `hint ${after.hint}`,
+                exercise.blanks[after.hint]?.hint ?? null,
+                moment
+            );
+        }
+        const opened =
+            'open' in after
+                ? after.open
+                : 'focus' in after
+                  ? after.focus
+                  : undefined;
+        const blank = opened === undefined ? undefined : moment.blanks[opened];
+        // Without the mark, nothing opens
+        if (opened !== undefined && blank?.mark === 'wrong') {
+            const feedback = feedbackFor(exercise, opened, blank.value);
+            if (feedback !== undefined) {
+                compareMessage(`feedback ${opened}`, feedback, moment);
+            }
+        }
+    }
+    return [...found];
+}

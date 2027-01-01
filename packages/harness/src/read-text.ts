@@ -1,0 +1,64 @@
+import type { Exercise, Message, Problem } from '@advanced-blanks/core';
+
+const plain = (html: string) =>
+    html
+        .replace(/<[^>]*>/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+
+function nameOf(problem: Problem): string {
+    switch (problem.type) {
+        case 'gap without answer':
+            return `gap ${problem.gap + 1} has no answer and isn't shown`;
+        case 'answer without gap':
+            return `entry ${problem.entry + 1} has no gap in the text`;
+        case 'no correct answer':
+            return `entry ${problem.entry + 1} has no correct answer and isn't shown`;
+        case 'missing passage':
+            return `entry ${problem.entry + 1}: the passage for "${problem.answer}" is missing`;
+        case 'several options':
+            return `entry ${problem.entry + 1}: choosing several options isn't supported yet, so it doesn't count`;
+    }
+}
+
+/** How we read an exercise, for people. Blanks are counted from 1. */
+export function describeExercise(exercise: Exercise): string {
+    const { text, passages, blanks, behaviour, problems } = exercise;
+    const message = ({ html, passage }: Message) =>
+        [
+            plain(html),
+            passage !== undefined &&
+                `{highlights: ${passages[passage]?.trim()}}`
+        ]
+            .filter(Boolean)
+            .join(' ');
+    const html = text
+        .map((part) =>
+            typeof part === 'string'
+                ? part.replace(/<mark[^>]*>(.*?)<\/mark>/gs, '{$1}')
+                : `[${part.blank + 1}]`
+        )
+        .join('');
+    return [
+        // One line for each paragraph, row or item
+        ...html
+            .split(/<\/(?:p|li|tr|h\d)>/)
+            .map(plain)
+            .filter((line) => line !== ''),
+        '',
+        ...blanks.flatMap((blank, index) => [
+            `[${index + 1}] ${blank.correctAnswers.join(' | ')} (${blank.mode}${blank.tolerance > 0 ? `, ± ${blank.tolerance}` : ''})`,
+            ...blank.wrongAnswers.map(
+                ({ text: answer, feedback }) =>
+                    `    wrong: ${answer}${feedback ? ` -> ${message(feedback)}` : ''}`
+            ),
+            ...(blank.anyOtherAnswer
+                ? [`    any other -> ${message(blank.anyOtherAnswer)}`]
+                : []),
+            ...(blank.hint ? [`    hint: ${message(blank.hint)}`] : [])
+        ]),
+        '',
+        `${blanks.length} points. After "Check": ${behaviour.afterCheck === 'lock' ? 'locked' : 'can be corrected'}`,
+        ...problems.map((problem) => `PROBLEM: ${nameOf(problem)}`)
+    ].join('\n');
+}

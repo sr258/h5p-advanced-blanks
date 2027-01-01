@@ -78,6 +78,7 @@ npm run check:size           # player size, after a build
 npm run test:e2e             # pack, then Playwright tests in the Lumi harness; npm run e2e -- -g <title> for some
 npm run harness              # local Lumi server with the old versions and all fixtures
 npm run harness:show -- <fixture> <version>  # play a fixture, print the result, take pictures
+npm run read -- <fixture or .h5p file>  # print how packages/core reads an exercise
 npm run record               # add recordings that are missing; never changes one
 ```
 
