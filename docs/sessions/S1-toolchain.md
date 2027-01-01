@@ -21,7 +21,7 @@ deleting the old code (P1.9), pushing.
 | P1.3 CI | ✅ | Workflow is valid; each of its commands passes locally. Seen running only after a push |
 | P1.4 Husky hooks | ✅ | A commit with a lint or format error and a push with a failing test are refused |
 | P1.5 Worktree setup | ✅ | Works in a fresh temporary worktree; a second run skips the install |
-| P1.6 Dependency updates | 👀 | Renovate's config validator. Secret scanning: Sebastian |
+| P1.6 Dependency updates | ✅ | Renovate's config validator. Secret scanning: Sebastian |
 | P1.7 Requirement check | ✅ | Unit tests for untested, unlisted, listed but tested, and unknown ids |
 | P1.8 Size limit | ✅ | Unit tests just below and above the limit |
 
@@ -129,7 +129,7 @@ the files. **Not checked:** CI and Renovate running on GitHub, installing the pa
    the commit is refused. Then `git rm -f packages/core/src/bad.ts`.
 4. `cd legacy && npm ci && npm run build:prod`: the old version still builds.
 
-**Open:**
+**Open:** (at handover; CI, secret scanning and Renovate are done since)
 
 - CI (P1.3) has not run: it needs a push.
 - Secret scanning (P1.6): a repository setting.
@@ -143,7 +143,8 @@ the files. **Not checked:** CI and Renovate running on GitHub, installing the pa
 Some were reported by both.
 
 **Result:** 2027-01-01, "looks good, push", taken as the sign-off. CI then passed on GitHub (run 53165126380).
-P1.6 stays 👀: GitHub still reports secret scanning as off, and Renovate isn't installed.
+Merged into `main` and pushed; CI passed there too. P1.6 was done later that day: secret scanning is on,
+`main` is the default branch and Renovate opened its dashboard (issue #72).
 
 **Better next time:** (suggestions; ✔ is already done with consent)
 
