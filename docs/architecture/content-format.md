@@ -66,6 +66,8 @@ To decide in S3, with the `change-content-format` skill:
   characters, so "Stop!! … Go!!" in old content must not become a highlight.
 - A highlight for the hint (REQ-HLT-01): new optional fields at the blank.
 - "Only the first answer counts" (REQ-SCO-03): new optional field in `behaviour`, off if missing.
+- Correct or lock after "Check" (REQ-CHK-03): new optional field in `behaviour`. If it is missing, learners can correct;
+  the upgrade from 1.4 and 1.5 has to write "locked".
 - Saved state (REQ-SCO-03, REQ-STA-01): 1.1 saves a list of answers. Ours also needs to know which blanks were
   marked wrong, and must still read the old list.
 

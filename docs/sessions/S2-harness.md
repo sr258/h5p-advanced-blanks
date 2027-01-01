@@ -1,0 +1,81 @@
+# S2: Harness and references
+
+Phase: implement
+Branch: `session/s2-harness`, base: `58129f1`
+
+## Plan
+
+**Goal:** the four old versions run in a local Lumi server, and what they do is recorded in this repository. Later
+sessions compare the new code with it.
+
+**Not included:** new player, editor or core code; Firefox and WebKit (S7); Column and Question Set (S7); running
+upgrades (S10); pushing.
+
+**Requirements:** none is implemented. REQ-CHK-03 is new and REQ-ANS-02 is extended (see the decisions).
+
+| Task | State | Tests |
+| --- | --- | --- |
+| P0.2 Build the old versions | ⬜ | Unit: pins, broken and interrupted builds, wrong checksum. Real build in CI |
+| P0.1 Lumi server and Playwright | ⬜ | e2e: every version plays and opens in the editor; our package installs |
+| P0.3 Fixtures | ⬜ | Unit: each has valid content and steps; e2e: each loads in every version |
+| P0.5 Recordings | ⬜ | e2e: replaying gives the stored results; unit: an existing recording is never overwritten |
+| P0.6 Defects | ⬜ | One test for each defect that shows it in the old version |
+| P0.4 Real packages, local only | ⬜ | Run with the ten packages; unit: clear message without the folder |
+| P0.7 Skill `verify-in-lumi` | ⬜ | Docs check; follow the skill once |
+
+### Acceptance criteria
+
+- **P0.2:** one file pins the commit of each old version, each needed H5P library, and H5P core and editor.
+  `npm run harness:setup` downloads and builds them into a cache outside the repository, without running install
+  scripts of packages. A second run does nothing. An interrupted or failed build is never used. Several worktrees
+  can share the cache. 1.1.0 is built from its tag with the repaired lock file of `legacy/`.
+- **P0.1:** `npm run harness` starts Lumi with all versions and a page that lists every fixture, to play in each
+  version or open in the editor. `npm run harness -- --only 1.1.0` installs one version, because Lumi's editor
+  upgrades old content if a newer version is there. Each start begins empty. `npm run test:e2e` runs Playwright in
+  Chromium. `npm run check` and CI include it, and the requirement check reads its titles. The package from
+  `npm run pack` can be installed.
+- **P0.3:** the 17 existing cases stay as they are. New: highlights (positions, over 40 characters, `!!` as
+  punctuation), feedback in each mode, any other answer, snippets (twice, similar names), hints, table, several correct
+  answers, `/`, missing correct answer, more gaps than answers and the reverse, 10+ underscores in text and task, double
+  and special spaces, typos, HTML as input, overall feedback. For 1.4 and 1.5 only: own modes per blank, numbers,
+  choosing several. Each fixture has steps: what to answer, check, open, retry, and reload.
+- **P0.5:** for each fixture, version and step: score and maximum, value and mark of each blank, options, feedback,
+  hint and highlighted text, visible buttons, overall feedback, saved state, and the xAPI statement "answered". Content
+  in the old format reaches 1.1, 1.4 and 1.5 through their own `upgrades.js`. Two runs give the same result. The command
+  for recording only adds missing files.
+- **P0.6:** the list in the plan says for each defect which versions have it and which fixture shows it. Wrong entries
+  are corrected. #69 and new finds are added.
+- **P0.4:** `npm run test:real -- <folder>` plays the packages in their own version 1.0.1 and in the four others, and
+  reports differences. Results stay on this machine; the repository only gets counts.
+- **P0.7:** an agent can start the harness, load a fixture, check it and take a screenshot by following the skill.
+
+**Decisions by Sebastian:** (2027-01-01)
+
+- Authors choose whether learners can correct after "Check" or blanks are locked ("two modes, selectable by author"):
+  REQ-CHK-03.
+- Extra spaces in the author's answer are ignored and the answer gives the point (#69): REQ-ANS-02. Affected exercises
+  score higher than in 1.1, which is an intended difference.
+- The old versions are built from pinned commits into a cache. Nothing of them is committed.
+- CI replays all recordings on every push.
+
+**Defaults for open points:**
+
+- H5P core and editor: the commits that the Lumi repository uses. The newest ones break its editor.
+- New dev dependencies: `@lumieducation/h5p-server`, `@lumieducation/h5p-express`, `express`, `@types/express`,
+  `@playwright/test`.
+- `underscore` is overridden to 1.13.8 or newer. `h5p-server` brings 1.13.6, which `npm audit` reports as high.
+- Cache: `~/.cache/h5p-advanced-blanks`, or the folder in `H5P_HARNESS_CACHE`.
+- xAPI "interacted" isn't recorded: 1.1 sends it for every key. Ids, times and the user are left out.
+- Random order is made repeatable. Where the choice of options is random, only their number is recorded.
+- Reference tests don't name requirement ids, because they test the old versions.
+- The pre-push hook doesn't run the e2e tests.
+- If a version can't play a fixture, that is recorded as its result.
+
+**How Sebastian will check it:** start the harness, play some fixtures in several versions, compare the defect list with
+what he sees, change a recording and watch the test fail. About ten minutes.
+
+**Found while preparing:** all four versions build and play in Lumi 11.0.47. Saved answers are restored. #69 is
+reproduced. Defect 10 is about the task description, not long blanks: the report view takes each `__________` as a
+blank.
+
+**Approved:** 2027-01-01, "Approved". Locked exercises stay locked after a reload ("Stay locked").

@@ -43,6 +43,8 @@ As a learner, I want unimportant differences to be ignored, so that I'm judged o
 - [ ] Spaces at the start and end and repeated spaces are ignored.
 - [ ] Upper and lower case is ignored unless the author turned on "Case sensitive".
 - [ ] If case is ignored, a correct answer is changed to the author's spelling after the check.
+- [ ] 🟠 Repeated or special spaces inside the author's answer are ignored too. The right answer stays visible and
+      gives the point, also in a dropdown (1.1: no point, and the dropdown goes empty; #69).
 
 ### REQ-ANS-03 Several correct answers 🟢 👍️
 
@@ -105,6 +107,19 @@ As a learner, I want feedback after each blank, so that I'm guided through the e
 - [ ] With auto-check, a blank is checked when I leave it, press Enter or choose an option.
 - [ ] There is no "Check" button.
 - [ ] The result appears when all blanks are filled.
+
+### REQ-CHK-03 Correct or lock after "Check" 🆕 👍️
+
+As an author, I want to choose whether learners can correct their answers after "Check", so that an exercise can be
+for practice or for a test.
+
+The option is "After checking": "Learners can correct their answers" or "Answers are locked until Retry".
+
+- [ ] New content and content from 1.0 to 1.2: learners can correct. Content from 1.4 and 1.5: locked, as it was.
+- [ ] Locked: after "Check", no blank can be changed, not even an empty one. Feedback can still be opened.
+- [ ] "Retry" unlocks all blanks. If the author turned it off, the first check is final.
+- [ ] Locked exercises stay locked when I come back later (1.4 and 1.5: unlocked).
+- [ ] It has no effect with auto-check, as in 1.4 and 1.5.
 
 ### REQ-FBK-01 Feedback for a specific wrong answer 🟢 👍️
 
