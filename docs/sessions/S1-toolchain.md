@@ -1,0 +1,94 @@
+# S1: Toolchain
+
+Phase: implement
+Branch: `session/s1-toolchain`, base: `bbf69ee`
+
+## Plan
+
+**Goal:** a new toolchain that every later session builds on. One command checks everything, and CI runs the
+same checks.
+
+**Not included:** any exercise behaviour, the Lumi harness (P0.1), end-to-end tests and Playwright (with P0.1),
+deleting the old code (P1.9), pushing.
+
+**Requirements:** none of its own. The tasks have the acceptance criteria below.
+
+| Task | State | Tests |
+| --- | --- | --- |
+| T0 Move 1.1 to `legacy/` | ⬜ | Build output is the same before and after the move; root audit is clean |
+| P1.1 Workspaces and tools | ⬜ | A unit test per package; build, types, lint and format pass |
+| P1.2 Pack script | ⬜ | Unit tests with a broken `library.json`, `semantics.json` and language file |
+| P1.3 CI | ⬜ | Workflow is valid; each of its commands passes locally. Seen running only after a push |
+| P1.4 Husky hooks | ⬜ | A commit with a lint or format error and a push with a failing test are refused |
+| P1.5 Worktree setup | ⬜ | Works in a fresh temporary worktree; a second run skips the install |
+| P1.6 Dependency updates | ⬜ | Renovate's config validator. Secret scanning: Sebastian |
+| P1.7 Requirement check | ⬜ | Unit tests for untested, unlisted, listed but tested, and unknown ids |
+| P1.8 Size limit | ⬜ | Unit tests just below and above the limit |
+
+### Acceptance criteria
+
+- **T0:** `legacy/` holds `src/`, the build configuration, `library.json`, `semantics.json`, `language/`,
+  `upgrades.js`, `.h5pignore`, and its own `package.json` and lock file with unchanged versions.
+  `cd legacy && npm ci && npm run build` works on the chosen Node version. `tests/` stays. Paths in docs, skills
+  and `AGENTS.md` are updated. P1.9 in the plan becomes "delete `legacy/`".
+- **P1.1:** `packages/core`, `player`, `editor` and `harness` exist as empty but working packages. `npm run check`
+  runs all checks, independent ones at the same time.
+- **P1.2:** `npm run pack` writes an `.h5p` file with the player and editor libraries and fails on: missing or
+  inconsistent `library.json` fields, listed files that don't exist, invalid `semantics.json`, and language files
+  with a different structure.
+- **P1.3:** runs on every push: lint, format, types, unit, pack, size, docs check, requirement check,
+  `npm audit --audit-level=high`.
+- **P1.4:** before a commit: docs check, lint, format. Before a push: types, unit tests, pack.
+- **P1.5:** `scripts/worktree-setup.sh` installs dependencies. A session-start hook in
+  `.claude/settings.json` runs it.
+- **P1.6:** Renovate groups updates and doesn't merge by itself. It leaves `legacy/` alone.
+- **P1.7:** fails if a requirement is neither named by a test title nor listed as untested, if it is both, or
+  if the list has an unknown id.
+- **P1.8:** fails if the player's JavaScript and CSS together exceed 50 kB gzipped.
+
+**Decisions by Sebastian:** (2027-01-01)
+
+- The old build moves to `legacy/` with its own `package.json`.
+- The requirement check uses a list of untested ids that may only shrink.
+- Dependency updates with Renovate, without automerge until there are real end-to-end tests.
+- Player size limit: 50 kB gzipped.
+- Node 26.
+- No stand-in end-to-end test: tests run in the Lumi harness or not at all. So S1 has none, and Playwright and
+  the e2e step in CI come with P0.1.
+- The editor library gets the same version as the player, 2.20.0.
+
+**Defaults for open points:**
+
+- TypeScript 6.0, because typescript-eslint doesn't support 7 yet. Otherwise the current major versions.
+- ESLint and Prettier cover `packages/`, `scripts/` and root configuration, not `legacy/` or Markdown.
+- Semantics and language files of both new libraries are small placeholders.
+- The package contains libraries only, no example content. Installing it is tested from S2.
+- CI doesn't build `legacy/`.
+
+**Approved:** 2027-01-01, "approved"
+
+## Implementation
+
+**Assumptions:** (what, why, how to change it)
+
+**Parked:** (task, question, what was tried)
+
+## Review
+
+| Round | Finding | Answer: fixed, rejected (evidence), open |
+| --- | --- | --- |
+
+## Sign-off
+
+**How to check:**
+
+**Open:**
+
+**Checked / not checked:**
+
+**Result:**
+
+**Better next time:**
+
+- The skill assumes requirement ids. A tooling session has none, so "refine the requirements" and "the
+  requirement id in the title" don't fit.
