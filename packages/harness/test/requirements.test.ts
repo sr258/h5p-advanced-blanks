@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { checkRequirements } from '../src/requirements.ts';
+import { checkRequirements, ranTests } from '../src/requirements.ts';
 
 const requirements = '### REQ-AA-1 One 🟢\n\ntext\n\n### REQ-AA-10 Ten 🆕\n';
 const check = (
@@ -11,7 +11,7 @@ const check = (
         requirements,
         testNames,
         untested,
-        ...(base && { base: { requirements, ...base } })
+        ...(base && { bases: [{ requirements, ...base }] })
     }).join('\n');
 
 describe('checkRequirements', () => {
@@ -61,8 +61,24 @@ describe('checkRequirements', () => {
             requirements,
             testNames: [],
             untested: 'REQ-AA-1\nREQ-AA-10',
-            base: { requirements: '### REQ-AA-1 One', untested: 'REQ-AA-1' }
+            bases: [{ requirements: '### REQ-AA-1 One', untested: 'REQ-AA-1' }]
         });
         expect(result).toEqual([]);
+    });
+});
+
+describe('ranTests', () => {
+    it('leaves out skipped and planned tests', () => {
+        const results = [
+            'passed',
+            'failed',
+            'skipped',
+            'todo',
+            'pending',
+            'disabled'
+        ].map((status) => ({ fullName: status, status }));
+        expect(
+            ranTests({ testResults: [{ assertionResults: results }] })
+        ).toEqual(['passed', 'failed']);
     });
 });

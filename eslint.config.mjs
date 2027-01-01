@@ -4,7 +4,7 @@ import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
-    { ignores: ['legacy/', 'tests/', '**/dist/', 'out/'] },
+    { ignores: ['legacy/', 'tests/', '.vitest/', '**/dist/', 'out/'] },
     js.configs.recommended,
     ...tseslint.configs.recommended,
     {

@@ -10,8 +10,20 @@ export interface Snapshot {
 
 export interface Input extends Snapshot {
     testNames: string[];
-    /** State of the main branch, if there is one to compare with */
-    base?: Snapshot;
+    /** Earlier states to compare with, such as that of the main branch */
+    bases?: Snapshot[];
+}
+
+interface TestReport {
+    testResults: { assertionResults: { fullName: string; status: string }[] }[];
+}
+
+/** The names of the tests in a Vitest report that really ran. */
+export function ranTests(report: TestReport): string[] {
+    return report.testResults
+        .flatMap((file) => file.assertionResults)
+        .filter((test) => test.status === 'passed' || test.status === 'failed')
+        .map((test) => test.fullName);
 }
 
 const definedIds = (markdown: string) =>
@@ -29,7 +41,7 @@ export function checkRequirements({
     requirements,
     untested,
     testNames,
-    base
+    bases = []
 }: Input): string[] {
     const errors: string[] = [];
     const defined = new Set(definedIds(requirements));
@@ -61,15 +73,14 @@ export function checkRequirements({
             errors.push(`${id} doesn't exist, but a test names it`);
         }
     }
-    if (base) {
-        const known = new Set(definedIds(base.requirements));
-        const before = new Set(listedIds(base.untested));
-        for (const id of new Set(listed)) {
-            if (known.has(id) && !before.has(id)) {
-                errors.push(
-                    `${id} was added to the list of untested requirements`
-                );
-            }
+    for (const id of new Set(listed)) {
+        const added = bases.some(
+            (base) =>
+                definedIds(base.requirements).includes(id) &&
+                !listedIds(base.untested).includes(id)
+        );
+        if (added) {
+            errors.push(`${id} was added to the list of untested requirements`);
         }
     }
     return errors;

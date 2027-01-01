@@ -75,8 +75,9 @@ deleting the old code (P1.9), pushing.
   in `language/en.json` and `de.json`.
 - "50 kB" is 50 000 bytes: each file that `library.json` lists, compressed with gzip level 9. Limit in
   `packages/harness/src/check-size.ts`.
-- "The list only shrinks" is checked against the point where the branch left `main`. Without a list there (as
-  for S1 itself), additions aren't checked.
+- "The list only shrinks" is checked by comparing with where the branch left `main` (local and `origin`) and
+  with the commit before. A new requirement may go straight onto the list. Not caught: an id put back several
+  commits ago and pushed to `main` without ever running the check on a branch.
 - The hooks run what the plan names. The requirement check, size limit and audit run in `npm run check` and CI,
   not before a push.
 - The pack and check scripts are in `packages/harness`, where the architecture puts packing. Node runs the
@@ -97,6 +98,16 @@ the files. **Not checked:** CI and Renovate running on GitHub, installing the pa
 
 | Round | Finding | Answer: fixed, rejected (evidence), open |
 | --- | --- | --- |
+| 1 | Pack leaves out `upgrades.js`, `presave.js`, `icon.svg` | fixed |
+| 1 | A `library.json` that isn't an object drops the library silently | fixed |
+| 1 | Wrong `library.json` fields pass (dependencies, lists, `runnable`, versions) | fixed |
+| 1 | Option translations are only counted; labels may be no text | fixed |
+| 1 | Language file names that Lumi rejects are packed | fixed, hidden files are no longer packed |
+| 1 | An id can return to the untested list (old `origin/main`, or on `main`) | fixed, one gap under Assumptions |
+| 1 | Ids from `it.each` aren't seen; tests skipping themselves count | fixed, the check now runs the tests |
+| 1 | Worktree setup never installs again after the lock file changes | fixed |
+| 1 | `update-translations` needs `language/.en.json` | fixed, added |
+| 1 | Renovate reads its settings from the default branch, `master` | open, needs a GitHub setting |
 
 ## Sign-off
 

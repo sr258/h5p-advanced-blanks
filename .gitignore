@@ -45,3 +45,6 @@ jspm_packages
 # Packed libraries
 out
 *.h5p
+
+# Vitest reports
+.vitest

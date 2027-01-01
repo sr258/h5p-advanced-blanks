@@ -6,6 +6,8 @@ cd "$(dirname "$0")/.."
 
 # Check for npm's install marker instead of the directory: tools like vitest
 # create node_modules/.vite in a fresh worktree, which would fake an install.
-if [ ! -f node_modules/.package-lock.json ]; then
+# A lock file that is newer than the marker means the dependencies have changed.
+marker=node_modules/.package-lock.json
+if [ ! -f "$marker" ] || [ package-lock.json -nt "$marker" ]; then
     npm ci
 fi

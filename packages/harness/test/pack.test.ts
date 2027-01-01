@@ -147,6 +147,42 @@ describe('checkLibraries', () => {
         expect(errors()).toContain(message);
     });
 
+    it.each([
+        ['null', 'null'],
+        ['a list', '[]'],
+        ['a text', '"x"']
+    ])(
+        'reports library.json that holds %s instead of an object',
+        (_case, content) => {
+            write(path.join(player, 'library.json'), content);
+            expect(errors()).toContain(
+                'player/library.json: must be an object'
+            );
+        }
+    );
+
+    it.each([
+        [
+            'a dependency without versions',
+            'preloadedDependencies',
+            [{ machineName: 'H5P.X' }]
+        ],
+        ['a dependency as text', 'preloadedDependencies', ['H5P.X 1.0']],
+        ['dependencies that are no list', 'editorDependencies', {}],
+        ['scripts that are no list', 'preloadedJs', { path: 'dist/player.js' }],
+        ['a script without path', 'preloadedJs', [{}]],
+        ['another value for runnable', 'runnable', 5],
+        ['a negative version', 'patchVersion', -1],
+        [
+            'a core version as text',
+            'coreApi',
+            { majorVersion: '1', minorVersion: 6 }
+        ]
+    ])('reports library.json with %s', (_case, key, value) => {
+        write(path.join(player, 'library.json'), playerJson({ [key]: value }));
+        expect(errors()).toContain(`"${key}"`);
+    });
+
     it('requires semantics.json for runnable libraries', () => {
         rmSync(path.join(player, 'semantics.json'));
         expect(errors()).toContain('player/semantics.json: missing');
@@ -236,6 +272,43 @@ describe('checkLibraries', () => {
         expect(errors()).toBe('player/semantics.json: is not valid JSON');
     });
 
+    it.each([[null], [{}], [{ label: 1 }], [{ label: 'A', value: 'a' }]])(
+        'reports the option translation %j',
+        (option) => {
+            const texts = translation();
+            texts[1] = {
+                label: 'x',
+                fields: [{ label: 'y', options: [option as never] }]
+            };
+            write(path.join(player, 'language/de.json'), { semantics: texts });
+            expect(errors()).toContain('options[0]');
+        }
+    );
+
+    it('reports a label that is not a text', () => {
+        write(path.join(player, 'language/de.json'), {
+            semantics: [{ label: 1, default: 'x' }, ...translation().slice(1)]
+        });
+        expect(errors()).toContain('"label" must be a text');
+    });
+
+    it.each([['de_DE.json'], ['notes.txt']])(
+        'reports the language file %s',
+        (file) => {
+            write(path.join(player, 'language', file), {
+                semantics: translation()
+            });
+            expect(errors()).toContain(
+                `player/language/${file}: H5P doesn't accept this file name`
+            );
+        }
+    );
+
+    it('checks the English template too', () => {
+        write(path.join(player, 'language/.en.json'), { semantics: [] });
+        expect(errors()).toContain('player/language/.en.json');
+    });
+
     it('reports editor texts that differ from the English ones', () => {
         write(path.join(editor, 'language/de.json'), {
             libraryStrings: { remove: 'Weg' }
@@ -258,6 +331,26 @@ describe('packLibraries', () => {
             'H5PEditor.Demo-2.20/language/en.json',
             'H5PEditor.Demo-2.20/library.json'
         ]);
+    });
+
+    it('packs the upgrade scripts and the icon, but no hidden files', () => {
+        for (const file of ['upgrades.js', 'presave.js', 'icon.svg']) {
+            write(path.join(player, file), '');
+        }
+        write(path.join(player, 'language/.en.json'), {
+            semantics: translation()
+        });
+        const file = path.join(root, 'demo.h5p');
+        packLibraries([player, editor], file);
+        const names = Object.keys(unzipSync(readFileSync(file)));
+        expect(names).toEqual(
+            expect.arrayContaining([
+                'H5P.Demo-2.20/upgrades.js',
+                'H5P.Demo-2.20/presave.js',
+                'H5P.Demo-2.20/icon.svg'
+            ])
+        );
+        expect(names).not.toContain('H5P.Demo-2.20/language/.en.json');
     });
 
     it('writes nothing if a check fails', () => {

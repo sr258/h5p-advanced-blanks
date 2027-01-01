@@ -1,8 +1,10 @@
 // Usage: node packages/harness/src/check-requirements.ts
 import { execFileSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { checkRequirements, type Snapshot } from './requirements.ts';
+import { baseSnapshots } from './history.ts';
+import { checkRequirements, ranTests } from './requirements.ts';
 
 const root = path.resolve(import.meta.dirname, '../../..');
 const files = {
@@ -10,50 +12,44 @@ const files = {
     untested: 'tests/requirements-untested.txt'
 };
 
-const run = (command: string, args: string[]) =>
-    execFileSync(command, args, {
-        cwd: root,
-        encoding: 'utf-8',
-        stdio: ['ignore', 'pipe', 'ignore'],
-        maxBuffer: 64 * 1024 * 1024
-    });
-
-/** Where this branch left main, if that can be found and had a list already. */
-function baseSnapshot(): Snapshot | undefined {
-    for (const branch of ['origin/main', 'main']) {
-        try {
-            const base = run('git', ['merge-base', 'HEAD', branch]).trim();
-            return {
-                requirements: run('git', [
-                    'show',
-                    `${base}:${files.requirements}`
-                ]),
-                untested: run('git', ['show', `${base}:${files.untested}`])
-            };
-        } catch {
-            // Try the next one
-        }
+/** Runs the tests, because only a run knows the expanded titles and what was skipped. */
+function testNames(): string[] {
+    const folder = mkdtempSync(path.join(tmpdir(), 'requirements-'));
+    const report = path.join(folder, 'report.json');
+    try {
+        execFileSync(
+            'npx',
+            [
+                '--no',
+                '--',
+                'vitest',
+                'run',
+                '--reporter=json',
+                `--outputFile=${report}`
+            ],
+            { cwd: root, stdio: 'ignore' }
+        );
+    } catch {
+        // Failing tests are reported by "npm test"; they still name their requirement
     }
-    return undefined;
+    try {
+        return ranTests(JSON.parse(readFileSync(report, 'utf-8')));
+    } finally {
+        rmSync(folder, { recursive: true, force: true });
+    }
 }
 
-// Vitest lists only tests that really run: skipped and commented out ones don't count
-const tests = JSON.parse(
-    run('npx', ['--no', '--', 'vitest', 'list', '--json'])
-) as {
-    name: string;
-}[];
-const base = baseSnapshot();
+const bases = baseSnapshots(root, files);
 const errors = checkRequirements({
     requirements: readFileSync(path.join(root, files.requirements), 'utf-8'),
     untested: readFileSync(path.join(root, files.untested), 'utf-8'),
-    testNames: tests.map((test) => test.name),
-    ...(base && { base })
+    testNames: testNames(),
+    bases
 });
 
-if (!base) {
+if (bases.length === 0) {
     console.log(
-        'No list on main to compare with, so additions to the list are not checked.'
+        'No earlier list to compare with, so additions to the list are not checked.'
     );
 }
 if (errors.length > 0) {

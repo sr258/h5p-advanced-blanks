@@ -6,3 +6,4 @@ out/
 package-lock.json
 *.md
 .travis.yml
+.vitest/
