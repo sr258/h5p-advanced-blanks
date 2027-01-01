@@ -1,0 +1,433 @@
+import { describe, expect, it } from 'vitest';
+import { readContent, upgradeContent } from '../src/index.ts';
+
+const text = '<p>!!Yesterday!! she _____ home. He __________ !!now!!.</p>\n';
+const switches = {
+    autoCheck: false,
+    enableSolutionsButton: true,
+    showSolutionsRequiresInput: true,
+    enableRetry: true,
+    enableCheckButton: true,
+    confirmCheckDialog: false,
+    confirmRetryDialog: false
+};
+const image = {
+    library: 'H5P.Image 1.1',
+    params: { file: { path: 'images/a.jpg' } },
+    subContentId: '1'
+};
+const snippets = [{ snippetName: 'rule', snippetText: '<p>The rule</p>' }];
+const flat = {
+    ...switches,
+    mode: 'selection',
+    selectAlternatives: 'all',
+    selectAlternativeRestriction: 3,
+    spellingErrorBehaviour: 'warn',
+    caseSensitive: true
+};
+const groups = [
+    {
+        correctAnswerText: 'went/ran',
+        hint: 'Past &amp; gone: @rule',
+        incorrectAnswersList: [
+            {
+                incorrectAnswerText: 'goed/go-ed',
+                incorrectAnswerFeedback: '<p>@rule</p>',
+                showHighlight: true,
+                highlight: -1
+            },
+            {
+                incorrectAnswerText: '',
+                incorrectAnswerFeedback: '<p>No.</p>',
+                showHighlight: false,
+                highlight: -1
+            }
+        ]
+    },
+    { correctAnswerText: 'is' }
+];
+const wrong = (
+    answer: string,
+    feedback: string,
+    showHighlight: boolean,
+    highlight: number | string = '-1'
+) => ({
+    text: answer,
+    isCorrect: false,
+    optionsIncorrect: {
+        incorrectAnswerFeedback: feedback,
+        showHighlight,
+        highlight
+    }
+});
+
+/** The same exercise in the format of each version */
+const versions = {
+    '1.0': {
+        media: image,
+        content: { task: '<p>Task</p>', blanksText: text, blanksList: groups },
+        snippets,
+        behaviour: { ...flat, disableImageZooming: true },
+        checkAnswer: 'Check'
+    },
+    '1.1': {
+        media: { type: image, disableImageZooming: true },
+        content: { task: '<p>Task</p>', blanksText: text, blanksList: groups },
+        snippets,
+        behaviour: flat,
+        checkAnswer: 'Check'
+    },
+    '1.4': {
+        media: { type: image, disableImageZooming: true },
+        content: {
+            task: '<p>Task</p>',
+            blanksText: text,
+            blanksList: [
+                [
+                    {
+                        text: 'went/ran',
+                        isCorrect: true,
+                        hint: 'Past &amp; gone: @rule',
+                        optionsIncorrect: {}
+                    },
+                    wrong('goed/go-ed', '<p>@rule</p>', true, -1),
+                    wrong('', '<p>No.</p>', false)
+                ],
+                [{ text: 'is', isCorrect: true, optionsIncorrect: {} }]
+            ]
+        },
+        snippets,
+        behaviour: { ...flat, randomAnswers: true },
+        checkAnswer: 'Check'
+    },
+    '1.5': {
+        media: { type: image, disableImageZooming: true },
+        content: {
+            task: '<p>Task</p>',
+            blanksText: text,
+            blanksList: [
+                {
+                    mode: 'global',
+                    alternativesList: [
+                        {
+                            text: 'went',
+                            isCorrect: true,
+                            hint: 'Past &amp; gone: @rule',
+                            optionsIncorrect: {}
+                        },
+                        { text: 'ran', isCorrect: true, optionsIncorrect: {} },
+                        wrong('goed', '<p>@rule</p>', true),
+                        wrong('go-ed', '<p>@rule</p>', true),
+                        wrong('', '<p>No.</p>', false)
+                    ]
+                },
+                {
+                    mode: 'global',
+                    alternativesList: [
+                        { text: 'is', isCorrect: true, optionsIncorrect: {} }
+                    ]
+                }
+            ]
+        },
+        snippets,
+        behaviour: {
+            ...switches,
+            mode: 'selection',
+            selectionSettings: {
+                selectAlternatives: 'all',
+                randomAnswers: true,
+                selectAlternativeRestriction: 3
+            },
+            typingSettings: {
+                spellingErrorBehaviour: 'warn',
+                caseSensitive: true
+            }
+        },
+        checkAnswer: 'Check'
+    }
+};
+const names = Object.keys(versions) as (keyof typeof versions)[];
+
+/** Old content with one answer for each name. An empty name is an entry without a correct answer. */
+const old = (
+    blanksText: string,
+    answers: string[],
+    more: Record<string, unknown> = {}
+) => ({
+    content: {
+        blanksText,
+        blanksList: answers.map((correctAnswerText) => ({
+            correctAnswerText,
+            ...more
+        }))
+    }
+});
+/** The text, with the right answer in each gap */
+function look(params: unknown): string {
+    const { text: parts, blanks } = readContent(params);
+    return parts
+        .map((part) =>
+            typeof part === 'string'
+                ? part
+                : `[${blanks[part.blank]?.correctAnswers.join('|')}]`
+        )
+        .join('');
+}
+
+describe('upgradeContent', () => {
+    it('REQ-EDT-04: gives our format', () => {
+        expect(upgradeContent(versions['1.1'])).toEqual({
+            media: { type: image, disableImageZooming: true },
+            content: {
+                task: '<p>Task</p>',
+                blanksText:
+                    '<p><mark>Yesterday</mark> she ___ home. He ___ <mark>now</mark>.</p>\n',
+                blanksList: [
+                    {
+                        mode: 'global',
+                        hint: 'Past &amp; gone: @rule',
+                        alternativesList: [
+                            { text: 'went', isCorrect: true },
+                            { text: 'ran', isCorrect: true },
+                            wrong('goed', '<p>@rule</p>', true, -1),
+                            wrong('go-ed', '<p>@rule</p>', true, -1),
+                            wrong('', '<p>No.</p>', false, -1)
+                        ]
+                    },
+                    {
+                        mode: 'global',
+                        alternativesList: [{ text: 'is', isCorrect: true }]
+                    }
+                ]
+            },
+            snippets,
+            behaviour: {
+                ...switches,
+                mode: 'selection',
+                selectionSettings: {
+                    selectAlternatives: 'all',
+                    randomAnswers: true,
+                    selectAlternativeRestriction: 3
+                },
+                typingSettings: {
+                    spellingErrorBehaviour: 'warn',
+                    caseSensitive: true
+                },
+                afterCheck: 'correct',
+                onlyFirstAnswerCounts: false,
+                hideRetryAfterFullScore: false
+            },
+            checkAnswer: 'Check'
+        });
+    });
+
+    it.each(names)(
+        'REQ-EDT-04: content of %s becomes the same as that of 1.1',
+        (version) => {
+            const withoutLock = ({
+                behaviour,
+                ...rest
+            }: object & {
+                behaviour: object;
+            }) => ({ ...rest, behaviour: { ...behaviour, afterCheck: null } });
+            expect(withoutLock(upgradeContent(versions[version]))).toEqual(
+                withoutLock(upgradeContent(versions['1.1']))
+            );
+        }
+    );
+
+    it('REQ-CHK-03: only content from 1.4 and 1.5 is locked after "Check"', () => {
+        expect(
+            names.map(
+                (version) =>
+                    upgradeContent(versions[version]).behaviour.afterCheck
+            )
+        ).toEqual(['correct', 'correct', 'lock', 'lock']);
+    });
+
+    it('REQ-SCO-03: corrected mistakes give points in old content', () => {
+        for (const version of names) {
+            expect(
+                upgradeContent(versions[version]).behaviour
+                    .onlyFirstAnswerCounts
+            ).toBe(false);
+        }
+    });
+
+    it.each(names)(
+        'REQ-EDT-04: a second run changes nothing, and neither changes the original (%s)',
+        (version) => {
+            const before = structuredClone(versions[version]);
+            const once = upgradeContent(versions[version]);
+            expect(versions[version]).toEqual(before);
+            const copy = structuredClone(once);
+            expect(upgradeContent(once)).toEqual(copy);
+        }
+    );
+
+    it('REQ-HLT-02: exclamation marks in our format stay text', () => {
+        const ours = upgradeContent(versions['1.1']);
+        ours.content.blanksText = '<p>Stop!! now!! ___</p>';
+        expect(look(ours)).toBe('<p>Stop!! now!! [went|ran]</p>');
+    });
+
+    it('REQ-EDT-04: switches that are missing are off, as in the old versions', () => {
+        const { behaviour } = upgradeContent({ behaviour: {} });
+        expect(behaviour).toMatchObject({
+            mode: 'typing',
+            enableRetry: false,
+            enableSolutionsButton: false,
+            showSolutionsRequiresInput: false,
+            selectionSettings: {
+                selectAlternatives: 'alternatives',
+                randomAnswers: true,
+                selectAlternativeRestriction: 0
+            },
+            typingSettings: { spellingErrorBehaviour: 'mistake' }
+        });
+    });
+});
+
+describe('answers', () => {
+    it('REQ-ANS-03: a slash separates answers up to 1.4', () => {
+        expect(look(old('___', ['went / ran']))).toBe('[went|ran]');
+        expect(
+            look({
+                content: {
+                    blanksText: '___',
+                    blanksList: [[{ text: 'km/h', isCorrect: true }]]
+                }
+            })
+        ).toBe('[km|h]');
+    });
+
+    it('REQ-ANS-03: since 1.5 a slash is part of the answer', () => {
+        expect(
+            look({
+                content: {
+                    blanksText: '___',
+                    blanksList: [
+                        {
+                            alternativesList: [
+                                { text: 'km/h', isCorrect: true }
+                            ]
+                        }
+                    ]
+                }
+            })
+        ).toBe('[km/h]');
+    });
+
+    it.each(['one/', '/one', ' / one//', '&nbsp;/one'])(
+        'REQ-ANS-03: the empty answer in %j is left out',
+        (answer) => {
+            expect(look(old('___', [answer]))).toBe('[one]');
+        }
+    );
+
+    it('REQ-FBK-04: a wrong answer without text needs feedback to mean something', () => {
+        const list = (feedback: string) =>
+            upgradeContent(
+                old('___', ['a'], {
+                    incorrectAnswersList: [
+                        {
+                            incorrectAnswerText: ' ',
+                            incorrectAnswerFeedback: feedback
+                        }
+                    ]
+                })
+            ).content.blanksList[0]?.alternativesList;
+        expect(list('Try again')).toHaveLength(2);
+        expect(list('')).toHaveLength(1);
+    });
+});
+
+describe('passages of old content', () => {
+    const passages = (html: string) => readContent(old(html, [])).passages;
+
+    it('REQ-HLT-02: finds what 1.1 finds', () => {
+        const forty = 'x'.repeat(40);
+        expect(passages(`!!a!! !!${forty}!! b !!${forty}y!!`)).toEqual([
+            'a',
+            forty
+        ]);
+        expect(passages('Wait!! A single !!! and')).toEqual([' A single ']);
+        expect(passages('Stop!!\nGo!!')).toEqual([]);
+        expect(passages('!!!! ')).toEqual([]);
+        // Tags and encoded characters count, too
+        expect(passages(`!!<strong>${'x'.repeat(24)}</strong>!!`)).toEqual([]);
+    });
+
+    it('REQ-HLT-02: exclamation marks that are no passage stay', () => {
+        const text = `Stop!!\nGo!! ${'x'.repeat(41)} !!!! Hey`;
+        expect(look(old(text, []))).toBe(text);
+    });
+
+    it('REQ-HLT-02: keeps formatting in passages, and the HTML valid', () => {
+        expect(
+            upgradeContent(
+                old(
+                    '<p>!!very <strong>big</strong> word!!</p>\n<p><em>!!half</em> in!!</p>',
+                    []
+                )
+            ).content.blanksText
+        ).toBe(
+            '<p><mark>very </mark><strong><mark>big</mark></strong><mark> word</mark></p>\n' +
+                // The empty mark separates it from the passage before
+                '<p><em><mark></mark><mark>half</mark></em><mark> in</mark></p>'
+        );
+        expect(
+            passages(
+                '<p>!!very <strong>big</strong> word!!</p>\n<p><em>!!half</em> in!!</p>'
+            )
+        ).toEqual(['very big word', 'half in']);
+    });
+
+    it.each([
+        '<ul><li>!!a!!</li>\n<li>!!b!!</li></ul>',
+        '!!a!!!!b!!',
+        '<strong>!!a!!</strong><em>!!b!!</em>',
+        '<p>!!a!!</p><p>!!b!!</p>'
+    ])('REQ-HLT-02: two passages in %j stay two', (html) => {
+        expect(passages(html)).toEqual(['a', 'b']);
+    });
+});
+
+describe('gaps and answers that do not line up', () => {
+    it.each([
+        // The entry without an answer isn't in the text
+        ['A ___ B ___', ['one', '', 'two'], 'A [one] B [two]'],
+        ['A ___', ['', 'one', 'two'], 'A [one]'],
+        // It is in the text, so 1.1 gives its gap to the next answer
+        ['A ___ B ___ C ___', ['one', '', 'three'], 'A [one] B  C [three]'],
+        // More gaps or answers than the other
+        ['A ___ B ___', ['one'], 'A [one] B '],
+        ['A ___', ['one', 'two'], 'A [one]']
+    ])('REQ-EDT-04: %s with %j is %s', (html, answers, expected) => {
+        expect(look(old(html, answers))).toBe(expected);
+    });
+
+    it('REQ-EDT-04: a gap between exclamation marks is one if there is an answer for it', () => {
+        const html = 'A ___ Stop!! ___ Go!! B ___';
+        expect(look(old(html, ['one', 'two', 'three']))).toBe(
+            'A [one] Stop!! [two] Go!! B [three]'
+        );
+        // 1.1 shows underscores there, and the author wrote no answer for them
+        expect(look(old(html, ['one', 'three']))).toBe(
+            'A [one] Stop<mark data-passage="0"> __ Go</mark> B [three]'
+        );
+    });
+
+    it('REQ-EDT-04: what the author wrote for an unused entry is kept', () => {
+        const { blanksList } = upgradeContent({
+            content: {
+                blanksText: '___',
+                blanksList: [{ hint: 'x' }, {}, { correctAnswerText: 'one' }]
+            }
+        }).content;
+        expect(blanksList).toMatchObject([
+            { alternativesList: [{ text: 'one' }] },
+            { hint: 'x' }
+        ]);
+    });
+});
