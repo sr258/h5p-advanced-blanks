@@ -1,6 +1,6 @@
 # S1: Toolchain
 
-Phase: implement
+Phase: review
 Branch: `session/s1-toolchain`, base: `bbf69ee`
 
 ## Plan
@@ -15,15 +15,15 @@ deleting the old code (P1.9), pushing.
 
 | Task | State | Tests |
 | --- | --- | --- |
-| T0 Move 1.1 to `legacy/` | ⬜ | Build output is the same before and after the move; root audit is clean |
-| P1.1 Workspaces and tools | ⬜ | A unit test per package; build, types, lint and format pass |
-| P1.2 Pack script | ⬜ | Unit tests with a broken `library.json`, `semantics.json` and language file |
-| P1.3 CI | ⬜ | Workflow is valid; each of its commands passes locally. Seen running only after a push |
-| P1.4 Husky hooks | ⬜ | A commit with a lint or format error and a push with a failing test are refused |
-| P1.5 Worktree setup | ⬜ | Works in a fresh temporary worktree; a second run skips the install |
-| P1.6 Dependency updates | ⬜ | Renovate's config validator. Secret scanning: Sebastian |
-| P1.7 Requirement check | ⬜ | Unit tests for untested, unlisted, listed but tested, and unknown ids |
-| P1.8 Size limit | ⬜ | Unit tests just below and above the limit |
+| T0 Move 1.1 to `legacy/` | 👀 | Build output is the same before and after the move; root audit is clean |
+| P1.1 Workspaces and tools | 👀 | A unit test per package; build, types, lint and format pass |
+| P1.2 Pack script | 👀 | Unit tests with a broken `library.json`, `semantics.json` and language file |
+| P1.3 CI | 👀 | Workflow is valid; each of its commands passes locally. Seen running only after a push |
+| P1.4 Husky hooks | 👀 | A commit with a lint or format error and a push with a failing test are refused |
+| P1.5 Worktree setup | 👀 | Works in a fresh temporary worktree; a second run skips the install |
+| P1.6 Dependency updates | 👀 | Renovate's config validator. Secret scanning: Sebastian |
+| P1.7 Requirement check | 👀 | Unit tests for untested, unlisted, listed but tested, and unknown ids |
+| P1.8 Size limit | 👀 | Unit tests just below and above the limit |
 
 ### Acceptance criteria
 
@@ -71,7 +71,27 @@ deleting the old code (P1.9), pushing.
 
 **Assumptions:** (what, why, how to change it)
 
-**Parked:** (task, question, what was tried)
+- The editor library has no `semantics.json`, because editor widgets don't have one. Its placeholder texts are
+  in `language/en.json` and `de.json`.
+- "50 kB" is 50 000 bytes: each file that `library.json` lists, compressed with gzip level 9. Limit in
+  `packages/harness/src/check-size.ts`.
+- "The list only shrinks" is checked against the point where the branch left `main`. Without a list there (as
+  for S1 itself), additions aren't checked.
+- The hooks run what the plan names. The requirement check, size limit and audit run in `npm run check` and CI,
+  not before a push.
+- The pack and check scripts are in `packages/harness`, where the architecture puts packing. Node runs the
+  TypeScript directly.
+- New dev dependency `fflate` to write the zip file.
+- The player declares H5P.Question 1.5, JoubelUI 1.3 and core API 1.6. P3 decides what it really needs.
+- The old build needs `--openssl-legacy-provider` on Node 26; `legacy/package.json` sets it.
+- Renovate doesn't offer TypeScript 6.1 or newer while typescript-eslint can't use it.
+
+**Checked:** `npm run check` here and in a fresh worktree. The build in `legacy/` is byte for byte the old one,
+with no changed dependency version. A commit with a lint or format error and a push with a failing test were
+refused (pushed to a temporary local repository). actionlint 2.0.6 and the Renovate config validator accept
+the files. **Not checked:** CI and Renovate running on GitHub, installing the package in a server.
+
+**Parked:** nothing
 
 ## Review
 
