@@ -16,7 +16,8 @@
         "pack": "npm run build && node packages/harness/src/pack.ts",
         "check:requirements": "node packages/harness/src/check-requirements.ts",
         "pack:checked": "npm run pack && npm run check:size",
-        "check:size": "node packages/harness/src/check-size.ts"
+        "check:size": "node packages/harness/src/check-size.ts",
+        "harness:setup": "node packages/harness/src/setup.ts && playwright install chromium --only-shell"
     },
     "repository": {
         "type": "git",
@@ -31,11 +32,16 @@
     "devDependencies": {
         "@commitlint/config-conventional": "21.3.0",
         "@eslint/js": "^10.0.1",
+        "@lumieducation/h5p-express": "^11.0.47",
+        "@lumieducation/h5p-server": "^11.0.47",
+        "@playwright/test": "^1.66.1",
+        "@types/express": "^5.0.6",
         "@types/node": "^26.6.12",
         "commitlint": "21.3.0",
         "concurrently": "^10.1.0",
         "eslint": "^10.17.0",
         "eslint-config-prettier": "^10.3.0",
+        "express": "^5.3.0",
         "fflate": "^0.8.4",
         "globals": "^17.15.1",
         "husky": "9.1.7",
@@ -50,5 +56,8 @@
     ],
     "engines": {
         "node": ">=26"
+    },
+    "overrides": {
+        "underscore": "^1.13.8"
     }
 }

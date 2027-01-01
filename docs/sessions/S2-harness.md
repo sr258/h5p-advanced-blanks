@@ -15,7 +15,7 @@ upgrades (S10); pushing.
 
 | Task | State | Tests |
 | --- | --- | --- |
-| P0.2 Build the old versions | ⬜ | Unit: pins, broken and interrupted builds, wrong checksum. Real build in CI |
+| P0.2 Build the old versions | ✅ | Unit: pins, broken and interrupted builds, wrong checksum. Real build in CI |
 | P0.1 Lumi server and Playwright | ⬜ | e2e: every version plays and opens in the editor; our package installs |
 | P0.3 Fixtures | ⬜ | Unit: each has valid content and steps; e2e: each loads in every version |
 | P0.5 Recordings | ⬜ | e2e: replaying gives the stored results; unit: an existing recording is never overwritten |

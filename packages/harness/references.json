@@ -1,0 +1,145 @@
+{
+    "core": {
+        "core": {
+            "repository": "h5p/h5p-php-library",
+            "commit": "2aeb0b83fa603e331381b3a6b8bf42c3773ba140",
+            "sha256": "074a30c442e6295e4719c2819aa6206bb6d18c4c91ab545772a39f0fb1a311cf"
+        },
+        "editor": {
+            "repository": "h5p/h5p-editor-php-library",
+            "commit": "ab2daa18bd61b19e7f8729e22eec88f3b637a868",
+            "sha256": "2fb9a117222721aefc5372d104e48f32b6eddd3b80b0eeb61d594c4e734f8da6"
+        }
+    },
+    "libraries": {
+        "FontAwesome-4.5": {
+            "repository": "h5p/font-awesome",
+            "commit": "49f57629864f80d0bc339ccf3b99f172106d20b4",
+            "sha256": "5ffb711c87dfae7b8457e6a6da9ef4267dac2c9e194624295be8c19780dc6772"
+        },
+        "H5P.FontIcons-1.0": {
+            "repository": "h5p/h5p-font-icons",
+            "commit": "316028634ddcda542ac9f5a8a9eda2b9ad1d22d9",
+            "sha256": "60070bcb70aac9e76a08849db97030e4c24f84914644c17ddff2965f21e6af51"
+        },
+        "H5P.Transition-1.0": {
+            "repository": "h5p/h5p-transition",
+            "commit": "ee4941848f935d380c4e6be3a718c6e758efd688",
+            "sha256": "bdaef27e0b7c04f671c4365e494d139912c4d11a33bf510dc6d167f9623775e9"
+        },
+        "H5P.JoubelUI-1.3": {
+            "repository": "h5p/h5p-joubel-ui",
+            "commit": "d056c368743df6782f86e1800a1ebdcf061e897c",
+            "sha256": "0a72ebd84fbe2767aaf2f9daaba5f6fd414352b7aa186e75583906cd05f550a5"
+        },
+        "jQuery.ui-1.10": {
+            "repository": "h5p/jquery-ui",
+            "commit": "3c4d7f373e6a18ca71fdc4be48fa6b062ff2134d",
+            "sha256": "8496275fc4aadff302272a23da61f0250c5e7d55b6f999aa239b28c30c6b2f70"
+        },
+        "H5P.Components-1.0": {
+            "repository": "h5p/h5p-components",
+            "commit": "af93dd77629d7baa68049d680f5181167b3c763b",
+            "build": ["npm run build"],
+            "sha256": "486566d627bc20b211ae35e9464b84e23a80e5e04eb2e0e036863621b8b0945c"
+        },
+        "H5P.Question-1.4": {
+            "repository": "h5p/h5p-question",
+            "commit": "b1f7a8c16a7760766efd6a1f24f62d56d751552a",
+            "sha256": "7c607ffef633b8c24d4adcaaf49e9876843f5ea54bd45ee19c40e75ad50a56cb"
+        },
+        "H5P.Question-1.5": {
+            "repository": "h5p/h5p-question",
+            "commit": "bd6116ecbb685fd8d33e18eb883d5e16a1140fe5",
+            "sha256": "ddc721979b12132cb80a414df4abfbdfe3dd49c31d5ef04619bd249d1373a16c"
+        },
+        "H5P.Image-1.1": {
+            "repository": "h5p/h5p-image",
+            "commit": "12c819303a4898459bf9aee65728a75485d0432c",
+            "sha256": "cbae17d0d8188aab9a2f53d2e3205b34f181a7666057c95404b1c340b0afa5a0"
+        },
+        "H5P.Video-1.6": {
+            "repository": "h5p/h5p-video",
+            "commit": "0293f342d757b5d7623ba841e1e513365ae42495",
+            "sha256": "a21adbf73183acbee812f2574d0bcc587392dfd457db6b99df8bc3be0a588b54"
+        },
+        "H5P.Audio-1.5": {
+            "repository": "h5p/h5p-audio",
+            "commit": "6c59449656ab77deecefa7597def983f20e58d7d",
+            "sha256": "5317bc3a42aa2ce1eeff408a73f7b921624da13d9f0d5eb02b76a222a01a153d"
+        },
+        "H5PEditor.ShowWhen-1.0": {
+            "repository": "h5p/h5p-editor-show-when",
+            "commit": "93678737300e084cb9390a691d3e1ad4e793fbaa",
+            "sha256": "c3a253ac33e56c2b57d9a5270999f6464d9b82a45d28af710df6d58fdaf03b0c"
+        },
+        "H5PEditor.TableList-1.0": {
+            "repository": "h5p/h5p-editor-table-list",
+            "commit": "0309d50fe50b008a2c35e5674b0bbedec1785c7e",
+            "sha256": "f2699796671b08af537ee484d3f5cc8090c07e99cafd4057267e6496f8e1e30c"
+        },
+        "H5PEditor.RangeList-1.0": {
+            "repository": "h5p/h5p-editor-range-list",
+            "commit": "3f8910b290cc5efa6dacbfb081a478524aa3f18d",
+            "sha256": "6b95dfccc9895182b036f6dcdd443db3c4f170a698bea975a1fb4c86d135757c"
+        },
+        "H5PEditor.VerticalTabs-1.3": {
+            "repository": "h5p/h5p-editor-vertical-tabs",
+            "commit": "32d4aeb60eb5f338c5e87f77b12b767ae56ea914",
+            "sha256": "b9158ed944abc9d3e1f3152a1a9e80da6325e2b66bca0fbf6fc00a817abb1e2c"
+        },
+        "H5PEditor.AdvancedBlanks-1.0": {
+            "repository": "NDLANO/h5p-editor-advanced-blanks",
+            "commit": "6f5ce3376c3445198660a200455f8027c25fd862",
+            "build": ["npm run build"],
+            "sha256": "adb77a5a0e3b64362033fe430ef5e7649394b09c5fabcfc8a936a8925a685c96"
+        },
+        "H5PEditor.AdvancedBlanks-1.1": {
+            "repository": "NDLANO/h5p-editor-advanced-blanks",
+            "commit": "bf7434de2f142189b0c23c3ac9e8b346a970de0f",
+            "build": ["npm run build"],
+            "sha256": "6f746e05d635a2cdb85b7555ef8e879443d197d8c235a0c37a9438eb9206fe13"
+        }
+    },
+    "versions": {
+        "1.1.0": {
+            "repository": "sr258/h5p-advanced-blanks",
+            "commit": "8fb3c9181475b0ebfdf2b922a20cb87db4a84486",
+            "replace": {
+                "package.json": {
+                    "repository": "sr258/h5p-advanced-blanks",
+                    "commit": "f02d6188ad1efec0448b022cc5ce70a373c75ae9",
+                    "path": "legacy/package.json"
+                },
+                "package-lock.json": {
+                    "repository": "sr258/h5p-advanced-blanks",
+                    "commit": "f02d6188ad1efec0448b022cc5ce70a373c75ae9",
+                    "path": "legacy/package-lock.json"
+                }
+            },
+            "build": ["npm run build:prod"],
+            "sha256": "84a322539e5668ebf9b169712dbe77030fc1accb8e1802040516f6555c51c048"
+        },
+        "1.2.7": {
+            "repository": "h5p/h5p-advanced-blanks",
+            "commit": "aa929bcd2e96279a831b452b578f269edc1812b9",
+            "build": [
+                "npx --no webpack --mode=production",
+                "cp node_modules/ractive/ractive.min.js dist"
+            ],
+            "sha256": "6f5b5e27c9f0783bcbca887e9c744b33c4f2f7f38dd3d8a4566db5619e0229b4"
+        },
+        "1.4.0": {
+            "repository": "NDLANO/h5p-advanced-blanks",
+            "commit": "341396f1e5cdddbf2149ff22c2145baa7f01c2c9",
+            "build": ["npm run build"],
+            "sha256": "29f5b4ae03b7c02e2959d16bce3b08a4a47ad3f103ef51e26fbd807de662449c"
+        },
+        "1.5.1": {
+            "repository": "NDLANO/h5p-advanced-blanks",
+            "commit": "5299ba9e084ad168e1afd9c80ff099cc1b0221a8",
+            "build": ["npm run build"],
+            "sha256": "1ea25f6380ea6d259290001d012bec8db1cef26ebebf969ac052e7998d1d19d2"
+        }
+    }
+}
