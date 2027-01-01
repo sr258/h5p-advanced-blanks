@@ -94,12 +94,13 @@ blank.
   number made from the machine id. No content.
 - The page's clock stands still between steps, and typing takes 100 ms per key. NDLA's versions react to single keys, so
   typing without pauses gave other results.
-- The recordings have one JSON file per fixture and version, 2 MB together. `1.2.7` and `1.1.0` are often the same, but
+- The recordings have one JSON file per fixture and version, about 3 MB together. `1.2.7` and `1.1.0` are often the same, but
   separate files are easier to read and compare.
-- `npm run check` includes the browser tests and takes about one and a half minutes. The pre-push hook doesn't run them.
+- `npm run check` includes the browser tests and takes about two minutes. The pre-push hook doesn't run them.
 - The sources of 1.2.7 are built in production mode, as the other versions. Its own script builds a development version.
 - New commands that the plan didn't name: `npm run harness:show` for the skill, and `npm run record`.
-- Fixtures were recorded again several times while the harness was being built. They are final since the first commit.
+- Some fixtures got more steps during the reviews and were recorded again. Everything recorded before stayed the same,
+  except for the order of options in `ndla-1.4-select` and a label in `labels`, both on purpose.
 
 - New dev dependency `express-fileupload` with its types, which Lumi needs to receive files from the editor.
 
@@ -140,3 +141,9 @@ blank.
 | 3 | Feedback opens only once, and entering a dropdown removes its mark | fixed, defect 25 |
 | 3 | Enter sends "answered" twice with auto-check | fixed, defect 26 |
 | 3 | Four more differences are missing in "Intended differences" | fixed |
+| 4 | 1.1.0 runs without the video library it needs; its editor then adds an empty image | fixed: H5P.Video 1.5 is pinned, new fixture `video`, and the editor test compares the media |
+| 4 | With accepted typos, an answer marked as wrong gives the point | fixed, defect 27 |
+| 4 | A snippet without a paragraph stops the exercise, and that couldn't be recorded | fixed, defects 28 and 29. Such a recording has only the errors |
+| 4 | Ten more differences are missing in "Intended differences" | fixed, the list is sorted by version |
+| 4 | `test:real` counts steps that weren't possible as the same | fixed |
+| 4 | A button whose label has an encoded character isn't found | fixed, the fixture `labels` has one |

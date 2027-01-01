@@ -142,12 +142,12 @@
    "message": null,
    "highlighted": [],
    "buttons": [
-    "Once more"
+    "Once more, it's easy"
    ],
    "overallFeedback": "Feedback",
    "scoreBar": "0/2",
    "dialog": null,
-   "focus": "Once more",
+   "focus": "Once more, it's easy",
    "savedState": [
     "x",
     ""
@@ -257,7 +257,7 @@
    "highlighted": [],
    "buttons": [
     "Solution please",
-    "Once more"
+    "Once more, it's easy"
    ],
    "overallFeedback": "Feedback",
    "scoreBar": "0/2",
@@ -408,7 +408,7 @@
    "highlighted": [],
    "buttons": [
     "Solution please",
-    "Once more"
+    "Once more, it's easy"
    ],
    "overallFeedback": "Feedback",
    "scoreBar": "0/2",

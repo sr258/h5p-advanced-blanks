@@ -17,7 +17,8 @@ const packed = path.resolve(
 async function stored(page: Page, harness: Harness, id: string) {
     const response = await page.request.get(`${harness.url}/h5p/params/${id}`);
     const { library, params } = await response.json();
-    return { library, blanks: params.params.content.blanksList };
+    const { content, media } = params.params;
+    return { library, media, blanks: content.blanksList };
 }
 
 async function openEditor(page: Page, harness: Harness, id: string) {
@@ -111,7 +112,10 @@ for (const version of versions) {
                 page.frameLocator('iframe').locator('.blank')
             ).toHaveCount(3);
             // NDLA's versions add defaults, but nothing may get lost
-            expect(await stored(page, harness, id)).toMatchObject(before);
+            const after = await stored(page, harness, id);
+            expect(after).toMatchObject(before);
+            // The editor adds an empty image if it doesn't know the library for videos
+            expect(after.media).toEqual(before.media);
             expect(errors).toEqual([]);
         } finally {
             await harness.close();

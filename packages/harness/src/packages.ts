@@ -11,6 +11,7 @@ import {
 import path from 'node:path';
 import { strFromU8, unzipSync } from 'fflate';
 import type { Step } from './fixtures.ts';
+import { decodeText } from './text.ts';
 import type { Params } from './upgrade.ts';
 
 interface Manifest {
@@ -128,21 +129,7 @@ interface OldContent {
     };
 }
 
-const entities: Record<string, string> = {
-    '&amp;': '&',
-    '&lt;': '<',
-    '&gt;': '>',
-    '&quot;': '"',
-    '&#039;': "'",
-    '&#39;': "'"
-};
-const firstOf = (text = '') =>
-    (text.split('/')[0] ?? '')
-        .replace(
-            /&(amp|lt|gt|quot|#0?39);/g,
-            (entity) => entities[entity] ?? ''
-        )
-        .trim();
+const firstOf = (text = '') => decodeText(text.split('/')[0] ?? '').trim();
 
 /** Half of the blanks right first, later all of them. */
 export function stepsFor(params: Params): Step[] {

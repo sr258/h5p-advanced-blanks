@@ -3,6 +3,7 @@
  */
 import type { Locator, Page } from '@playwright/test';
 import type { Step } from './fixtures.ts';
+import { decodeText } from './text.ts';
 import type { Params } from './upgrade.ts';
 
 export interface Blank {
@@ -26,6 +27,8 @@ export interface Exercise {
     /** HTML of the text, with a number for each blank */
     text: string;
     image?: { alt: string; canZoom: boolean };
+    /** Names of the files */
+    video?: string[];
 }
 
 /** A step that wasn't possible, so nothing has changed */
@@ -68,6 +71,16 @@ interface Statement {
 
 const field = '.h5p-text-input';
 
+/** The exercise stops with an error before it shows anything. */
+export class DoesNotStart extends Error {
+    readonly errors: string[];
+
+    constructor(errors: string[]) {
+        super(`The exercise doesn't start: ${errors.join(', ')}`);
+        this.errors = errors;
+    }
+}
+
 /** Runs in the page */
 function describe(container: Element): Exercise {
     const text = container.querySelector('.h5p-question-content');
@@ -80,11 +93,17 @@ function describe(container: Element): Exercise {
         element.removeAttribute('id');
     }
     const image = container.querySelector('.h5p-question-image img');
+    const video = [
+        ...container.querySelectorAll<HTMLVideoElement | HTMLSourceElement>(
+            '.h5p-question-video video[src], .h5p-question-video source'
+        )
+    ].map(({ src }) => src.split('/').pop() ?? '');
     return {
         task:
             container.querySelector('.h5p-question-introduction')?.innerHTML ??
             null,
         text: copy.innerHTML,
+        ...(video.length > 0 && { video }),
         ...(image && {
             image: {
                 alt: image.getAttribute('alt') ?? '',
@@ -272,8 +291,25 @@ export class Player {
         await this.#page.addStyleTag({
             content: '* { animation: none !important; }'
         });
-        await settle(this.#page);
-        await this.#page.locator('.h5p-question-content').first().waitFor();
+        try {
+            await settle(this.#page);
+        } catch (error) {
+            // An error in a timer of the page also ends up here
+            this.#errors.push(
+                (error as Error).message
+                    .split('\n')[0]
+                    ?.replace(/^clock\.runFor: (Error: )?/, '') ?? ''
+            );
+        }
+        const started = await this.#page.evaluate(() => {
+            const { H5P } = window as unknown as {
+                H5P: { instances: unknown[] };
+            };
+            return H5P.instances.length > 0;
+        });
+        if (!started) {
+            throw new DoesNotStart(this.#errors.splice(0));
+        }
     }
 
     #blank(index: number): Locator {
@@ -360,7 +396,7 @@ export class Player {
         const button = (label: string) =>
             this.#container
                 .locator('.h5p-question-buttons button')
-                .filter({ hasText: String(this.#content[label]) })
+                .filter({ hasText: decodeText(String(this.#content[label])) })
                 .first();
         const dialogButton = (name: 'confirm' | 'cancel') =>
             this.#page

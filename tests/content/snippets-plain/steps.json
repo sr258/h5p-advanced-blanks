@@ -1,0 +1,19 @@
+{
+    "shows": "A snippet of one sentence, the way the editor stores it: without a paragraph",
+    "format": "1.1",
+    "steps": [
+        {
+            "answer": [
+                "x",
+                "two"
+            ]
+        },
+        "check",
+        {
+            "focus": 0
+        },
+        {
+            "open": 0
+        }
+    ]
+}

@@ -20,8 +20,8 @@ interface Played {
 
 function played(fixture: string, version: string): Played {
     const recording = readRecording(fixture, version);
-    if (!recording) {
-        throw new Error(`${fixture} has no recording for ${version}`);
+    if (!recording || 'doesNotStart' in recording) {
+        throw new Error(`${fixture} was not played in ${version}`);
     }
     const { exercise } = recording;
     // Without the steps that weren't possible
@@ -267,6 +267,32 @@ describe('defects of the old versions', () => {
             expect(answered.at(-1)).toEqual(answered.at(-2));
         }
     );
+
+    it.each(all)(
+        '27: with accepted typos, an answer marked as wrong gives the point (%s)',
+        (version) => {
+            const check = played('typos-accept', version).after('check', 1);
+            expect(values(check)).toEqual(['car', 'encyclopedia', 'mouse']);
+            expect(marks(check)).toEqual(['wrong', 'correct', 'wrong']);
+            expect(check.score).toBe(3);
+        }
+    );
+
+    it.each(all)(
+        '28: a snippet without a paragraph stops the exercise (%s)',
+        (version) => {
+            expect(readRecording('snippets-plain', version)).toEqual({
+                doesNotStart: [
+                    'Syntax error, unrecognized expression: Use the past tense.\n'.trim()
+                ]
+            });
+        }
+    );
+
+    it.each(all)('29: $ in a snippet gets lost (%s)', (version) => {
+        const { after } = played('snippets-special', version);
+        expect(after(opener(version, 0)).message).toContain('It costs $5');
+    });
 });
 
 describe('defects of NDLA only', () => {

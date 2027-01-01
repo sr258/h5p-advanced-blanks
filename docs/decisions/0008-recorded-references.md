@@ -29,7 +29,7 @@ lock them. All four build and run in one Lumi server (tried in S2).
 
 ## Consequences
 
-- CI takes one to two minutes longer and needs GitHub and npm when the cache is empty.
+- CI takes a few minutes longer and needs GitHub and npm when the cache is empty.
 - If a source repository disappears, the recordings remain but can't be repeated.
 - The recordings also contain defects. Where we differ on purpose, the list in
   [testing.md](../architecture/testing.md) says so.

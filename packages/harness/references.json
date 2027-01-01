@@ -58,6 +58,11 @@
             "commit": "12c819303a4898459bf9aee65728a75485d0432c",
             "sha256": "cbae17d0d8188aab9a2f53d2e3205b34f181a7666057c95404b1c340b0afa5a0"
         },
+        "H5P.Video-1.5": {
+            "repository": "h5p/h5p-video",
+            "commit": "30ab2640df1e59b51ee840567123f7264adbe6bd",
+            "sha256": "0b7bdae4c1737b8cdc62ec738df89f892761480167bad68515daaf22a1c1feb7"
+        },
         "H5P.Video-1.6": {
             "repository": "h5p/h5p-video",
             "commit": "0293f342d757b5d7623ba841e1e513365ae42495",

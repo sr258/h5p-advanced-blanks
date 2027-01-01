@@ -5,7 +5,7 @@ import { mkdirSync, rmSync } from 'node:fs';
 import path from 'node:path';
 import { chromium } from '@playwright/test';
 import { fixtureNames, playableIn, readFixture } from './fixtures.ts';
-import { Player, preparePage, type Moment } from './play.ts';
+import { DoesNotStart, Player, preparePage, type Moment } from './play.ts';
 import { startHarness } from './server.ts';
 import { exitOnSignals } from './temporary.ts';
 
@@ -84,6 +84,11 @@ try {
         });
     }
     console.log(`Pictures: ${pictures}`);
+} catch (error) {
+    if (!(error instanceof DoesNotStart)) {
+        throw error;
+    }
+    console.log(error.message);
 } finally {
     await browser.close();
     await harness.close();

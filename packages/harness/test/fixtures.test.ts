@@ -85,6 +85,9 @@ describe('recordings', () => {
         expect(() => addRecording('a', '1.1.0', other, folder)).toThrow(
             'EEXIST'
         );
-        expect(readRecording('a', '1.1.0', folder)?.exercise.text).toBe('');
+        expect(readRecording('a', '1.1.0', folder)).toEqual({
+            exercise,
+            moments: []
+        });
     });
 });

@@ -5,7 +5,13 @@
 import { chromium } from '@playwright/test';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
-import { Player, preparePage, type Moment, type Skipped } from './play.ts';
+import {
+    DoesNotStart,
+    Player,
+    preparePage,
+    type Moment,
+    type Skipped
+} from './play.ts';
 import { findPackages, readPackage, stepsFor } from './packages.ts';
 import { versions } from './references.ts';
 import { startHarness } from './server.ts';
@@ -48,7 +54,10 @@ if (files.length > 0) {
     const browser = await chromium.launch();
     const media = temporaryFolder('real-');
     /** For each step, how many packages gave the same result in all versions */
-    const same = new Map<string, number>();
+    const totals = new Map<
+        string,
+        { same: number; different: number; impossible: number }
+    >();
 
     const playPackage = async (file: string) => {
         const name = path.basename(file, '.h5p');
@@ -80,10 +89,18 @@ if (files.length > 0) {
                 randomOptions: true,
                 askForScore: version !== own
             });
-            await player.open(
-                `${(version === own ? original : pinned).url}/exercise/${id}`
-            );
-            played[version] = await player.play(steps);
+            try {
+                await player.open(
+                    `${(version === own ? original : pinned).url}/exercise/${id}`
+                );
+                played[version] = await player.play(steps);
+            } catch (error) {
+                if (!(error instanceof DoesNotStart)) {
+                    throw error;
+                }
+                console.log(`${name} in ${version}: ${error.message}`);
+                played[version] = [];
+            }
             await page.close();
         }
         mkdirSync(results, { recursive: true });
@@ -107,8 +124,19 @@ if (files.length > 0) {
                 const found = outcome(moments[index + 1]);
                 outcomes.set(found, [...(outcomes.get(found) ?? []), version]);
             }
-            const count = same.get(label) ?? 0;
-            same.set(label, count + (outcomes.size === 1 ? 1 : 0));
+            const total = totals.get(label) ?? {
+                same: 0,
+                different: 0,
+                impossible: 0
+            };
+            totals.set(label, total);
+            if (outcomes.size > 1) {
+                total.different++;
+            } else if (outcomes.has('not possible')) {
+                total.impossible++;
+            } else {
+                total.same++;
+            }
             return outcomes.size === 1
                 ? []
                 : [
@@ -149,11 +177,11 @@ if (files.length > 0) {
                 }
             })
         );
-        console.log(
-            `\nThe same in all versions, of ${count} packages that were played:`
-        );
-        for (const [label, count] of same) {
-            console.log(`  ${label}: ${count}`);
+        console.log(`\n${count} packages were played. All versions gave:`);
+        for (const [label, { same, different, impossible }] of totals) {
+            console.log(
+                `  ${label}: the same in ${same}, different in ${different}, not possible in ${impossible}`
+            );
         }
         console.log(`Details: ${results}`);
     } finally {

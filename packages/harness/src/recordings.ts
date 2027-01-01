@@ -12,10 +12,10 @@ import {
 import path from 'node:path';
 import type { Exercise, Moment, Skipped } from './play.ts';
 
-export interface Recording {
-    exercise: Exercise;
-    moments: (Moment | Skipped)[];
-}
+export type Recording =
+    | { exercise: Exercise; moments: (Moment | Skipped)[] }
+    /** The errors of an exercise that shows nothing */
+    | { doesNotStart: string[] };
 
 export const recordingsFolder = path.resolve(
     import.meta.dirname,

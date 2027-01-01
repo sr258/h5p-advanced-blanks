@@ -63,7 +63,7 @@ play newer formats. The 17 fixtures that came with 1.1 have the format 1.0 and s
 
 `tests/references/<fixture>/<version>.json` says what the learner and the platform get at the start and after each step:
 score, value and mark of each blank, options, feedback, highlights, buttons, saved state, and the xAPI statement
-"answered". A step that wasn't possible has `notPossible`. The page's clock only moves when the test says so, and
+"answered". A step that wasn't possible has `notPossible`, and an exercise that shows nothing has only its errors. The page's clock only moves when the test says so, and
 "random" numbers are always the same, so that two runs give the same result.
 
 - **Adding a fixture:** write both files, run `npm run record -- -g <fixture>`, and read the new recordings. NDLA's versions
@@ -78,31 +78,44 @@ Where our version won't do what the recordings say. Add a line with the requirem
 
 | Recorded | Ours | Requirement |
 | --- | --- | --- |
+| **All versions** | | |
 | Special spaces in the right answer cost the point, and a dropdown goes empty (#69) | The answer stays visible and gives the point | REQ-ANS-02 |
 | Another case or extra spaces score 0 before the check. If case matters, extra spaces also do after it | The same score before and after, with the point | REQ-ANS-02, REQ-SCO-01 |
-| 1.1, 1.2: the (i) button exists only in dropdowns | In every mode | REQ-FBK-02 |
+| With accepted typos, a wrong answer close to the right one is marked as wrong, but gives the point | To decide in S4: marked as wrong, but the point? | REQ-ANS-04 |
+| In a dropdown, an option that differs from the right one only in case gives the point | To decide in S4: keep the point for old content? | REQ-ANS-05 |
+| In a dropdown, the same option can appear twice | Once | REQ-ANS-05 |
+| With auto-check, the score appears after the first blank | When all blanks are filled | REQ-CHK-02 |
+| With auto-check, coming back shows result and "Retry" although blanks are empty | Only when all blanks are filled | REQ-CHK-02 |
 | The (i) button disappears once the feedback was opened | It stays as long as the answer is wrong | REQ-FBK-02 |
 | Entering a dropdown after the check removes its mark, and its feedback doesn't open again | The mark stays until the answer changes, and the feedback opens | REQ-CHK-01, REQ-FBK-02 |
-| Passages over 40 characters are ignored | Any length | REQ-HLT-02 |
 | A passage stays highlighted when other feedback opens | Only the passage of the open message | REQ-HLT-01 |
-| In a dropdown, an option that differs from the right one only in case gives the point | To decide in S4: keep the point for old content? | REQ-ANS-05 |
-| Snippets are replaced once | Every time | REQ-CNT-02 |
+| Passages over 40 characters are ignored | Any length | REQ-HLT-02 |
+| Snippets are replaced once. Some texts stop the exercise or get lost | Every time, and with any text | REQ-CNT-02 |
+| HTML that a learner types gets into the page | It is shown as text | Rule in `AGENTS.md` |
+| Enter in the last blank stays there | It moves to "Check" | REQ-KEY-02 |
 | Coming back sends "answered" again with auto-check | Nothing is sent | REQ-SCO-02 |
-| With auto-check, coming back shows result and "Retry" although blanks are empty | Only when all blanks are filled | REQ-CHK-02 |
 | With auto-check, Enter on a right answer sends "answered" twice | Once | REQ-SCO-02 |
-| 1.1, 1.2: the solution gives points after coming back | It doesn't | REQ-SCO-01 |
-| 1.4, 1.5: empty blanks are marked as wrong | They stay unmarked | REQ-CHK-01 |
-| 1.4, 1.5: dropdowns can be changed although the other blanks are locked | All are locked | REQ-CHK-03 |
-| 1.4, 1.5: coming back unlocks the blanks | They stay locked | REQ-CHK-03 |
-| 1.4, 1.5: with auto-check, coming back marks empty blanks as wrong and locks them | The learner can go on, as in 1.1 | REQ-CHK-03, REQ-STA-01 |
-| 1.4, 1.5: Enter doesn't move on | It does | REQ-KEY-02 |
-| 1.4, 1.5: only the first answer marked as correct counts, so such content scores higher with us | All do | REQ-ANS-03 |
-| 1.4, 1.5: "Show solution" is offered although blanks are empty and an answer is required | Open, see REQ-CHK-03 | REQ-SOL-02 |
-| 1.5: xAPI doesn't contain the other correct answers | It does | REQ-SCO-02 |
-| 1.4, 1.5: the solution appears next to the learner's wrong answer | It replaces the answer, as in 1.1 | REQ-SOL-01 |
-| 1.4, 1.5: hints can still be used at solved blanks and with the solution | They can't, as in 1.1 | REQ-FBK-03 |
+| Ten or more underscores in the task count as a blank in reports | They don't | REQ-SCO-02 |
+| **1.1 and 1.2** | | |
+| The (i) button exists only in dropdowns | In every mode | REQ-FBK-02 |
+| "Show solution" is hidden without a reason while blanks are empty | A message says why | REQ-SOL-02 |
+| The solution gives points after coming back | It doesn't | REQ-SCO-01 |
+| The label of the hint can't be translated | It can | REQ-L10N-01 |
 | 1.1: with auto-check, "answered" is sent after each blank; later versions send it when all blanks are filled | To decide in S4 | REQ-SCO-02 |
 | 1.1: the description in xAPI contains the `!!` of highlights | To decide in S4 | REQ-SCO-02 |
+| **1.4 and 1.5** | | |
+| Empty blanks are marked as wrong | They stay unmarked | REQ-CHK-01 |
+| Dropdowns can be changed although the other blanks are locked | All are locked | REQ-CHK-03 |
+| Coming back unlocks the blanks | They stay locked | REQ-CHK-03 |
+| With auto-check, coming back marks empty blanks as wrong and locks them | The learner can go on | REQ-CHK-03, REQ-STA-01 |
+| With auto-check, a space already checks the answer | Only leaving the blank or Enter does | REQ-CHK-02 |
+| "Show solution" is offered although blanks are empty and an answer is required | Open, see REQ-CHK-03 | REQ-SOL-02 |
+| The solution appears next to the learner's wrong answer | It replaces the answer, as in 1.1 | REQ-SOL-01 |
+| Hints can still be used at solved blanks and with the solution | They can't, as in 1.1 | REQ-FBK-03 |
+| Only the first answer marked as correct counts, so such content scores higher with us | All do | REQ-ANS-03 |
+| Enter doesn't move on, and Escape doesn't put the learner back | Both work | REQ-KEY-02, REQ-FBK-01 |
+| 1.4: answers in dropdowns are lost when the learner comes back | They are restored | REQ-STA-01 |
+| 1.5: xAPI doesn't contain the other correct answers | It does | REQ-SCO-02 |
 
 ## Real packages
 

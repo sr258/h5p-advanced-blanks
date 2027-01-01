@@ -204,6 +204,9 @@ Confirmed in S2. Each has a test in `packages/harness/test/defects.test.ts`; 1 a
 | 24 | With auto-check, coming back marks wrong and empty blanks as wrong and locks them, so the exercise can't be continued | 1.4, 1.5 | `autocheck` |
 | 25 | The (i) button disappears once the feedback was opened. Entering a dropdown after "Check" removes its mark | all | `feedback-select` |
 | 26 | With auto-check, Enter on a right answer sends "answered" twice | all | `enter-key-autocheck` |
+| 27 | With accepted typos, a wrong answer close to the right one is marked as wrong, but gives the point | all | `typos-accept` |
+| 28 | **A snippet that isn't a paragraph stops the whole exercise.** The editor stores a snippet of one sentence like that | all | `snippets-plain` |
+| 29 | `$$` and `$&` in a snippet are replaced by something else | all | `snippets-special` |
 
 ### Risks
 
