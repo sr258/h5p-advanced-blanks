@@ -9,7 +9,13 @@
  *
  * Usage: node scripts/check-docs.mjs [root directory]
  */
-import { existsSync, lstatSync, readFileSync, readdirSync, readlinkSync } from 'node:fs';
+import {
+    existsSync,
+    lstatSync,
+    readFileSync,
+    readdirSync,
+    readlinkSync
+} from 'node:fs';
 import path from 'node:path';
 
 const root = path.resolve(process.argv[2] ?? '.');
@@ -38,8 +44,14 @@ for (const skill of skills) {
         errors.push(`${file}: "name" must be "${skill}"`);
     }
     const description = /^description: (.*)$/m.exec(head)?.[1] ?? '';
-    if (!description || description.length > 1024 || /: | #/.test(description)) {
-        errors.push(`${file}: "description" is missing, too long or needs quotes`);
+    if (
+        !description ||
+        description.length > 1024 ||
+        /: | #/.test(description)
+    ) {
+        errors.push(
+            `${file}: "description" is missing, too long or needs quotes`
+        );
     }
     const term = productTerms.exec(text);
     if (term) {
@@ -50,14 +62,18 @@ for (const skill of skills) {
     }
     const link = path.join(root, '.claude/skills', skill);
     const target = `../../.agents/skills/${skill}`;
-    const isLink = list('.claude/skills').includes(skill) && lstatSync(link).isSymbolicLink();
+    const isLink =
+        list('.claude/skills').includes(skill) &&
+        lstatSync(link).isSymbolicLink();
     if (!isLink || readlinkSync(link) !== target) {
         errors.push(`.claude/skills/${skill}: must be a symlink to ${target}`);
     }
 }
 for (const name of list('.claude/skills')) {
     if (!skills.includes(name)) {
-        errors.push(`.claude/skills/${name}: has no counterpart in .agents/skills`);
+        errors.push(
+            `.claude/skills/${name}: has no counterpart in .agents/skills`
+        );
     }
 }
 
@@ -68,16 +84,21 @@ const markdown = [
         .filter((file) => file.endsWith('.md'))
         .map((file) => path.join('docs', file))
 ];
-const defined = [...read('docs/REQUIREMENTS.md').matchAll(/^### (REQ-[A-Z0-9]+-\d+)/gm)].map(
-    (match) => match[1]
-);
-for (const id of new Set(defined.filter((id, index) => defined.indexOf(id) !== index))) {
+const defined = [
+    ...read('docs/REQUIREMENTS.md').matchAll(/^### (REQ-[A-Z0-9]+-\d+)/gm)
+].map((match) => match[1]);
+for (const id of new Set(
+    defined.filter((id, index) => defined.indexOf(id) !== index)
+)) {
     errors.push(`docs/REQUIREMENTS.md: ${id} is defined twice`);
 }
 for (const file of markdown) {
     const text = read(file);
     for (const [, target] of text.matchAll(/\]\(([^)#]+)(?:#[^)]*)?\)/g)) {
-        if (!/^[a-z]+:/.test(target) && !existsSync(path.join(root, path.dirname(file), target))) {
+        if (
+            !/^[a-z]+:/.test(target) &&
+            !existsSync(path.join(root, path.dirname(file), target))
+        ) {
             errors.push(`${file}: broken link ${target}`);
         }
     }
@@ -90,7 +111,9 @@ for (const file of markdown) {
 
 // Decisions
 const index = read('docs/decisions/README.md');
-for (const file of list('docs/decisions').filter((name) => /^\d{4}-/.test(name))) {
+for (const file of list('docs/decisions').filter((name) =>
+    /^\d{4}-/.test(name)
+)) {
     const status = /^Status: (\w+)/m.exec(read(`docs/decisions/${file}`))?.[1];
     const row = index.split('\n').find((line) => line.includes(`(${file})`));
     if (!row) {
@@ -104,4 +127,6 @@ if (errors.length > 0) {
     console.error(errors.join('\n'));
     process.exit(1);
 }
-console.log(`Docs are fine (${skills.length} skills, ${defined.length} requirements).`);
+console.log(
+    `Docs are fine (${skills.length} skills, ${defined.length} requirements).`
+);

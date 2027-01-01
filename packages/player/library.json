@@ -1,0 +1,45 @@
+{
+    "title": "Advanced fill the blanks",
+    "majorVersion": 2,
+    "minorVersion": 20,
+    "patchVersion": 0,
+    "runnable": 1,
+    "author": "S. Rettig",
+    "license": "MIT",
+    "machineName": "H5P.AdvancedBlanks",
+    "description": "Fill the blanks exercise with individual feedback",
+    "coreApi": {
+        "majorVersion": 1,
+        "minorVersion": 6
+    },
+    "embedTypes": ["iframe"],
+    "preloadedJs": [
+        {
+            "path": "dist/player.js"
+        }
+    ],
+    "preloadedCss": [
+        {
+            "path": "dist/player.css"
+        }
+    ],
+    "preloadedDependencies": [
+        {
+            "machineName": "H5P.Question",
+            "majorVersion": 1,
+            "minorVersion": 5
+        },
+        {
+            "machineName": "H5P.JoubelUI",
+            "majorVersion": 1,
+            "minorVersion": 3
+        }
+    ],
+    "editorDependencies": [
+        {
+            "machineName": "H5PEditor.AdvancedBlanksWysiwyg",
+            "majorVersion": 2,
+            "minorVersion": 20
+        }
+    ]
+}

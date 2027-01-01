@@ -1,0 +1,9 @@
+# reference code and fixtures must stay as they are
+legacy/
+tests/content/
+dist/
+out/
+package-lock.json
+*.md
+.travis.yml
+.vitest/

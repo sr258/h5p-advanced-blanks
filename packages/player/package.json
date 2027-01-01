@@ -1,0 +1,13 @@
+{
+    "name": "@advanced-blanks/player",
+    "version": "2.20.0",
+    "private": true,
+    "license": "MIT",
+    "type": "module",
+    "scripts": {
+        "build": "vite build"
+    },
+    "dependencies": {
+        "@advanced-blanks/core": "*"
+    }
+}

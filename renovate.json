@@ -1,0 +1,27 @@
+{
+    "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+    "extends": ["config:recommended", "group:monorepos", "group:recommended"],
+    "schedule": ["before 6am on monday"],
+    "semanticCommits": "enabled",
+    "semanticCommitType": "chore",
+    "automerge": false,
+    "ignorePaths": ["legacy/**", "**/node_modules/**"],
+    "packageRules": [
+        {
+            "groupName": "minor and patch updates",
+            "matchUpdateTypes": ["minor", "patch", "pin", "digest"]
+        },
+        {
+            "groupName": "github actions",
+            "matchManagers": ["github-actions"]
+        },
+        {
+            "description": "typescript-eslint doesn't support newer versions yet",
+            "matchPackageNames": ["typescript"],
+            "allowedVersions": "<6.1.0"
+        }
+    ],
+    "vulnerabilityAlerts": {
+        "schedule": ["at any time"]
+    }
+}

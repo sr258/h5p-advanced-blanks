@@ -9,30 +9,13 @@ This is an advanced 'Fill the blanks' content type for h5p. In addition to most 
 
 It's main use is for foreign language learning, where you can give the users individual hints, why certain tenses or word forms can't be used in this case. While it is possible to have a 'Check' button at the end, it makes more sense to use the auto-check setting as the user is guided through the 'fill the blanks' exercise blank by blank.
 
-## Architecture
+## Development
 
-This content type uses parts of h5p-blanks but is not based on it, as it was ported over from a widget written by the author for LearningApps.org. It uses a MVC style architecture with Ractive as the library responsible for creating the views. It is written in TypeScript.
-
-## Getting started
-
-Grab all the modules:
+The content type is being rewritten, see the [plan](docs/REVAMP_PLAN.md). The old 1.1 code is in
+[`legacy/`](legacy/README.md). The new code is in `packages/`; you need the Node version in `.nvmrc`.
 
 ```bash
-npm install
-```
-
-Build project with debug info:
-
-```bash
-npm run build
-```
-
-Build project in production mode:
-```bash
-npm run build:prod
-```
-
-Copy all relevant files to ``dist`` directory
-```bash
-npm run dist
+npm ci
+npm run check   # every check that CI runs
+npm run pack    # writes out/H5P.AdvancedBlanks.h5p
 ```

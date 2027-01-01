@@ -1,6 +1,6 @@
 # Architecture overview
 
-Status: target picture. Nothing in `packages/` exists yet.
+Status: target picture. The packages in `packages/` are placeholders.
 
 ```mermaid
 flowchart LR

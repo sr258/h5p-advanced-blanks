@@ -7,7 +7,8 @@ Read `AGENTS.md`, the session file and the requirements it names. Then follow `.
 with these changes.
 
 - **Read-only.** Don't change, commit, push or stash anything in the repository. You may run tests and try things
-  in a temporary directory outside of it.
+  in a temporary directory outside of it. The temporary folder may be small and held in memory: make few
+  copies and delete them when you are done.
 - **Decisions by the user** in the session file are not findings, unless the code does something else.
 - **Assumptions** in the session file are open to review. Say so if one is wrong.
 - **Rejected findings** in your prompt: repeat one only if you can show that the reason is wrong.

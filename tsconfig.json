@@ -1,17 +1,13 @@
 {
-  "compilerOptions": {
-    "outDir": "./dist/",
-    "sourceMap": true,
-    "noImplicitAny": false,
-    "module": "commonjs",
-    "target": "es5",
-    "jsx": "react",
-    "allowJs": true,
-     "typeRoots": [
-            "./node_modules/@types"
-     ]
-  },
-  "include": [
-    "./src/"    
-  ]
+    "extends": "./tsconfig.base.json",
+    "compilerOptions": {
+        "lib": ["ES2023", "DOM"],
+        "types": ["node"]
+    },
+    "include": [
+        "packages/*/test",
+        "packages/*/vite.config.ts",
+        "vitest.config.mts",
+        "packages/player/src/css.d.ts"
+    ]
 }

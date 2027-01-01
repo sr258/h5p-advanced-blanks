@@ -1,0 +1,15 @@
+{
+    "title": "Advanced blanks editor",
+    "majorVersion": 2,
+    "minorVersion": 20,
+    "patchVersion": 0,
+    "runnable": 0,
+    "author": "S. Rettig",
+    "license": "MIT",
+    "machineName": "H5PEditor.AdvancedBlanksWysiwyg",
+    "preloadedJs": [
+        {
+            "path": "dist/editor.js"
+        }
+    ]
+}

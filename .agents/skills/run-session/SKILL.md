@@ -1,6 +1,6 @@
 ---
 name: run-session
-description: Run a development session in three phases - plan it together with the user, implement it without interruption, then let independent reviewers check it in up to five rounds - and hand it over for the user's sign-off (Abnahme). Use when the user wants to start or continue a session (S1, S2, ...), work on tasks of the plan, or build a feature.
+description: Run a development session - plan it together with the user, implement it without interruption, let independent reviewers check it in up to five rounds, hand it over for the user's sign-off (Abnahme), then suggest how to improve the workflow. Use when the user wants to start or continue a session (S1, S2, ...), work on tasks of the plan, or build a feature.
 argument-hint: '<session id, task ids or goal>'
 ---
 
@@ -12,12 +12,16 @@ argument-hint: '<session id, task ids or goal>'
 | 2. Implement | isn't disturbed | all tasks done or parked, checks pass |
 | 3. Review | isn't disturbed | a round without findings, or five rounds |
 | 4. Sign-off | checks and decides | the user says "abgenommen" |
+| 5. Improve | decides | suggestions for the workflow are made and answered |
 
 You are the coordinator: you plan, implement, judge the findings and commit. Subagents only review. If you
 can't start subagents, say so in phase 1 and ask how to go on. If the user wants you to review alone, say in
 the handover that the reviews weren't independent.
 
 Small fixes outside the plan don't need a session.
+
+The user and other sessions may change files in your worktree while you work. Commit files by name, never
+everything at once, and leave changes that aren't yours.
 
 ## The session file
 
@@ -36,6 +40,8 @@ the session. When you continue a session, read it first and go on at the phase i
    are the acceptance criteria complete and testable, what happens in edge cases? Suggest a concrete wording or
    example and recommend an answer instead of asking openly. Ask in small groups, the most important first.
    Write the results into `docs/REQUIREMENTS.md` and set 👍, ✏️ or 👎 there. Repeat until nothing is open.
+   If tasks have no requirement, as with tooling, agree on acceptance criteria for each task instead and write
+   them into the session file.
 4. **Ask everything else now:** scope, design choices, changes to stored content, new dependencies, looks. Later
    there is no chance to ask. For each thing that could still come up, agree on a default.
 5. **Check that you can work without interruption:** installed dependencies, needed downloads, free ports, browsers for tests, permissions for the commands you will use.
@@ -61,8 +67,8 @@ depend on it. If all remaining tasks depend on it, go to phase 3 with what is th
 
 For each task:
 
-1. Write tests from the acceptance criteria, with the requirement id in the title. See them fail for the
-   right reason.
+1. Write tests from the acceptance criteria, with the requirement id in the title if there is one. A check or
+   validator also needs tests with bad input. See them fail for the right reason.
 2. Implement the smallest solution that passes.
 3. Run the checks that concern it. Look at visible changes in the running harness.
 4. Update the architecture page and write an ADR if it limits later work.
@@ -104,7 +110,17 @@ don't.
 - **Changes wanted:** small ones you do right away, larger ones get a short plan first. Afterwards run phase 3
   again for the changes, with a new count, and hand over again.
 - **Abgenommen:** set the session and its finished tasks to ✅. Parked tasks go back to the plan. Write date and
-  result into the session file and commit. Note what should be better next time; suggest changes to the
-  instructions, but don't make them without consent.
+  result into the session file and commit.
 
 Push, pull request and merge only if the user asks for them.
+
+## 5. Improve the workflow
+
+Do this after every session, without being asked. Look back at what actually happened: questions that came too
+late, interruptions, work done twice, mistakes that a reviewer or the user found, slow or flaky commands,
+instructions that were unclear, wrong or missing.
+
+Suggest changes to `AGENTS.md`, the skills, hooks, checks or permissions. For each one say what happened, what
+to change and what it costs. Put the most useful first and leave out what this session gives no reason for; no
+suggestion is a good result if it went well. Write them into the session file under "Better next time".
+Change nothing without consent.

@@ -41,3 +41,13 @@ jspm_packages
 .vscode/launch.json
 .vscode/tasks.json
 .vscode
+
+# Packed libraries
+out
+*.h5p
+
+# Vitest reports
+.vitest
+
+# Personal settings of coding agents
+.claude/settings.local.json

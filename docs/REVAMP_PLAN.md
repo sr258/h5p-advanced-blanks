@@ -19,7 +19,7 @@ Related: [requirements](REQUIREMENTS.md), [architecture](architecture/README.md)
 | Phase | State | Starts after |
 | --- | --- | --- |
 | Setup: plan, requirements, docs, agent files | 👀 sign-off | – |
-| P1 Toolchain | ⬜ | – |
+| P1 Toolchain | 🔄 P1.6 settings, P1.9 | – |
 | P0 Safety net | ⬜ | P1 |
 | P2 Core | ⬜ | P0 |
 | P3 Player | ⬜ | P2 |
@@ -29,8 +29,10 @@ Related: [requirements](REQUIREMENTS.md), [architecture](architecture/README.md)
 
 ### Waiting for Sebastian
 
-- 👀 **R1** The inferred [requirements](REQUIREMENTS.md). Each session refines its own in the planning phase;
-      the open questions at the top can be answered earlier.
+- ✅ **R1** The [requirements](REQUIREMENTS.md) are reviewed and Q1 to Q8 answered (2027-01-01). Each session still
+      refines its own in the planning phase.
+- 👀 **R3** For P1.6: turn on secret scanning (still off on 2027-01-01), make `main` the default branch and
+      install the Renovate app.
 - ✅ **R2** Version number: 2.20.0 ([ADR 0003](decisions/0003-version-number.md)).
 
 ## Sessions
@@ -41,7 +43,7 @@ The split is a proposal; each planning phase can change it.
 
 | Session | Tasks | State | After | To check at sign-off |
 | --- | --- | --- | --- | --- |
-| S1 Toolchain | P1.1–P1.8 | ⬜ | – | All checks pass locally, and in CI once you have pushed |
+| S1 Toolchain | P1.1–P1.8 | ✅ | – | All checks pass locally, and in CI once you have pushed |
 | S2 Harness and references | P0.1–P0.7 | ⬜ | S1 | Old versions run in Lumi; defect list confirmed |
 | S3 Reading content | P2.1–P2.3, P2.7 | ⬜ | S2 | Every old shape gives the same model |
 | S4 Evaluation and score | P2.4–P2.6 | ⬜ | S3 | Same results as the recordings |
@@ -65,11 +67,13 @@ The split is a proposal; each planning phase can change it.
 
 Record what the existing versions do before anything is replaced.
 
-- ⬜ P0.1 `packages/harness`: Lumi server with H5P core and editor at pinned commits
+- ⬜ P0.1 `packages/harness`: Lumi server with H5P core and editor at pinned commits; Playwright, and the e2e
+      step in CI
 - ⬜ P0.2 Build and install the references: 1.1.0, h5p 1.2.7, NDLA 1.4.0, NDLA 1.5.1
       (1.1.0 from its tag needs `npm install`, because its lock file is broken)
 - ⬜ P0.3 Fixtures: the 17 cases in `tests/content`, plus new ones for highlights, feedback, snippets,
-      hints, tables, several correct answers, missing answers, 10+ underscores
+      hints, tables, several correct answers, missing answers, 10+ underscores, "any other answer",
+      highlights over 40 characters, `!!` as punctuation
 - ⬜ P0.4 Local-only run over the 10 real packages in the private `h5p-content-fixtures` repository
 - ⬜ P0.5 Record score, feedback, saved state and xAPI per fixture and version
 - ⬜ P0.6 Reproduce #69 "green blank" and confirm the defects listed below
@@ -79,25 +83,26 @@ Record what the existing versions do before anything is replaced.
 
 ## P1 Toolchain
 
-- ⬜ P1.1 npm workspaces, `.nvmrc`, strict TypeScript, Vite, Vitest, Playwright, ESLint, Prettier
-- ⬜ P1.2 Script that packs `.h5p` files and checks `library.json`, `semantics.json` and languages
-- ⬜ P1.3 CI: lint, types, unit, e2e, pack, docs check, `npm audit`
-- ⬜ P1.4 Extend the Husky hooks: lint and format before a commit, tests before a push
-- ⬜ P1.5 `scripts/worktree-setup.sh` and a session-start hook, as in h5p-nodejs-library
-- ⬜ P1.6 Grouped dependency updates; secret scanning (👀 needs a repository setting)
-- ⬜ P1.7 Check that every requirement id is named by at least one test
-- ⬜ P1.8 Size limit for the player bundle
-- ⬜ P1.9 Remove Ractive, old webpack/babel/tslint files and `.travis.yml` (once P3 replaces them)
+- ✅ P1.1 npm workspaces, `.nvmrc`, strict TypeScript, Vite, Vitest, ESLint, Prettier
+- ✅ P1.2 Script that packs `.h5p` files and checks `library.json`, `semantics.json` and languages
+- ✅ P1.3 CI: lint, types, unit, pack, docs check, `npm audit` (e2e comes with P0.1)
+- ✅ P1.4 Extend the Husky hooks: lint and format before a commit, tests before a push
+- ✅ P1.5 `scripts/worktree-setup.sh` and a session-start hook, as in h5p-nodejs-library
+- 👀 P1.6 Grouped dependency updates; secret scanning (👀 needs a repository setting)
+- ✅ P1.7 Check that every requirement id is named by at least one test
+- ✅ P1.8 Size limit for the player bundle
+- ⬜ P1.9 Delete `legacy/` and `.travis.yml` (once P3 replaces the old code)
 
 **Gate:** `npm ci` is clean; `npm audit` shows nothing high or critical; CI is green.
 
 ## P2 Core (`packages/core`, no DOM)
 
-- ⬜ P2.1 Types for the [content format](architecture/content-format.md)
+- ⬜ P2.1 Types for the [content format](architecture/content-format.md); settle its open points first
 - ⬜ P2.2 Normaliser for every known input shape
-- ⬜ P2.3 Text parser: blanks and highlights
+- ⬜ P2.3 Text parser: blanks, and highlights of any length and distance; `!!` in old content stays as it was
 - ⬜ P2.4 Evaluation: typing, number, selection
-- ⬜ P2.5 Scoring, attempt state, save and restore
+- ⬜ P2.5 Scoring with the option "Only the first answer counts" (#16); attempt state; save and restore, also of
+      state from 1.1
 - ⬜ P2.6 xAPI statements
 - ⬜ P2.7 Snippets
 
@@ -105,15 +110,15 @@ Record what the existing versions do before anything is replaced.
 
 ## P3 Player (`packages/player`)
 
-- ⬜ P3.1 Shell on H5P.Question 1.5, buttons, media, overall feedback
+- ⬜ P3.1 Shell on H5P.Question 1.5, buttons, media, overall feedback; say why the solution isn't available yet
 - ⬜ P3.2 Blank views: text, number, dropdown that can show formulas
-- ⬜ P3.3 Feedback, hint and highlight display
-- ⬜ P3.4 Keyboard and screen reader support
+- ⬜ P3.3 Feedback, hint and highlight display, also highlights for hints; mark corrected blanks without a point
+- ⬜ P3.4 Keyboard and screen reader support (WCAG 2.2 AA); Enter moves on to "Check" (#6)
 - ⬜ P3.5 H5P theming
 - ⬜ P3.6 Question contract; several instances on one page
 - ⬜ P3.7 Column and Question Set with locally patched semantics
 
-**Gate:** e2e in Chromium, Firefox and WebKit; axe without serious findings; state saved by 1.1 is restored.
+**Gate:** e2e in Chromium, Firefox and WebKit; axe (WCAG 2.2 AA) without serious findings; state saved by 1.1 is restored.
 
 ## P4 Editor (`packages/editor`)
 
@@ -121,12 +126,12 @@ Record what the existing versions do before anything is replaced.
       If it fails, stop and reopen [ADR 0005](decisions/0005-prosemirror-editor.md)
 - ⬜ P4.2 Text formatting equal to the current field
 - ⬜ P4.3 Blank chips: insert, convert selection, move, copy, delete, undo
-- ⬜ P4.4 Blank popover: mode, answers, hint, feedback
-- ⬜ P4.5 Highlights: mark text, pick by clicking
+- ⬜ P4.4 Blank popover: mode, answers, hint, feedback, "Any other answer"
+- ⬜ P4.5 Highlights: mark text, pick by clicking, for feedback and hints
 - ⬜ P4.6 Snippets in feedback fields
 - ⬜ P4.7 Paste `*answer/alternative:hint*`
 - ⬜ P4.8 Problems shown at the blank
-- ⬜ P4.9 Keyboard and screen reader support
+- ⬜ P4.9 Keyboard and screen reader support (WCAG 2.2 AA)
 
 **Gate:** open and save changes nothing for all fixtures; create, edit, copy and undo work by mouse and keyboard.
 
