@@ -36,6 +36,8 @@ export interface Blank {
     correctAnswers: string[];
     /** In the order of the author, because the first one that fits counts */
     wrongAnswers: WrongAnswer[];
+    /** All answers of this blank in the order of the author, each once. For dropdowns with a fixed order. */
+    options: string[];
     /** Feedback if nothing else fits */
     anyOtherAnswer?: Message;
     hint?: Message;
@@ -50,6 +52,7 @@ type MessageOwner = { of: 'hint' } | { of: 'feedback'; answer: string };
 export type Problem =
     /** The learner doesn't see this gap */
     | { type: 'gap without answer'; gap: number }
+    /** It has no use, unless dropdowns offer the answers of all entries */
     | { type: 'answer without gap'; entry: number }
     | { type: 'no correct answer'; entry: number }
     /** The learner sees the message without a highlight */
@@ -68,6 +71,11 @@ export interface Exercise {
     /** The words of each passage */
     passages: string[];
     blanks: Blank[];
+    /**
+     * The correct answers of all entries, each once. A dropdown can offer them. Some authors add entries
+     * without a gap only for that.
+     */
+    correctAnswers: string[];
     media: StoredContent['media'];
     behaviour: StoredBehaviour;
     problems: Problem[];
@@ -139,6 +147,23 @@ function passageAt(
         : undefined;
 }
 
+const answersOf = (stored: unknown) =>
+    list(isObject(stored) ? stored['alternativesList'] : undefined).filter(
+        isObject
+    );
+
+/** The texts of some answers, each once */
+const textsOf = (answers: Record<string, unknown>[]): string[] => [
+    ...new Set(
+        answers
+            .map((answer) => plain(answer['text']))
+            .filter((answer) => answer !== '')
+    )
+];
+
+const correctAnswersOf = (stored: unknown): string[] =>
+    textsOf(answersOf(stored).filter(({ isCorrect }) => isCorrect === true));
+
 function readBlank(
     stored: StoredBlank,
     entry: number,
@@ -156,15 +181,8 @@ function readBlank(
 ): Blank | undefined {
     const ownMode = blankModes.find((mode) => mode === stored.mode);
     const mode = ownMode === 'global' || !ownMode ? exerciseMode : ownMode;
-    const answers = list(stored.alternativesList).filter(isObject);
-    const correctAnswers = [
-        ...new Set(
-            answers
-                .filter(({ isCorrect }) => isCorrect === true)
-                .map((answer) => plain(answer['text']))
-                .filter((answer) => answer !== '')
-        )
-    ];
+    const answers = answersOf(stored);
+    const correctAnswers = correctAnswersOf(stored);
     if (correctAnswers.length === 0) {
         problems.push({ type: 'no correct answer', entry });
         return undefined;
@@ -230,6 +248,7 @@ function readBlank(
         mode: mode === 'typingNumber' && !allNumbers ? 'typing' : mode,
         correctAnswers,
         wrongAnswers: named,
+        options: textsOf(answers),
         ...(anyOtherAnswer && { anyOtherAnswer }),
         ...(hint && { hint }),
         tolerance: tolerance > 0 ? tolerance : 0
@@ -269,11 +288,21 @@ export function readContent(params: unknown): Exercise {
         );
         return blank && blanks.push(blank) - 1;
     });
-    entries.slice(cloze.gaps.length).forEach((_, index) =>
-        problems.push({
-            type: 'answer without gap',
-            entry: cloze.gaps.length + index
-        })
+    const offersAll =
+        behaviour.selectionSettings.selectAlternatives === 'all' &&
+        blanks.some(({ mode }) => mode === 'selection');
+    entries.forEach((stored, entry) => {
+        const isUsed =
+            entry < cloze.gaps.length ||
+            (offersAll && correctAnswersOf(stored).length > 0);
+        if (!isUsed) {
+            problems.push({ type: 'answer without gap', entry });
+        }
+    });
+    const unsupported = new Set(
+        problems
+            .filter((problem) => problem.type === 'several options')
+            .map(({ entry }) => entry)
     );
 
     return {
@@ -286,15 +315,11 @@ export function readContent(params: unknown): Exercise {
             if (blank !== undefined) {
                 return [{ blank }];
             }
-            const isUnsupported = problems.some(
-                (problem) =>
-                    problem.type === 'several options' &&
-                    problem.entry === part.gap
-            );
-            return isUnsupported ? [{ unsupported: part.gap }] : [];
+            return unsupported.has(part.gap) ? [{ unsupported: part.gap }] : [];
         }),
         passages: cloze.passages,
         blanks,
+        correctAnswers: [...new Set(entries.flatMap(correctAnswersOf))],
         media: readMedia(isObject(stored.media) ? stored.media : {}, {}),
         behaviour,
         problems

@@ -1,0 +1,12 @@
+{
+    "shows": "Options in the order of the author, with wrong ones before the right one",
+    "format": "1.4",
+    "steps": [
+        {
+            "answer": [
+                "are"
+            ]
+        },
+        "check"
+    ]
+}

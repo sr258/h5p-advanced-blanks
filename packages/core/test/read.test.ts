@@ -79,6 +79,47 @@ describe('blanks', () => {
         ]);
     });
 
+    it('REQ-EDT-04: options keep the order of the author', () => {
+        const { blanks } = readContent(
+            ours('___', [
+                {
+                    alternativesList: [
+                        wrong('am'),
+                        right('is'),
+                        wrong('', { incorrectAnswerFeedback: 'No' }),
+                        wrong('are'),
+                        wrong(' am')
+                    ]
+                }
+            ])
+        );
+        expect(blanks[0]?.options).toEqual(['am', 'is', 'are']);
+    });
+
+    it('REQ-EDT-04: answers without a gap are options for other blanks', () => {
+        const read = (selectAlternatives: 'all' | 'alternatives') => {
+            const content = ours(
+                '___',
+                ['is', 'are', 'is'].map((text) => ({
+                    alternativesList: [right(text)]
+                })),
+                'selection'
+            );
+            content.behaviour.selectionSettings.selectAlternatives =
+                selectAlternatives;
+            return readContent(content);
+        };
+        expect(read('all')).toMatchObject({
+            correctAnswers: ['is', 'are'],
+            problems: []
+        });
+        // Here they have no use
+        expect(read('alternatives').problems).toEqual([
+            { type: 'answer without gap', entry: 1 },
+            { type: 'answer without gap', entry: 2 }
+        ]);
+    });
+
     it('REQ-ANS-07: a blank for numbers needs numbers', () => {
         const mode = (...texts: string[]) =>
             readContent(

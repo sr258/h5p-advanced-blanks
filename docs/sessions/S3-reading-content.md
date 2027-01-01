@@ -85,7 +85,7 @@ against `semantics.json` in the same way (read, not run).
   because every offered text must be used (REQ-L10N-01).
 - Choosing several options is an option in `semantics.json`, marked as not supported. Otherwise servers would replace the
   value when saving.
-- New fixtures that the plan didn't name, because reading needs them: `missing-answer-unused`, `exclamation-marks-fit`, `exclamation-marks-unused`,
+- New fixtures that the plan didn't name, because reading needs them: `missing-answer-unused`, `exclamation-marks-fit`, `exclamation-marks-unused`, `select-fixed-order`, `select-all-extra`,
   `highlights-formatted`, `snippets-nested`, `labels-alike`, `all-fields`.
 - 12 requirements are no longer in the list of untested ones, but some are only tested for reading. What is left: points and
   player for ANS-06, ANS-07, CHK-03, SCO-03 and FBK-04, and the display of passages and messages for HLT-01 and CNT-01.
@@ -96,6 +96,8 @@ against `semantics.json` in the same way (read, not run).
 - Tests failed now and then because Chromium drops requests when the network of the computer changes, for example when a
   container starts (`ERR_NETWORK_CHANGED`). The harness now loads the page again, and names scripts that stay missing.
 - `retry-confirm in 1.1.0` failed once before the fix for the dialogs was complete. Its difference wasn't kept.
+- In one full run, the browsers of all four workers were closed at the same moment. No reason was found, and it didn't
+  happen in the other runs.
 - Defects 30 to 34 are new.
 - Lumi keeps every field of the format, also when its plain form is opened and saved. It then adds empty fields to correct
   answers and takes `<p>` away from short texts, which changes nothing for the reader. Not tested: what H5P's text editor does
@@ -128,6 +130,10 @@ against `semantics.json` in the same way (read, not run).
 | 2 | An empty medium isn't left out in our own format | fixed |
 | 2 | Question: what H5P's text editor does with `<mark>` | added to P4.1 (S5) |
 | 2 | Question: a correct answer that is only `/` makes a blank in 1.1 that should stay empty. We don't show it | open for the sign-off |
+| 3 | The order of the options gets lost, so a dropdown with a fixed order can't be shown (both) | fixed, with a new fixture. The comparison now checks the order |
+| 3 | Entries without a gap are options of other dropdowns in old versions, and were missing in the model | fixed, with a new fixture |
+| 3 | Of two wrong answers without text, 1.1 only looks at the first, even if it has no feedback. Ours shows that of the second | kept, it is what the author wanted (REQ-FBK-04). Added to "Intended differences" |
+| 3 | `npm run read` drops `<` and `>` in highlighted passages | fixed |
 
 ## Sign-off
 

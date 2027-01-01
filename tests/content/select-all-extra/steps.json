@@ -1,0 +1,12 @@
+{
+    "shows": "Answers without a gap, which are more options for the others",
+    "format": "1.1",
+    "steps": [
+        {
+            "answer": [
+                "are"
+            ]
+        },
+        "check"
+    ]
+}

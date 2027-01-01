@@ -26,8 +26,6 @@ test('REQ-EDT-04: content that NDLA has upgraded is read the same', async () => 
             }
         })
     );
-    // The upgrade to 1.5 has already lost the answer that 1.5 doesn't show
-    expected['several-answers-select in 1.5.1'] = [];
     expect(Object.keys(read).length).toBeGreaterThan(100);
     expect(read).toEqual(expected);
 });

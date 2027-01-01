@@ -68,6 +68,10 @@ that count, messages with their snippets, and a list of problems. It never fails
 Not in `blanks`, but in `problems`: gaps without an answer, entries without a gap or a correct answer, blanks with several
 options to choose. The latter leave an `unsupported` part in the text, so that learners can be told there. Also reported: messages whose passage is missing.
 
+`options` of a blank are its answers in the order of the author, for dropdowns with a fixed order. `correctAnswers` of the
+exercise are those of all entries, also without a gap: some authors add entries only to have more options. S4 makes the
+options of a dropdown from them.
+
 Media aren't changed. H5P's upgrade process updates their versions itself.
 
 ## Known input shapes

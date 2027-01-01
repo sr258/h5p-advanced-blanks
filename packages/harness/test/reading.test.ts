@@ -89,6 +89,35 @@ describe('the comparison notices', () => {
         ).toEqual(['feedback, passage']);
     });
 
+    it('another order of options, if it is fixed', () => {
+        const recording = structuredClone(
+            recordingOf('select-fixed-order', '1.4.0')
+        );
+        if ('moments' in recording) {
+            for (const moment of recording.moments) {
+                if ('blanks' in moment) {
+                    const [, first = '', ...others] = (moment.blanks[0]
+                        ?.options ?? []) as string[];
+                    moment.blanks[0]!.options = ['', ...others, first];
+                }
+            }
+        }
+        const { content } = readFixture('select-fixed-order');
+        expect(kindsOf(differences(content, recording))).toEqual(['options']);
+    });
+
+    it('options that come from all blanks', () => {
+        expect(
+            withChange(
+                ({ moments }) =>
+                    each(moments, ({ blanks }) =>
+                        blanks.forEach((blank) => (blank.options = ['', 'is']))
+                    ),
+                'select-all-extra'
+            )
+        ).toEqual(['options']);
+    });
+
     it('other options or another solution', () => {
         expect(
             withChange(

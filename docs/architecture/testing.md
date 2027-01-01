@@ -91,6 +91,7 @@ Where our version won't do what the recordings say. Add a line with the requirem
 | A blank without a correct answer is skipped, and later answers shift to the gap before, if there are more gaps than answers | Each answer goes to the gap it was written for. The gap without an answer isn't shown | REQ-EDT-04, REQ-CNT-01 |
 | "Stop!! \_\_\_ Go!!" is a passage with underscores as text, and later answers shift | If the gaps don't fit the answers, but there are entries for all gaps, the gap in it counts. It stays a passage. Otherwise the same as before, with two underscores | REQ-EDT-04 |
 | A slash at the start or end of the right answer gives the point for an empty blank | It doesn't | REQ-ANS-03 |
+| If a blank has two wrong answers without text, only the first one counts, also if it has no feedback | The first one with feedback or a highlight | REQ-FBK-04 |
 | An answer of only spaces counts as an answer, and is marked as wrong | To decide in S4 | REQ-CHK-01, REQ-SOL-02 |
 | With accepted typos, a wrong answer close to the right one is marked as wrong, but gives the point | To decide in S4: marked as wrong, but the point? | REQ-ANS-04 |
 | In a dropdown, an option that differs from the right one only in case gives the point | To decide in S4: keep the point for old content? | REQ-ANS-05 |

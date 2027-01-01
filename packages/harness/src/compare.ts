@@ -54,8 +54,8 @@ const intended: [fixture: string, versions: string[], what: string[]][] = [
     // REQ-ANS-02: spaces
     ['spaces', all, ['solution']],
     ['spaces-select', all, ['options']],
-    // REQ-ANS-03: 1.5 loses all correct answers but the first
-    ['several-answers-select', ['1.5.1'], ['options']],
+    // REQ-ANS-05: each option once. 1.5 also loses all correct answers but the first
+    ['several-answers-select', all, ['options']],
     // REQ-ANS-06: not supported yet
     ['ndla-1.5-modes', ['1.5.1'], ['text', 'points', 'options', 'solution']],
     // REQ-CNT-01: the player will show its own message
@@ -118,6 +118,8 @@ export function differences(params: Params, recording: Recording): string[] {
             );
         }
     };
+    const compareSets = (what: string, ours: string[], old: string[]) =>
+        compare(what, [...new Set(ours)].sort(), [...new Set(old)].sort());
     const compareMessage = (
         what: string,
         message: Message | null,
@@ -168,19 +170,34 @@ export function differences(params: Params, recording: Recording): string[] {
             if (solution !== undefined) {
                 compare(`solution ${index}`, ours?.correctAnswers[0], solution);
             }
-            if (
-                Array.isArray(blank.options) &&
-                exercise.behaviour.selectionSettings.selectAlternatives ===
-                    'alternatives'
-            ) {
-                compare(
-                    `options ${index}`,
-                    [
+            if (Array.isArray(blank.options)) {
+                const { selectAlternatives, randomAnswers } =
+                    exercise.behaviour.selectionSettings;
+                const offered = blank.options.filter((option) => option !== '');
+                if (selectAlternatives === 'all') {
+                    // Old versions offer some twice, and only some if there is a limit
+                    const possible = [
                         ...(ours?.correctAnswers ?? []),
-                        ...(ours?.wrongAnswers.map(({ text }) => text) ?? [])
-                    ].sort(),
-                    blank.options.filter((option) => option !== '').sort()
-                );
+                        ...exercise.correctAnswers
+                    ];
+                    const { selectAlternativeRestriction: limit } =
+                        exercise.behaviour.selectionSettings;
+                    compareSets(
+                        `options ${index}`,
+                        limit === 0
+                            ? possible
+                            : possible.filter((text) => offered.includes(text)),
+                        offered
+                    );
+                } else {
+                    const order = (texts: string[]) =>
+                        randomAnswers ? texts.sort() : texts;
+                    compare(
+                        `options ${index}`,
+                        order([...(ours?.options ?? [])]),
+                        order(offered)
+                    );
+                }
             }
         });
         const { after } = moment;

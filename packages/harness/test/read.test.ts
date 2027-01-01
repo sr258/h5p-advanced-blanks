@@ -52,6 +52,30 @@ PROBLEM: entry 3: the passage for "stay" is missing`);
         expect(show('hints')).toContain('hint: It is <even> & small');
     });
 
+    it('shows characters in passages like in the text', () => {
+        const text = describeExercise(
+            readContent({
+                content: {
+                    blanksText: '!!a &lt;b&gt; c!! ___',
+                    blanksList: [
+                        {
+                            correctAnswerText: 'x',
+                            incorrectAnswersList: [
+                                {
+                                    incorrectAnswerText: 'y',
+                                    showHighlight: true,
+                                    highlight: -1
+                                }
+                            ]
+                        }
+                    ]
+                }
+            })
+        );
+        expect(text).toContain('{a <b> c} [1]');
+        expect(text).toContain('{highlights: a <b> c}');
+    });
+
     it('keeps the words of two paragraphs apart', () => {
         expect(show('exclamation-marks-unused')).toContain(
             'Stop {Fill the __ now}'

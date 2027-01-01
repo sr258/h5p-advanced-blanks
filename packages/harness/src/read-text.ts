@@ -37,7 +37,7 @@ export function describeExercise(exercise: Exercise): string {
         [
             plain(html),
             passage !== undefined &&
-                `{highlights: ${plain(passages[passage] ?? '')}}`
+                `{highlights: ${passages[passage]?.trim()}}`
         ]
             .filter(Boolean)
             .join(' ');
@@ -80,6 +80,10 @@ export function describeExercise(exercise: Exercise): string {
                 : []),
             ...(blank.hint ? [`    hint: ${message(blank.hint)}`] : [])
         ]),
+        ...(behaviour.selectionSettings.selectAlternatives === 'all' &&
+        blanks.some(({ mode }) => mode === 'selection')
+            ? ['', `Options: ${exercise.correctAnswers.join(', ')}`]
+            : []),
         '',
         `${blanks.length} points. After "Check": ${behaviour.afterCheck === 'lock' ? 'locked' : 'can be corrected'}`,
         ...problems.map((problem) => `PROBLEM: ${nameOf(problem)}`)
