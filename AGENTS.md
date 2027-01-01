@@ -97,7 +97,8 @@ Workflows live in `.agents/skills/<name>/SKILL.md`; `.claude/skills/<name>` are 
 Write them for any agent: no product-specific tool names. Add new ones here and add the symlink:
 `ln -s ../../.agents/skills/<name> .claude/skills/<name>`.
 
-- `run-session`: plan with the user, implement without interruption, review, hand over for sign-off
+- `run-session`: plan with the user, implement without interruption, review, hand over for sign-off, suggest
+  improvements
 - `review-change`: review a branch or pull request
 - `change-content-format`: change semantics or stored data
 - `write-adr`: record a decision
