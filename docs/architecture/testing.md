@@ -1,6 +1,7 @@
 # Testing
 
-Status: stub, to be completed in P0. Commands are in [AGENTS.md](../../AGENTS.md). Decision: [ADR 0007](../decisions/0007-lumi-test-harness.md).
+Commands are in [AGENTS.md](../../AGENTS.md). Decisions: [ADR 0007](../decisions/0007-lumi-test-harness.md),
+[ADR 0008](../decisions/0008-recorded-references.md).
 
 | Level | What | Tool |
 | --- | --- | --- |
@@ -10,9 +11,90 @@ Status: stub, to be completed in P0. Commands are in [AGENTS.md](../../AGENTS.md
 | End to end | Player and editor in a Lumi server | Playwright |
 | Accessibility | Every state of a blank | axe, plus manual checks |
 
-Test titles start with the requirement id. `npm run check:requirements` runs the tests to get their titles,
-so ids from `it.each` count and skipped tests don't. Playwright tests have to be added to it in P0.1. Real packages from the private fixture repository run locally only.
+Test titles start with the requirement id. `npm run check:requirements` runs the unit tests and lists the Playwright
+tests to get their titles, so ids from `it.each` count and tests marked as skipped don't. Tests of the old versions name
+no ids, because they don't test our code.
+
+So far only the old versions are played. The new player gets its own tests with the same fixtures in S6.
+
+## The harness
+
+`packages/harness` has a Lumi server that starts empty, keeps nothing, and installs the old versions side by side.
+
+```bash
+npm run harness                     # http://127.0.0.1:8090 lists all fixtures, to play or edit
+npm run harness -- --only 1.1.0     # only one version
+```
+
+Lumi's editor upgrades content to the newest version that is installed. To edit with an old version, install only that one.
+
+The old versions, the libraries they need, and H5P core and editor are pinned in `packages/harness/references.json`. The
+first start downloads and builds them into `~/.cache/h5p-advanced-blanks` (or `H5P_HARNESS_CACHE`), which all worktrees
+share. Every result is compared with a hash. To change a pin, change the commit, run `npm run harness:setup`, and take
+over the hash from the error message. H5P core must fit to the Lumi version: take the commits from `scripts/install.sh` of
+h5p-nodejs-library.
+
+## Fixtures
+
+`tests/content/<name>/` has `content.json` and `steps.json`:
+
+```jsonc
+{
+    "shows": "What the fixture is for",
+    "format": "1.1",            // the version whose format the content has
+    "randomOptions": true,      // optional: only record how many options a dropdown has
+    "steps": [
+        { "answer": ["went", null] },   // type or choose, null skips a blank
+        "check",                        // also: solution, retry, confirm, cancel, reload
+        { "focus": 0 }                  // also: open (the (i) button), hint, enter, escape
+    ]
+}
+```
+
+Content is upgraded for newer versions with their own `upgrades.js`, run by H5P core's upgrade code. Older versions can't
+play newer formats. The 17 fixtures that came with 1.1 have the format 1.0 and stay as they are.
+
+## Recordings
+
+`tests/references/<fixture>/<version>.json` says what the learner and the platform get at the start and after each step:
+score, value and mark of each blank, options, feedback, highlights, buttons, saved state, and the xAPI statement
+"answered". A step that wasn't possible has `notPossible`. The page's clock only moves when the test says so, and
+"random" numbers are always the same, so that two runs give the same result.
+
+- **Adding a fixture:** write both files, run `npm run record`, and read the new recordings.
+- **Recording never overwrites a file.** If a recording is wrong because the harness was wrong, delete the file, record
+  again, and say so in the commit.
+- **When versions disagree,** 1.1.0 decides. See ADR 0008.
+
+## Intended differences
+
+Where our version won't do what the recordings say. Add a line with the requirement when one is found.
+
+| Recorded | Ours | Requirement |
+| --- | --- | --- |
+| Special spaces in the right answer cost the point, and a dropdown goes empty (#69) | The answer stays visible and gives the point | REQ-ANS-02 |
+| Another case or extra spaces score 0 before the check | The same score before and after | REQ-SCO-01 |
+| 1.1, 1.2: the (i) button exists only in dropdowns | In every mode | REQ-FBK-02 |
+| Passages over 40 characters are ignored | Any length | REQ-HLT-02 |
+| Snippets are replaced once | Every time | REQ-CNT-02 |
+| Coming back sends "answered" again with auto-check | Nothing is sent | REQ-SCO-02 |
+| 1.1, 1.2: the solution gives points after coming back | It doesn't | REQ-SCO-01 |
+| 1.4, 1.5: empty blanks are marked as wrong | They stay unmarked | REQ-CHK-01 |
+| 1.4, 1.5: dropdowns can be changed although the other blanks are locked | All are locked | REQ-CHK-03 |
+| 1.4, 1.5: coming back unlocks the blanks | They stay locked | REQ-CHK-03 |
+| 1.5: only the first correct answer counts | All do | REQ-ANS-03 |
+
+## Real packages
+
+`npm run test:real -- <folder>` plays `.h5p` files with Advanced Blanks in the version they came with and in all others,
+and lists the differences. Use it with the private repository `h5p-content-fixtures`. The details go to `out/real`, which
+Git ignores. Nothing of the packages may be committed.
+
+Result with its ten packages, all from 1.0.1 (2027-01-01): the same answers give the same points in all
+versions, with two exceptions in NDLA's versions: 1.4 forgets the answers in dropdowns when the learner comes back, and a
+space can mix up the words with auto-check (defects 19 and 21). 1.0.1 always offers the solution and gives points for it;
+1.1 has changed that.
 
 ## To describe
 
-- Starting the harness; adding a fixture; how references are recorded and when they may change
+- Testing the new player and editor (S6, S8)

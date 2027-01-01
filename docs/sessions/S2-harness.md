@@ -16,12 +16,12 @@ upgrades (S10); pushing.
 | Task | State | Tests |
 | --- | --- | --- |
 | P0.2 Build the old versions | ✅ | Unit: pins, broken and interrupted builds, wrong checksum. Real build in CI |
-| P0.1 Lumi server and Playwright | ⬜ | e2e: every version plays and opens in the editor; our package installs |
-| P0.3 Fixtures | ⬜ | Unit: each has valid content and steps; e2e: each loads in every version |
-| P0.5 Recordings | ⬜ | e2e: replaying gives the stored results; unit: an existing recording is never overwritten |
-| P0.6 Defects | ⬜ | One test for each defect that shows it in the old version |
-| P0.4 Real packages, local only | ⬜ | Run with the ten packages; unit: clear message without the folder |
-| P0.7 Skill `verify-in-lumi` | ⬜ | Docs check; follow the skill once |
+| P0.1 Lumi server and Playwright | ✅ | e2e: every version plays and opens in the editor; our package installs |
+| P0.3 Fixtures | ✅ | Unit: each has valid content and steps; e2e: each loads in every version |
+| P0.5 Recordings | ✅ | e2e: replaying gives the stored results; unit: an existing recording is never overwritten |
+| P0.6 Defects | ✅ | One test for each defect that shows it in the old version |
+| P0.4 Real packages, local only | ✅ | Run with the ten packages; unit: clear message without the folder |
+| P0.7 Skill `verify-in-lumi` | ✅ | Docs check; follow the skill once |
 
 ### Acceptance criteria
 
@@ -79,3 +79,26 @@ reproduced. Defect 10 is about the task description, not long blanks: the report
 blank.
 
 **Approved:** 2027-01-01, "Approved". Locked exercises stay locked after a reload ("Stay locked").
+
+## Implementation
+
+**Assumptions:** (what, why, how to change it)
+
+- Where old versions disagree, 1.1.0 decides, except for the lock after "Check" (ADR 0008, proposed). Why: `AGENTS.md`
+  names 1.1 as the reference. It means that content from 1.4 and 1.5 changes in small ways, listed under "Intended
+  differences" in `docs/architecture/testing.md`.
+- REQ-CHK-03 says that no blank can be changed when locked. In 1.4 and 1.5 dropdowns can still be changed, which looks
+  like a mistake there (defect 18). Ours locks them too.
+- The editor in the harness gets empty lists instead of the H5P Hub, so nothing leaves the machine. **During the trials
+  before that, the editor did register at the H5P Hub**, as every Lumi installation does: versions, type "local", and a
+  number made from the machine id. No content.
+- The page's clock stands still between steps, and typing takes 100 ms per key. NDLA's versions react to single keys, so
+  typing without pauses gave other results.
+- The recordings have one JSON file per fixture and version, 2 MB together. `1.2.7` and `1.1.0` are often the same, but
+  separate files are easier to read and compare.
+- `npm run check` includes the browser tests and takes about one and a half minutes. The pre-push hook doesn't run them.
+- The sources of 1.2.7 are built in production mode, as the other versions. Its own script builds a development version.
+- New commands that the plan didn't name: `npm run harness:show` for the skill, and `npm run record`.
+- Fixtures were recorded again several times while the harness was being built. They are final since the first commit.
+
+**Parked:** nothing

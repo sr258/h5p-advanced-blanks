@@ -11,3 +11,4 @@ New ones: use the `write-adr` skill.
 | [0005](0005-prosemirror-editor.md) | Own ProseMirror editor | proposed |
 | [0006](0006-toolchain.md) | Toolchain | accepted |
 | [0007](0007-lumi-test-harness.md) | Test on Lumi only | accepted |
+| [0008](0008-recorded-references.md) | Record what the old versions do | proposed |
