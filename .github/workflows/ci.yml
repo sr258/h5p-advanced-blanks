@@ -80,6 +80,32 @@ jobs:
                   name: h5p-package
                   path: out/*.h5p
 
+    e2e:
+        if: >-
+            github.event_name != 'pull_request' ||
+            github.event.pull_request.head.repo.full_name != github.repository
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v7
+            - uses: actions/setup-node@v7
+              with:
+                  node-version-file: .nvmrc
+                  cache: npm
+            - run: npm ci
+            # The old versions, built from pinned commits. Changed pins are added to the cache.
+            - uses: actions/cache@v6
+              with:
+                  path: ~/.cache/h5p-advanced-blanks
+                  key: references-${{ hashFiles('packages/harness/references.json') }}
+                  restore-keys: references-
+            - run: npx playwright install --with-deps --only-shell chromium
+            - run: npm run test:e2e
+            - uses: actions/upload-artifact@v7
+              if: failure()
+              with:
+                  name: e2e-results
+                  path: test-results
+
     audit:
         if: >-
             github.event_name != 'pull_request' ||

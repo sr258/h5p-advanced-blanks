@@ -1,0 +1,227 @@
+import { subscribe, unsubscribe } from 'node:diagnostics_channel';
+import path from 'node:path';
+import type { Page } from '@playwright/test';
+import { readFixture } from '../src/fixtures.ts';
+import { Player, preparePage } from '../src/play.ts';
+import { versions } from '../src/references.ts';
+import { startHarness, type Harness } from '../src/server.ts';
+import { expect, test } from './harness.ts';
+
+const packed = path.resolve(
+    import.meta.dirname,
+    '../../../out/H5P.AdvancedBlanks.h5p'
+);
+
+async function stored(page: Page, harness: Harness, id: string) {
+    const response = await page.request.get(`${harness.url}/h5p/params/${id}`);
+    const { library, params } = await response.json();
+    return { library, blanks: params.params.content.blanksList };
+}
+
+async function openEditor(page: Page, harness: Harness, id: string) {
+    await page.goto(`${harness.url}/edit/${id}`);
+    const form = page.frameLocator('iframe');
+    await form.locator('.field-name-blanksText').waitFor();
+    return form;
+}
+
+async function save(page: Page, id: string) {
+    await page.getByRole('button', { name: 'Create' }).click();
+    await page.waitForURL(`**/play/${id}`);
+}
+
+test('the start page leads to every fixture', async ({ page, harness }) => {
+    await page.goto(harness.url);
+    const links = (fixture: string) =>
+        page
+            .getByRole('row')
+            .filter({
+                has: page.getByRole('rowheader', { name: fixture, exact: true })
+            })
+            .getByRole('link', { name: 'play' });
+    await expect(links('hints')).toHaveCount(4);
+    // 1.1.0 and 1.2.7 can't play content made with 1.4
+    await expect(links('ndla-1.4')).toHaveCount(2);
+    await links('hints').first().click();
+    await expect(page.locator('.blank')).toHaveCount(3);
+});
+
+test('unknown fixtures, versions and actions are refused', async ({
+    request,
+    harness
+}) => {
+    for (const address of [
+        'none/1.1.0/play',
+        'hints/9.9.9/play',
+        'hints/1.1.0/delete',
+        '..%2F..%2Fdocs/1.1.0/play'
+    ]) {
+        const response = await request.get(`${harness.url}/fixture/${address}`);
+        expect(response.status(), address).toBe(404);
+    }
+});
+
+for (const version of versions) {
+    test(`the editor opens and saves content in ${version}`, async ({
+        page
+    }) => {
+        const harness = await startHarness({ versions: [version] });
+        try {
+            const errors: string[] = [];
+            page.on('pageerror', ({ message }) => errors.push(message));
+            const id = await harness.addFixture(
+                readFixture('highlights'),
+                version
+            );
+            const before = await stored(page, harness, id);
+            await openEditor(page, harness, id);
+            await save(page, id);
+            await expect(page.locator('.blank')).toHaveCount(3);
+            // NDLA's versions add defaults, but nothing may get lost
+            expect(await stored(page, harness, id)).toMatchObject(before);
+            expect(errors).toEqual([]);
+        } finally {
+            await harness.close();
+        }
+    });
+}
+
+test('the editor upgrades to the newest version that is installed', async ({
+    page,
+    harness
+}) => {
+    const id = await harness.addFixture(readFixture('hints'), '1.1.0');
+    expect((await stored(page, harness, id)).library).toBe(
+        'H5P.AdvancedBlanks 1.1'
+    );
+    await openEditor(page, harness, id);
+    await save(page, id);
+    expect((await stored(page, harness, id)).library).toBe(
+        'H5P.AdvancedBlanks 1.5'
+    );
+});
+
+test('nothing but the harness is contacted', async ({ page }) => {
+    const hosts = new Set<string>();
+    const channel = 'http.client.request.start';
+    // The server runs in this process, so this sees what it asks for
+    const note = (message: unknown) =>
+        hosts.add((message as { request: { host: string } }).request.host);
+    page.on('request', (request) => hosts.add(new URL(request.url()).hostname));
+    subscribe(channel, note);
+    const harness = await startHarness({ versions: ['1.2.7'] });
+    try {
+        const id = await harness.addFixture(readFixture('hints'), '1.2.7');
+        await openEditor(page, harness, id);
+        await save(page, id);
+        await page.locator('.blank').first().waitFor();
+        expect([...hosts]).toEqual(['127.0.0.1']);
+    } finally {
+        unsubscribe(channel, note);
+        await harness.close();
+    }
+});
+
+test('the package of the new version can be installed', async () => {
+    const harness = await startHarness({ versions: [] });
+    try {
+        expect((await harness.install(packed)).sort()).toEqual([
+            'H5P.AdvancedBlanks 2.20',
+            'H5PEditor.AdvancedBlanksWysiwyg 2.20'
+        ]);
+    } finally {
+        await harness.close();
+    }
+});
+
+// The other defects are in packages/harness/test/defects.test.ts
+test.describe('defects of the old versions', () => {
+    for (const [version, works] of [
+        ['1.1.0', false],
+        ['1.2.7', false],
+        ['1.4.0', true],
+        ['1.5.1', true]
+    ] as const) {
+        test(`1: several exercises on one page ${works ? 'work' : 'get mixed up'} in ${version}`, async ({
+            page,
+            harness
+        }) => {
+            await preparePage(page);
+            const fixtures = ['hints', 'feedback-typing'].map((name) =>
+                readFixture(name)
+            );
+            const ids = [];
+            for (const fixture of fixtures) {
+                ids.push(await harness.addFixture(fixture, version));
+            }
+            const [first, second] = fixtures.map(
+                ({ content }, nth) => new Player(page, content, { nth })
+            ) as [Player, Player];
+            await first.open(`${harness.url}/play/${ids.join(',')}`);
+            // The second exercise has no blanks, they are in the first one
+            expect((await second.look('start')).blanks).toHaveLength(
+                works ? 3 : 0
+            );
+            expect(
+                (await first.look('start')).blanks.map(
+                    ({ hintButton }) => hintButton
+                )
+            ).toEqual(works ? ['Tip', 'Tip', null] : [null, null, null]);
+        });
+    }
+
+    test('6: the editor forgets the chosen highlight in 1.1.0', async ({
+        page
+    }) => {
+        const harness = await startHarness({ versions: ['1.1.0'] });
+        try {
+            const id = await harness.addFixture(
+                readFixture('highlights'),
+                '1.1.0'
+            );
+            const chosen = async () =>
+                (await openEditor(page, harness, id))
+                    .locator('.field-name-highlight select')
+                    .first();
+            await (
+                await chosen()
+            ).evaluate((select: HTMLSelectElement) => {
+                // The form is folded, so it can't be clicked
+                select.value = '2';
+                select.dispatchEvent(new Event('change', { bubbles: true }));
+            });
+            await save(page, id);
+            const { blanks } = await stored(page, harness, id);
+            // The semantics have numbers, the editor stores a text and doesn't find it again
+            expect(blanks[0].incorrectAnswersList[0].highlight).toBe('2');
+            await expect(await chosen()).toHaveValue('-1');
+        } finally {
+            await harness.close();
+        }
+    });
+
+    // In 1.4.0 and 1.5.1 the first field belongs to the right answer
+    for (const [version, position] of [
+        ['1.2.7', 0],
+        ['1.4.0', 1],
+        ['1.5.1', 1]
+    ] as const) {
+        test(`6: the editor in ${version} doesn't find the highlights of 1.1`, async ({
+            page
+        }) => {
+            const harness = await startHarness({ versions: [version] });
+            try {
+                const fixture = readFixture('highlights');
+                const id = await harness.addFixture(fixture, version);
+                const { blanks } = await stored(page, harness, id);
+                expect(JSON.stringify(blanks[0])).toContain('"highlight":-2');
+                const form = await openEditor(page, harness, id);
+                await expect(
+                    form.locator('.field-name-highlight select').nth(position)
+                ).toHaveValue('-1');
+            } finally {
+                await harness.close();
+            }
+        });
+    }
+});

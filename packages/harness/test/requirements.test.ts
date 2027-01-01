@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { checkRequirements, ranTests } from '../src/requirements.ts';
+import {
+    checkRequirements,
+    listedTests,
+    ranTests
+} from '../src/requirements.ts';
 
 const requirements = '### REQ-AA-1 One 🟢\n\ntext\n\n### REQ-AA-10 Ten 🆕\n';
 const check = (
@@ -80,5 +84,29 @@ describe('ranTests', () => {
         expect(
             ranTests({ testResults: [{ assertionResults: results }] })
         ).toEqual(['passed', 'failed']);
+    });
+});
+
+describe('listedTests', () => {
+    const spec = (title: string, expectedStatus = 'passed') => ({
+        title,
+        tests: [{ expectedStatus }]
+    });
+
+    it('names tests with their groups and leaves out skipped ones', () => {
+        expect(
+            listedTests([
+                {
+                    title: 'player.spec.ts',
+                    specs: [spec('a'), spec('b', 'skipped')],
+                    suites: [
+                        {
+                            title: 'REQ-AA-1',
+                            specs: [spec('c'), spec('d', 'skipped')]
+                        }
+                    ]
+                }
+            ])
+        ).toEqual(['player.spec.ts a', 'player.spec.ts REQ-AA-1 c']);
     });
 });

@@ -1,0 +1,30 @@
+// Usage: node packages/harness/src/harness.ts [--only <version>] [--port <number>]
+import { parseArgs } from 'node:util';
+import { versions } from './references.ts';
+import { startHarness } from './server.ts';
+
+const { values } = parseArgs({
+    options: {
+        only: { type: 'string' },
+        port: { type: 'string', default: '8090' }
+    }
+});
+const only = versions.find((version) => version === values.only);
+
+if (values.only !== undefined && !only) {
+    console.error(
+        `There is no version ${values.only}. Choose from ${versions.join(', ')}.`
+    );
+    process.exitCode = 1;
+} else {
+    const harness = await startHarness({
+        port: Number(values.port),
+        ...(only && { versions: [only] })
+    });
+    console.log(`${only ?? 'All versions'}: ${harness.url}`);
+    for (const signal of ['SIGINT', 'SIGTERM'] as const) {
+        process.once(signal, () => {
+            void harness.close().then(() => process.exit(0));
+        });
+    }
+}

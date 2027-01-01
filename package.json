@@ -11,13 +11,19 @@
         "format:check": "prettier --check .",
         "test": "vitest run",
         "lint:docs": "node scripts/check-docs.mjs",
-        "check": "concurrently -g \"npm:lint\" \"npm:format:check\" \"npm:typecheck\" \"npm:test\" \"npm:lint:docs\" \"npm:check:requirements\" \"npm:pack:checked\" \"npm audit --audit-level=high\"",
+        "check": "concurrently -g \"npm:lint\" \"npm:format:check\" \"npm:typecheck\" \"npm:test\" \"npm:lint:docs\" \"npm:check:requirements\" \"npm:package:checked\" \"npm audit --audit-level=high\"",
         "prepare": "husky",
         "pack": "npm run build && node packages/harness/src/pack.ts",
         "check:requirements": "node packages/harness/src/check-requirements.ts",
-        "pack:checked": "npm run pack && npm run check:size",
         "check:size": "node packages/harness/src/check-size.ts",
-        "harness:setup": "node packages/harness/src/setup.ts && playwright install chromium --only-shell"
+        "harness:setup": "node packages/harness/src/setup.ts && playwright install chromium --only-shell",
+        "harness": "node packages/harness/src/harness.ts",
+        "e2e": "playwright test",
+        "test:e2e": "npm run pack && npm run e2e",
+        "record": "RECORD=1 playwright test references",
+        "test:real": "node packages/harness/src/real.ts",
+        "package:checked": "npm run pack && concurrently -g npm:check:size npm:e2e",
+        "harness:show": "node packages/harness/src/show.ts"
     },
     "repository": {
         "type": "git",
