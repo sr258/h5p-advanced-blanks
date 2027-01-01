@@ -84,7 +84,7 @@ blank.
 
 **Assumptions:** (what, why, how to change it)
 
-- Where old versions disagree, 1.1.0 decides, except for the lock after "Check" (ADR 0008, proposed). Why: `AGENTS.md`
+- Where old versions disagree, 1.1.0 decides, except for the lock after "Check" (ADR 0008). Why: `AGENTS.md`
   names 1.1 as the reference. It means that content from 1.4 and 1.5 changes in small ways, listed under "Intended
   differences" in `docs/architecture/testing.md`.
 - REQ-CHK-03 says that no blank can be changed when locked. In 1.4 and 1.5 dropdowns can still be changed, which looks
@@ -176,7 +176,7 @@ Round 5 was the last one, so its findings aren't fixed. Findings per round (code
 
 - In a locked exercise with an empty blank the solution could never be seen: it is offered after "Check" (REQ-CHK-03).
 - "as in 1.4 and 1.5" is removed from REQ-CHK-03.
-- ADR 0008, that 1.1.0 decides where old versions disagree: not answered yet, it stays proposed (R4 in the plan).
+- ADR 0008 is accepted: "yes, 1.1.0 ist the reference but I don't rule out idea of others".
 - The findings of round 5 are fixed at the start of S3 (P2.0). The blank without an answer is a question for its planning.
 - CI: the new job has never run, it needs a push.
 

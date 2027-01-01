@@ -32,7 +32,8 @@ Related: [requirements](REQUIREMENTS.md), [architecture](architecture/README.md)
 - ✅ **R1** The [requirements](REQUIREMENTS.md) are reviewed and Q1 to Q8 answered (2027-01-01). Each session still
       refines its own in the planning phase.
 - ✅ **R2** Version number: 2.20.0 ([ADR 0003](decisions/0003-version-number.md)).
-- 👀 **R4** [ADR 0008](decisions/0008-recorded-references.md): where old versions disagree, 1.1.0 decides (proposed).
+- ✅ **R4** 1.1.0 is the reference where old versions disagree, but good ideas of the others are welcome
+      ([ADR 0008](decisions/0008-recorded-references.md)).
 - ✅ **R3** Secret scanning is on, `main` is the default branch and Renovate runs (2027-01-01).
 
 ## Sessions

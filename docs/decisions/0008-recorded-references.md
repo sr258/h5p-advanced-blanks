@@ -2,7 +2,7 @@
 
 Date: 2027-01-01
 
-Status: proposed
+Status: accepted
 
 ## Context
 
@@ -19,6 +19,8 @@ lock them. All four build and run in one Lumi server (tried in S2).
 - Where versions disagree, 1.1.0 decides for all content. The recordings of 1.4.0 and 1.5.1 show how their own content is
   read and scored. Exception: whether blanks are locked after "Check" becomes an option, and content from 1.4 and 1.5
   keeps the lock (REQ-CHK-03).
+- 1.1.0 is the reference, not a limit: good ideas of the other versions can be taken over (Sebastian). That happens through
+  a requirement, so propose it when a session is planned.
 
 ## Alternatives
 

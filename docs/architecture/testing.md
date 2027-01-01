@@ -70,7 +70,7 @@ score, value and mark of each blank, options, feedback, highlights, buttons, sav
   lock blanks after "Check", so let the steps end with a round after "retry".
 - **Recording never overwrites a file.** If a recording is wrong because the harness was wrong, delete the file, record
   again, and say so in the commit.
-- **When versions disagree,** 1.1.0 decides. See ADR 0008.
+- **When versions disagree,** 1.1.0 is the reference. An idea of another version needs a requirement. See ADR 0008.
 
 ## Intended differences
 
