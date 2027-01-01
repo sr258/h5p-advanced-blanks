@@ -18,7 +18,8 @@ describe('playableIn', () => {
         ['1.0', ['1.1.0', '1.2.7', '1.4.0', '1.5.1']],
         ['1.1', ['1.1.0', '1.2.7', '1.4.0', '1.5.1']],
         ['1.4', ['1.4.0', '1.5.1']],
-        ['1.5', ['1.5.1']]
+        ['1.5', ['1.5.1']],
+        ['2.20', []]
     ])('content of %s', (format, expected) => {
         expect(playableIn(format)).toEqual(expected);
     });
@@ -28,7 +29,7 @@ describe('fixtures', () => {
     it.each(fixtureNames())('%s is complete', (name) => {
         const { shows, format, steps, content } = readFixture(name);
         expect(shows).not.toBe('');
-        expect(['1.0', '1.1', '1.4', '1.5']).toContain(format);
+        expect(['1.0', '1.1', '1.4', '1.5', '2.20']).toContain(format);
         const { blanksList } = content['content'] as { blanksList: unknown[] };
         for (const step of steps) {
             if (typeof step === 'string') {

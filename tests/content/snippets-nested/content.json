@@ -1,0 +1,96 @@
+{
+    "media": {
+        "disableImageZooming": false
+    },
+    "content": {
+        "task": "<p>Fill in the missing words.</p>\n",
+        "blanksText": "<p>A _____ B _____ C _____</p>\n",
+        "blanksList": [
+            {
+                "correctAnswerText": "one",
+                "incorrectAnswersList": [
+                    {
+                        "incorrectAnswerText": "x",
+                        "incorrectAnswerFeedback": "@outer"
+                    }
+                ]
+            },
+            {
+                "correctAnswerText": "two",
+                "incorrectAnswersList": [
+                    {
+                        "incorrectAnswerText": "x",
+                        "incorrectAnswerFeedback": "@list"
+                    }
+                ]
+            },
+            {
+                "correctAnswerText": "three",
+                "incorrectAnswersList": [
+                    {
+                        "incorrectAnswerText": "x",
+                        "incorrectAnswerFeedback": "@two"
+                    }
+                ]
+            }
+        ]
+    },
+    "overallFeedback": [
+        {
+            "from": 0,
+            "to": 100,
+            "feedback": "Feedback"
+        }
+    ],
+    "behaviour": {
+        "mode": "typing",
+        "selectAlternatives": "alternatives",
+        "selectAlternativeRestriction": 5,
+        "spellingErrorBehaviour": "mistake",
+        "caseSensitive": false,
+        "autoCheck": false,
+        "enableSolutionsButton": true,
+        "showSolutionsRequiresInput": true,
+        "enableRetry": true,
+        "enableCheckButton": true,
+        "confirmCheckDialog": false,
+        "confirmRetryDialog": false
+    },
+    "showSolutions": "Show solution",
+    "tryAgain": "Retry",
+    "checkAnswer": "Check",
+    "notFilledOut": "Please fill in all blanks to view solution",
+    "tipLabel": "Tip",
+    "spellingMistakeWarning": "You've made a spelling mistake: @mistake",
+    "confirmCheck": {
+        "header": "Finish ?",
+        "body": "Are you sure you wish to finish ?",
+        "cancelLabel": "Cancel",
+        "confirmLabel": "Finish"
+    },
+    "confirmRetry": {
+        "header": "Retry ?",
+        "body": "Are you sure you wish to retry ?",
+        "cancelLabel": "Cancel",
+        "confirmLabel": "Confirm"
+    },
+    "scoreBarLabel": "You got :num out of :total points",
+    "snippets": [
+        {
+            "snippetName": "outer",
+            "snippetText": "<p>See: @inner</p>\n"
+        },
+        {
+            "snippetName": "inner",
+            "snippetText": "<p>the rule</p>\n"
+        },
+        {
+            "snippetName": "list",
+            "snippetText": "<ul>\n\t<li>first</li>\n</ul>\n"
+        },
+        {
+            "snippetName": "two",
+            "snippetText": "<p>1</p>\n\n<p>2</p>\n"
+        }
+    ]
+}

@@ -1,0 +1,207 @@
+{
+    "media": {
+        "type": {
+            "params": {
+                "contentName": "Image",
+                "file": {
+                    "path": "images/file-5885c18261805.jpg",
+                    "mime": "image/jpeg",
+                    "copyright": {
+                        "license": "CC BY-ND",
+                        "author": "Mikko Muinonen",
+                        "source": "https://www.flickr.com/photos/mikeancient/5685771257/in/photolist-9Er4GV-GcqY5c-jypoL-7iS4Pv-JAoL7U-9BdfQX-9W889C-8AzZqc-JAoRvQ-nEPeF-gdtgb9-cUGvXs-757zpW-6J6quh-J5MPKo-2rma9X-8AD5h3-6J2kJg-JS1MiG-mYhroH-JUmgEF-JAoGLA-6J6qGo-JYdrRQ-8AzYet-6J2kec-JAnJWQ-5g",
+                        "title": "A bucketful of freshly picked bilberries.",
+                        "version": "4.0"
+                    },
+                    "width": 1588,
+                    "height": 458
+                },
+                "alt": "Image of blueberries",
+                "title": "Image of blueberries"
+            },
+            "library": "H5P.Image 1.1",
+            "subContentId": "a3ed0e6c-d9b0-4330-b4fa-9ed3c328d1e5"
+        },
+        "disableImageZooming": true
+    },
+    "content": {
+        "task": "<p>Fill in the missing words.</p>\n",
+        "blanksText": "<p><mark>Every</mark> day, <mark>last year</mark>, <mark>next <strong>week</strong></mark>, <mark>often</mark>: Stop!! Yesterday!! she ___ home.</p>\n<p>It weighs ___ kg and drives at 50 ___.</p>\n<table><tbody><tr><td><mark>one</mark></td><td><mark></mark><mark>two</mark></td><td>___</td></tr></tbody></table>\n<p>Red is a ___.</p>\n",
+        "blanksList": [
+            {
+                "mode": "global",
+                "hint": "Past tense: @rule",
+                "hintHighlight": -3,
+                "alternativesList": [
+                    {
+                        "text": "went",
+                        "isCorrect": true
+                    },
+                    {
+                        "text": "ran",
+                        "isCorrect": true
+                    },
+                    {
+                        "text": "goed",
+                        "isCorrect": false,
+                        "optionsIncorrect": {
+                            "incorrectAnswerFeedback": "<p>Look: @rule</p>",
+                            "showHighlight": true,
+                            "highlight": -4
+                        }
+                    },
+                    {
+                        "text": "goes",
+                        "isCorrect": false,
+                        "optionsIncorrect": {
+                            "incorrectAnswerFeedback": "<p>Look at the table.</p>",
+                            "showHighlight": true,
+                            "highlight": 2
+                        }
+                    },
+                    {
+                        "text": "",
+                        "isCorrect": false,
+                        "optionsIncorrect": {
+                            "incorrectAnswerFeedback": "<p>It is an irregular verb.</p>",
+                            "showHighlight": false,
+                            "highlight": -1
+                        }
+                    }
+                ]
+            },
+            {
+                "mode": "typingNumber",
+                "tolerance": 0.25,
+                "alternativesList": [
+                    {
+                        "text": "2.5",
+                        "isCorrect": true
+                    },
+                    {
+                        "text": "3",
+                        "isCorrect": false,
+                        "optionsIncorrect": {
+                            "incorrectAnswerFeedback": "<p>Too much.</p>",
+                            "showHighlight": false,
+                            "highlight": -1
+                        }
+                    }
+                ]
+            },
+            {
+                "mode": "typing",
+                "alternativesList": [
+                    {
+                        "text": "km/h",
+                        "isCorrect": true
+                    }
+                ]
+            },
+            {
+                "mode": "selection",
+                "alternativesList": [
+                    {
+                        "text": "three",
+                        "isCorrect": true
+                    },
+                    {
+                        "text": "tree",
+                        "isCorrect": false,
+                        "optionsIncorrect": {
+                            "incorrectAnswerFeedback": "<p>That is a plant.</p>",
+                            "showHighlight": false,
+                            "highlight": -1
+                        }
+                    }
+                ]
+            },
+            {
+                "mode": "selectionMultiple",
+                "alternativesList": [
+                    {
+                        "text": "colour",
+                        "isCorrect": true
+                    },
+                    {
+                        "text": "word",
+                        "isCorrect": true
+                    },
+                    {
+                        "text": "dog",
+                        "isCorrect": false,
+                        "optionsIncorrect": {
+                            "incorrectAnswerFeedback": "<p>An animal.</p>",
+                            "showHighlight": false,
+                            "highlight": -1
+                        }
+                    }
+                ]
+            }
+        ]
+    },
+    "snippets": [
+        {
+            "snippetName": "rule",
+            "snippetText": "<p><em>go, went, gone</em></p>"
+        },
+        {
+            "snippetName": "rule_long",
+            "snippetText": "<p>See @rule</p>"
+        }
+    ],
+    "overallFeedback": [
+        {
+            "from": 0,
+            "to": 50,
+            "feedback": "@score of @total"
+        },
+        {
+            "from": 51,
+            "to": 100,
+            "feedback": "Well done"
+        }
+    ],
+    "behaviour": {
+        "mode": "typing",
+        "selectionSettings": {
+            "selectAlternatives": "alternatives",
+            "randomAnswers": false,
+            "selectAlternativeRestriction": 3
+        },
+        "typingSettings": {
+            "spellingErrorBehaviour": "warn",
+            "caseSensitive": true
+        },
+        "autoCheck": false,
+        "afterCheck": "lock",
+        "onlyFirstAnswerCounts": true,
+        "enableSolutionsButton": true,
+        "showSolutionsRequiresInput": true,
+        "enableRetry": true,
+        "hideRetryAfterFullScore": true,
+        "enableCheckButton": true,
+        "confirmCheckDialog": true,
+        "confirmRetryDialog": true
+    },
+    "showSolutions": "Show solution",
+    "tryAgain": "Retry",
+    "checkAnswer": "Check",
+    "notFilledOut": "Please fill in all blanks to view solution",
+    "tipLabel": "Tip",
+    "spellingMistakeWarning": "Check your spelling: @mistake",
+    "noBlanks": "No blanks were defined for this exercise.",
+    "scoreBarLabel": "You got :num out of :total points",
+    "confirmCheck": {
+        "header": "Finish?",
+        "body": "Are you sure you wish to finish?",
+        "cancelLabel": "Cancel",
+        "confirmLabel": "Finish"
+    },
+    "confirmRetry": {
+        "header": "Retry?",
+        "body": "Are you sure you wish to retry?",
+        "cancelLabel": "Cancel",
+        "confirmLabel": "Confirm"
+    }
+}

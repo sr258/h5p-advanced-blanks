@@ -1,0 +1,95 @@
+{
+    "media": {
+        "type": {
+            "library": "H5P.Audio 1.5",
+            "params": {
+                "playerMode": "full",
+                "fitToWrapper": false,
+                "controls": true,
+                "autoplay": false,
+                "playAudio": "Play audio",
+                "pauseAudio": "Pause audio",
+                "contentName": "Audio",
+                "audioNotSupported": "Your browser does not support this audio",
+                "files": [
+                    {
+                        "path": "audios/file-tone.ogg",
+                        "mime": "audio/ogg",
+                        "copyright": {
+                            "license": "U"
+                        }
+                    }
+                ]
+            },
+            "subContentId": "5d1c4a52-6f0b-4b0f-9a0e-2f1a7c3f8e21",
+            "metadata": {
+                "contentType": "Audio",
+                "license": "U",
+                "title": "Tone"
+            }
+        },
+        "disableImageZooming": false
+    },
+    "content": {
+        "task": "<p>Fill in the missing words.</p>\n",
+        "blanksText": "<p>A _____ B _____</p>\n",
+        "blanksList": [
+            [
+                {
+                    "text": "one",
+                    "isCorrect": true,
+                    "optionsIncorrect": {}
+                }
+            ],
+            [
+                {
+                    "text": "two",
+                    "isCorrect": true,
+                    "optionsIncorrect": {}
+                }
+            ]
+        ]
+    },
+    "overallFeedback": [
+        {
+            "from": 0,
+            "to": 100,
+            "feedback": "Feedback"
+        }
+    ],
+    "behaviour": {
+        "mode": "typing",
+        "selectAlternatives": "alternatives",
+        "randomAnswers": true,
+        "selectAlternativeRestriction": 5,
+        "spellingErrorBehaviour": "mistake",
+        "caseSensitive": false,
+        "autoCheck": false,
+        "enableSolutionsButton": true,
+        "showSolutionsRequiresInput": true,
+        "enableRetry": true,
+        "enableCheckButton": true,
+        "confirmCheckDialog": false,
+        "confirmRetryDialog": false
+    },
+    "showSolutions": "Show solution",
+    "tryAgain": "Retry",
+    "checkAnswer": "Check",
+    "notFilledOut": "Please fill in all blanks to view solution",
+    "tipLabel": "Tip",
+    "spellingMistakeWarning": "You've made a spelling mistake: @mistake",
+    "confirmCheck": {
+        "header": "Finish ?",
+        "body": "Are you sure you wish to finish ?",
+        "cancelLabel": "Cancel",
+        "confirmLabel": "Finish"
+    },
+    "confirmRetry": {
+        "header": "Retry ?",
+        "body": "Are you sure you wish to retry ?",
+        "cancelLabel": "Cancel",
+        "confirmLabel": "Confirm"
+    },
+    "scoreBarLabel": "You got :num out of :total points",
+    "noBlanks": "No blanks were defined for this exercise."
+}

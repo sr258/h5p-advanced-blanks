@@ -64,6 +64,36 @@ test('a dialog in a long exercise can be reached in a normal window', async ({
     await expect(exercise.getByRole('button', { name: 'Retry' })).toBeVisible();
 });
 
+test('the recorded focus in a dialog does not depend on the speed of the computer', async ({
+    page,
+    harness
+}) => {
+    await preparePage(page);
+    const fixture = readFixture('check-confirm');
+    const player = new Player(page, fixture.content, fixture);
+    const id = await harness.addFixture(fixture, '1.4.0');
+    await player.open(`${harness.url}/exercise/${id}`);
+    await player.play(['check']);
+    // H5P would move it after 0.1 seconds
+    await page.waitForTimeout(500);
+    const { dialog, focus } = await player.look('check');
+    expect({ dialog, focus }).toEqual({ dialog: 'Finish ?', focus: 'Check' });
+});
+
+test('a script that is not loaded is not taken for a fault of the exercise', async ({
+    page,
+    harness
+}) => {
+    const fixture = readFixture('hints');
+    const id = await harness.addFixture(fixture, '1.5.1');
+    await page.route(/H5P\.Components.*\.js/, (route) => route.abort());
+    await preparePage(page);
+    const player = new Player(page, fixture.content, fixture);
+    await expect(player.open(`${harness.url}/exercise/${id}`)).rejects.toThrow(
+        /Not loaded: .*H5P\.Components/
+    );
+});
+
 test('unknown fixtures, versions and actions are refused', async ({
     request,
     harness
@@ -208,6 +238,45 @@ test('the package of the new version can be installed', async () => {
             'H5P.AdvancedBlanks 2.20',
             'H5PEditor.AdvancedBlanksWysiwyg 2.20'
         ]);
+    } finally {
+        await harness.close();
+    }
+});
+
+test('REQ-EDT-04: a Lumi server keeps every field of our format', async ({
+    page
+}) => {
+    const harness = await startHarness({ versions: [] });
+    try {
+        await harness.install(packed);
+        const { content, folder } = readFixture('all-fields');
+        const library = 'H5P.AdvancedBlanks 2.20';
+        const id = await harness.add(content, library, folder);
+        const read = async () => {
+            const response = await page.request.get(
+                `${harness.url}/h5p/params/${id}`
+            );
+            return response.json();
+        };
+        // What the editor sends when the author presses "Save"
+        const saved = await page.request.post(`${harness.url}/edit/${id}`, {
+            data: {
+                library,
+                params: {
+                    params: {
+                        ...content,
+                        // Proof that the server cleans what it gets
+                        tipLabel: 'Tip<script>alert(1)</script>'
+                    },
+                    metadata: (await read()).params.metadata
+                }
+            }
+        });
+        expect(saved.ok()).toBe(true);
+        expect((await read()).params.params).toEqual({
+            ...content,
+            tipLabel: 'Tip'
+        });
     } finally {
         await harness.close();
     }

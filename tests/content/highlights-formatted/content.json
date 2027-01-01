@@ -1,0 +1,84 @@
+{
+    "media": {
+        "disableImageZooming": false
+    },
+    "content": {
+        "task": "<p>Fill in the missing words.</p>\n",
+        "blanksText": "<p>!!very <strong>big</strong> word!! A _____</p>\n<p><em>!!half</em> in!! B _____</p>\n<p>!!end</p><p>start!! C _____</p>\n",
+        "blanksList": [
+            {
+                "correctAnswerText": "one",
+                "incorrectAnswersList": [
+                    {
+                        "incorrectAnswerText": "x",
+                        "incorrectAnswerFeedback": "Before one.",
+                        "showHighlight": true,
+                        "highlight": -1
+                    }
+                ]
+            },
+            {
+                "correctAnswerText": "two",
+                "incorrectAnswersList": [
+                    {
+                        "incorrectAnswerText": "x",
+                        "incorrectAnswerFeedback": "Before two.",
+                        "showHighlight": true,
+                        "highlight": -1
+                    }
+                ]
+            },
+            {
+                "correctAnswerText": "three",
+                "incorrectAnswersList": [
+                    {
+                        "incorrectAnswerText": "x",
+                        "incorrectAnswerFeedback": "Before three.",
+                        "showHighlight": true,
+                        "highlight": -1
+                    }
+                ]
+            }
+        ]
+    },
+    "overallFeedback": [
+        {
+            "from": 0,
+            "to": 100,
+            "feedback": "Feedback"
+        }
+    ],
+    "behaviour": {
+        "mode": "typing",
+        "selectAlternatives": "alternatives",
+        "selectAlternativeRestriction": 5,
+        "spellingErrorBehaviour": "mistake",
+        "caseSensitive": false,
+        "autoCheck": false,
+        "enableSolutionsButton": true,
+        "showSolutionsRequiresInput": true,
+        "enableRetry": true,
+        "enableCheckButton": true,
+        "confirmCheckDialog": false,
+        "confirmRetryDialog": false
+    },
+    "showSolutions": "Show solution",
+    "tryAgain": "Retry",
+    "checkAnswer": "Check",
+    "notFilledOut": "Please fill in all blanks to view solution",
+    "tipLabel": "Tip",
+    "spellingMistakeWarning": "You've made a spelling mistake: @mistake",
+    "confirmCheck": {
+        "header": "Finish ?",
+        "body": "Are you sure you wish to finish ?",
+        "cancelLabel": "Cancel",
+        "confirmLabel": "Finish"
+    },
+    "confirmRetry": {
+        "header": "Retry ?",
+        "body": "Are you sure you wish to retry ?",
+        "cancelLabel": "Cancel",
+        "confirmLabel": "Confirm"
+    },
+    "scoreBarLabel": "You got :num out of :total points"
+}

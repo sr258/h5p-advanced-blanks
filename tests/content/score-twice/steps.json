@@ -1,0 +1,13 @@
+{
+    "shows": "Overall feedback that names the score twice",
+    "format": "1.1",
+    "steps": [
+        {
+            "answer": [
+                "one",
+                "x"
+            ]
+        },
+        "check"
+    ]
+}

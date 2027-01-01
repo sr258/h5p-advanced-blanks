@@ -1,0 +1,14 @@
+{
+    "shows": "An answer of only spaces, by typing and with the solution after all blanks are filled",
+    "format": "1.1",
+    "steps": [
+        {
+            "answer": [
+                "one",
+                "   "
+            ]
+        },
+        "check",
+        "solution"
+    ]
+}
