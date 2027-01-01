@@ -54,6 +54,26 @@ export interface Harness {
     close(): Promise<void>;
 }
 
+/** Shows the exercise like most platforms: in a frame that is as tall as its content. Dialogs need that. */
+const framed = (address: string) => `<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Advanced Blanks harness</title>
+<style>body { margin: 1rem; } iframe { border: 0; width: 100%; }</style></head>
+<body>
+<iframe src="${escapeHtml(address)}" title="Exercise"></iframe>
+<script>
+const frame = document.querySelector('iframe');
+frame.addEventListener('load', () => {
+    const exercises = [...frame.contentDocument.querySelectorAll('.h5p-content')];
+    const grow = new ResizeObserver(() => {
+        frame.style.height = exercises.at(-1).getBoundingClientRect().bottom + 'px';
+    });
+    exercises.forEach((exercise) => grow.observe(exercise));
+});
+</script>
+</body>
+</html>`;
+
 /** Like Lumi's own page, but for several exercises, and without waiting for anything else. */
 function page(models: IPlayerModel[]): string {
     const all = (key: 'styles' | 'scripts') => [
@@ -275,12 +295,15 @@ async function start(
         )
     );
     // Several ids, separated by commas, are shown on one page
-    app.get('/play/:ids', async ({ params }, response) => {
+    app.get('/exercise/:ids', async ({ params }, response) => {
         const models: IPlayerModel[] = [];
         for (const id of params.ids.split(',')) {
             models.push(await player.render(id, user, 'en'));
         }
         response.send(page(models));
+    });
+    app.get('/play/:ids', ({ params }, response) => {
+        response.send(framed(`/exercise/${params.ids}`));
     });
     // Lumi's editor page goes here after saving
     app.get(`${config.baseUrl}${config.playUrl}/:id`, ({ params }, response) =>

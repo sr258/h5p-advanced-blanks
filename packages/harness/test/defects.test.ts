@@ -238,6 +238,35 @@ describe('defects of the old versions', () => {
             expect(score).toBe(1);
         }
     );
+
+    it.each(all)(
+        '25: feedback opens once, and entering a dropdown removes its mark (%s)',
+        (version) => {
+            const { after } = played('feedback-select', version);
+            const first = (step: Step) => after(step).blanks[0];
+            expect(first('check')).toMatchObject({
+                mark: 'wrong',
+                feedbackButton: true
+            });
+            expect(first({ open: 0 })?.feedbackButton).toBe(false);
+            expect(first({ focus: 0 })?.mark).toBeNull();
+            expect(after({ focus: 0 }).message).not.toContain('Irregular');
+            expect(after({ focus: 0 }).buttons).not.toContain('Check');
+        }
+    );
+
+    it.each(all)(
+        '26: with auto-check, Enter on a right answer sends "answered" twice (%s)',
+        (version) => {
+            const { answered } = played('enter-key-autocheck', version).after({
+                enter: 2,
+                text: 'three'
+            });
+            expect(answered.length).toBeGreaterThan(1);
+            // In 1.1.0 there is one more for the blank that was left before
+            expect(answered.at(-1)).toEqual(answered.at(-2));
+        }
+    );
 });
 
 describe('defects of NDLA only', () => {

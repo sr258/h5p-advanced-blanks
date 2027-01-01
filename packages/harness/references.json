@@ -45,8 +45,8 @@
         },
         "H5P.Question-1.4": {
             "repository": "h5p/h5p-question",
-            "commit": "b1f7a8c16a7760766efd6a1f24f62d56d751552a",
-            "sha256": "7c607ffef633b8c24d4adcaaf49e9876843f5ea54bd45ee19c40e75ad50a56cb"
+            "commit": "8222f716e2708dce41ecc8648420add6161f2af8",
+            "sha256": "23752ed4b73d4543e151847ad2af679c19ef2e19e03695cb1b853814e985ee23"
         },
         "H5P.Question-1.5": {
             "repository": "h5p/h5p-question",

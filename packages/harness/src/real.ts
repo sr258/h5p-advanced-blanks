@@ -21,7 +21,7 @@ const letters = {
     solution: 's'
 } as const;
 
-/** One letter for each blank, such as "1/3 cw-". "-" is empty and "?" isn't checked. */
+/** The points that the learner sees and one letter for each blank. "-" is empty, "?" isn't checked. */
 const outcome = (moment: Moment | Skipped | undefined): string => {
     if (!moment || !('blanks' in moment)) {
         return 'not possible';
@@ -29,7 +29,10 @@ const outcome = (moment: Moment | Skipped | undefined): string => {
     const marks = moment.blanks.map(({ value, mark }) =>
         value === '' ? '-' : mark ? letters[mark] : '?'
     );
-    return `${moment.score}/${moment.maxScore} ${marks.join('')}`;
+    const points = /\d+\/\d+$/.exec(moment.scoreBar ?? '')?.[0];
+    return [points, marks.join(''), moment.notPossible && '(partly)']
+        .filter(Boolean)
+        .join(' ');
 };
 
 exitOnSignals();
@@ -39,7 +42,9 @@ if (problems.length > 0) {
     process.exitCode = 1;
 }
 if (files.length > 0) {
-    const harness = await startHarness();
+    // The packages bring their own libraries, which must not replace the pinned ones
+    const pinned = await startHarness();
+    const original = await startHarness({ versions: [] });
     const browser = await chromium.launch();
     const media = temporaryFolder('real-');
     /** For each step, how many packages gave the same result in all versions */
@@ -54,12 +59,12 @@ if (files.length > 0) {
         for (const version of [own, ...versions] as const) {
             const id =
                 version === own
-                    ? await harness.add(
+                    ? await original.add(
                           params,
                           `H5P.AdvancedBlanks ${format}`,
                           path.join(media, name)
                       )
-                    : await harness.add(
+                    : await pinned.add(
                           await upgrade(
                               params,
                               format,
@@ -71,8 +76,13 @@ if (files.length > 0) {
             const page = await browser.newPage();
             page.setDefaultTimeout(10_000);
             await preparePage(page);
-            const player = new Player(page, params, { randomOptions: true });
-            await player.open(`${harness.url}/play/${id}`);
+            const player = new Player(page, params, {
+                randomOptions: true,
+                askForScore: version !== own
+            });
+            await player.open(
+                `${(version === own ? original : pinned).url}/exercise/${id}`
+            );
             played[version] = await player.play(steps);
             await page.close();
         }
@@ -82,7 +92,15 @@ if (files.length > 0) {
             JSON.stringify(played, null, 1)
         );
         const lines = steps.flatMap((step, index) => {
-            const label = `${index + 1} ${typeof step === 'string' ? step : 'answer'}`;
+            if (steps[index + 1] === 'confirm') {
+                // Only the result after the dialog counts
+                return [];
+            }
+            const done = step === 'confirm' ? steps[index - 1] : step;
+            const position = steps
+                .slice(0, index + 1)
+                .filter((other) => other !== 'confirm').length;
+            const label = `${position} ${typeof done === 'string' ? done : 'answer'}`;
             const outcomes = new Map<string, string[]>();
             for (const [version, moments] of Object.entries(played)) {
                 // The first moment is the start
@@ -105,11 +123,10 @@ if (files.length > 0) {
     };
 
     try {
-        // First all libraries, because the packages bring an old version that the others need
         const queue: string[] = [];
         for (const file of files) {
             try {
-                await harness.install(file);
+                await original.install(file);
                 queue.push(file);
             } catch (error) {
                 console.error(
@@ -118,25 +135,31 @@ if (files.length > 0) {
                 process.exitCode = 1;
             }
         }
-        const count = queue.length;
+        let count = 0;
         await Promise.all(
             Array.from({ length: 4 }, async () => {
                 for (let file = queue.shift(); file; file = queue.shift()) {
-                    await playPackage(file).catch((error: Error) => {
-                        console.error(`${file}: ${error.message}`);
+                    try {
+                        await playPackage(file);
+                        count++;
+                    } catch (error) {
+                        console.error(`${file}: ${(error as Error).message}`);
                         process.exitCode = 1;
-                    });
+                    }
                 }
             })
         );
-        console.log(`\nThe same in all versions, of ${count} packages:`);
+        console.log(
+            `\nThe same in all versions, of ${count} packages that were played:`
+        );
         for (const [label, count] of same) {
             console.log(`  ${label}: ${count}`);
         }
         console.log(`Details: ${results}`);
     } finally {
         await browser.close();
-        await harness.close();
+        await pinned.close();
+        await original.close();
         removeFolder(media);
     }
 }

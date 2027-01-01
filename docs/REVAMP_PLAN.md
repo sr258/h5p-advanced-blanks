@@ -202,6 +202,8 @@ Confirmed in S2. Each has a test in `packages/harness/test/defects.test.ts`; 1 a
 | 22 | A passage stays highlighted when other feedback opens | all | `highlights` |
 | 23 | If case matters, extra spaces that the learner types cost the point, although the blank is green | all | `case-sensitive` |
 | 24 | With auto-check, coming back marks wrong and empty blanks as wrong and locks them, so the exercise can't be continued | 1.4, 1.5 | `autocheck` |
+| 25 | The (i) button disappears once the feedback was opened. Entering a dropdown after "Check" removes its mark | all | `feedback-select` |
+| 26 | With auto-check, Enter on a right answer sends "answered" twice | all | `enter-key-autocheck` |
 
 ### Risks
 

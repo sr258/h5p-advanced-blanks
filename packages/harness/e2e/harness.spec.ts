@@ -45,7 +45,22 @@ test('the start page leads to every fixture', async ({ page, harness }) => {
     // 1.1.0 and 1.2.7 can't play content made with 1.4
     await expect(links('ndla-1.4')).toHaveCount(2);
     await links('hints').first().click();
-    await expect(page.locator('.blank')).toHaveCount(3);
+    await expect(page.frameLocator('iframe').locator('.blank')).toHaveCount(3);
+});
+
+test('a dialog in a long exercise can be reached in a normal window', async ({
+    page,
+    harness
+}) => {
+    const id = await harness.addFixture(
+        readFixture('long-text-confirm'),
+        '1.1.0'
+    );
+    await page.goto(`${harness.url}/play/${id}`);
+    const exercise = page.frameLocator('iframe');
+    await exercise.getByRole('button', { name: 'Check' }).click();
+    await exercise.getByRole('button', { name: 'Finish' }).click();
+    await expect(exercise.getByRole('button', { name: 'Retry' })).toBeVisible();
 });
 
 test('unknown fixtures, versions and actions are refused', async ({
@@ -92,7 +107,9 @@ for (const version of versions) {
             const before = await stored(page, harness, id);
             await openEditor(page, harness, id);
             await save(page, id);
-            await expect(page.locator('.blank')).toHaveCount(3);
+            await expect(
+                page.frameLocator('iframe').locator('.blank')
+            ).toHaveCount(3);
             // NDLA's versions add defaults, but nothing may get lost
             expect(await stored(page, harness, id)).toMatchObject(before);
             expect(errors).toEqual([]);
@@ -172,7 +189,7 @@ test('nothing but the harness is contacted', async ({ page }) => {
         const id = await harness.addFixture(readFixture('hints'), '1.2.7');
         await openEditor(page, harness, id);
         await save(page, id);
-        await page.locator('.blank').first().waitFor();
+        await page.frameLocator('iframe').locator('.blank').first().waitFor();
         expect([...hosts]).toEqual(['127.0.0.1']);
     } finally {
         unsubscribe(channel, note);
@@ -215,7 +232,7 @@ test.describe('defects of the old versions', () => {
             const [first, second] = fixtures.map(
                 ({ content }, nth) => new Player(page, content, { nth })
             ) as [Player, Player];
-            await first.open(`${harness.url}/play/${ids.join(',')}`);
+            await first.open(`${harness.url}/exercise/${ids.join(',')}`);
             // The second exercise has no blanks, they are in the first one
             expect((await second.look('start')).blanks).toHaveLength(
                 works ? 3 : 0

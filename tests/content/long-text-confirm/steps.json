@@ -1,0 +1,18 @@
+{
+    "shows": "Dialogs in an exercise that is taller than the window",
+    "format": "1.1",
+    "steps": [
+        {
+            "answer": [
+                "one",
+                "x"
+            ]
+        },
+        "check",
+        "confirm",
+        "retry",
+        "cancel",
+        "retry",
+        "confirm"
+    ]
+}

@@ -27,6 +27,9 @@ npm run harness                     # http://127.0.0.1:8090 lists all fixtures, 
 npm run harness -- --only 1.1.0     # only one version
 ```
 
+`/play/<id>` shows an exercise in a frame as tall as its content, like most platforms. H5P's dialogs need that. Tests open
+`/exercise/<id>`, the same without the frame, in a tall window.
+
 Lumi's editor upgrades content to the newest version that is installed. To edit with an old version, install only that one.
 
 The old versions, the libraries they need, and H5P core and editor are pinned in `packages/harness/references.json`. The
@@ -78,11 +81,15 @@ Where our version won't do what the recordings say. Add a line with the requirem
 | Special spaces in the right answer cost the point, and a dropdown goes empty (#69) | The answer stays visible and gives the point | REQ-ANS-02 |
 | Another case or extra spaces score 0 before the check. If case matters, extra spaces also do after it | The same score before and after, with the point | REQ-ANS-02, REQ-SCO-01 |
 | 1.1, 1.2: the (i) button exists only in dropdowns | In every mode | REQ-FBK-02 |
+| The (i) button disappears once the feedback was opened | It stays as long as the answer is wrong | REQ-FBK-02 |
+| Entering a dropdown after the check removes its mark, and its feedback doesn't open again | The mark stays until the answer changes, and the feedback opens | REQ-CHK-01, REQ-FBK-02 |
 | Passages over 40 characters are ignored | Any length | REQ-HLT-02 |
 | A passage stays highlighted when other feedback opens | Only the passage of the open message | REQ-HLT-01 |
 | In a dropdown, an option that differs from the right one only in case gives the point | To decide in S4: keep the point for old content? | REQ-ANS-05 |
 | Snippets are replaced once | Every time | REQ-CNT-02 |
 | Coming back sends "answered" again with auto-check | Nothing is sent | REQ-SCO-02 |
+| With auto-check, coming back shows result and "Retry" although blanks are empty | Only when all blanks are filled | REQ-CHK-02 |
+| With auto-check, Enter on a right answer sends "answered" twice | Once | REQ-SCO-02 |
 | 1.1, 1.2: the solution gives points after coming back | It doesn't | REQ-SCO-01 |
 | 1.4, 1.5: empty blanks are marked as wrong | They stay unmarked | REQ-CHK-01 |
 | 1.4, 1.5: dropdowns can be changed although the other blanks are locked | All are locked | REQ-CHK-03 |
@@ -90,6 +97,8 @@ Where our version won't do what the recordings say. Add a line with the requirem
 | 1.4, 1.5: with auto-check, coming back marks empty blanks as wrong and locks them | The learner can go on, as in 1.1 | REQ-CHK-03, REQ-STA-01 |
 | 1.4, 1.5: Enter doesn't move on | It does | REQ-KEY-02 |
 | 1.4, 1.5: only the first answer marked as correct counts, so such content scores higher with us | All do | REQ-ANS-03 |
+| 1.4, 1.5: "Show solution" is offered although blanks are empty and an answer is required | Open, see REQ-CHK-03 | REQ-SOL-02 |
+| 1.5: xAPI doesn't contain the other correct answers | It does | REQ-SCO-02 |
 | 1.4, 1.5: the solution appears next to the learner's wrong answer | It replaces the answer, as in 1.1 | REQ-SOL-01 |
 | 1.4, 1.5: hints can still be used at solved blanks and with the solution | They can't, as in 1.1 | REQ-FBK-03 |
 | 1.1: with auto-check, "answered" is sent after each blank; later versions send it when all blanks are filled | To decide in S4 | REQ-SCO-02 |
@@ -101,10 +110,11 @@ Where our version won't do what the recordings say. Add a line with the requirem
 and lists the differences. It knows the formats 1.0 to 1.2 and names other packages. Use it with the private repository `h5p-content-fixtures`. The details go to `out/real`, which
 Git ignores. Nothing of the packages may be committed.
 
-Result with its ten packages, all from 1.0.1 (2027-01-01): the same answers give the same points in all
-versions, with two exceptions in NDLA's versions: 1.4 forgets the answers in dropdowns when the learner comes back, and a
-space can mix up the words with auto-check (defects 19 and 21). 1.0.1 always offers the solution and gives points for it;
-1.1 has changed that.
+Result with its ten packages, all from 1.0.1 (2027-01-01): 1.0.1, 1.1.0 and 1.2.7 do the same in all of them. 1.4.0 and
+1.5.1 give the same points for the same answers, with two exceptions: 1.4 forgets the answers in dropdowns when the learner
+comes back, and a space can mix up the words with auto-check (defects 19 and 21).
+
+In 1.0.1 asking for the score is the same as pressing "Check". Play it with `askForScore: false`.
 
 ## To describe
 

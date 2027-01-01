@@ -64,7 +64,7 @@ try {
     await preparePage(page);
     const player = new Player(page, fixture.content, fixture);
     const id = await harness.addFixture(fixture, version);
-    await player.open(`${harness.url}/play/${id}`);
+    await player.open(`${harness.url}/exercise/${id}`);
     console.log(`${name} in ${version}: ${fixture.shows}`);
     for (const [index, step] of [
         'start' as const,

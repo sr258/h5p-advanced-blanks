@@ -24,7 +24,7 @@ lock them. All four build and run in one Lumi server (tried in S2).
 
 - Commit the built old versions: works offline and can't disappear, but adds megabytes of other people's code.
 - Compare by reading the old code: we had eleven suspected defects from that. All exist, but one was described
-  wrongly, and playing showed twelve more.
+  wrongly, and playing showed more than twice as many.
 - Play only in CI when something changes: changes of the harness could go unnoticed.
 
 ## Consequences

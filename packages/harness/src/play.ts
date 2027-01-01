@@ -38,7 +38,8 @@ export interface Moment {
     after: Step | 'start';
     /** Some of the blanks are locked or don't have such an option */
     notPossible?: true;
-    score: number;
+    /** `null` if it wasn't asked for */
+    score: number | null;
     maxScore: number;
     answerGiven: boolean;
     blanks: Blank[];
@@ -95,7 +96,8 @@ function describe(container: Element): Exercise {
 
 /** Runs in the page */
 function look(
-    container: Element
+    container: Element,
+    askForScore: boolean
 ): Omit<Moment, 'after' | 'answered' | 'errors'> {
     const visible = (element: Element | null): element is HTMLElement =>
         element instanceof HTMLElement &&
@@ -181,7 +183,7 @@ function look(
         throw new Error('The exercise did not start');
     }
     return {
-        score: instance.getScore(),
+        score: askForScore ? instance.getScore() : null,
         maxScore: instance.getMaxScore(),
         answerGiven: instance.getAnswerGiven(),
         blanks,
@@ -207,6 +209,8 @@ function look(
 
 /** Prepares a page before it is opened: the same "random" numbers each time, and a clock we control */
 export async function preparePage(page: Page): Promise<void> {
+    // Tall, because H5P's dialogs expect that the whole exercise can be seen
+    await page.setViewportSize({ width: 1280, height: 3000 });
     await page.clock.install({ time: new Date('2027-01-01T12:00:00Z') });
     await page.clock.pauseAt(new Date('2027-01-01T12:00:01Z'));
     await page.addInitScript(() => {
@@ -238,18 +242,27 @@ export class Player {
     readonly #container: Locator;
     readonly #content: Params;
     readonly #randomOptions: boolean;
+    readonly #askForScore: boolean;
     #errors: string[] = [];
 
-    /** `nth` is the position of the exercise on the page */
+    /**
+     * `nth` is the position of the exercise on the page. 1.0 must be played without `askForScore`,
+     * because there asking is the same as pressing "Check".
+     */
     constructor(
         page: Page,
         content: Params,
-        options: { nth?: number; randomOptions?: boolean | undefined } = {}
+        options: {
+            nth?: number;
+            randomOptions?: boolean | undefined;
+            askForScore?: boolean;
+        } = {}
     ) {
         this.#page = page;
         this.#container = page.locator('.h5p-content').nth(options.nth ?? 0);
         this.#content = content;
         this.#randomOptions = options.randomOptions ?? false;
+        this.#askForScore = options.askForScore ?? true;
         page.on('pageerror', ({ message }) => this.#errors.push(message));
     }
 
@@ -318,6 +331,30 @@ export class Player {
         return true;
     }
 
+    /** H5P saves the answers when the learner leaves the page, but only if they have changed */
+    async #save(): Promise<void> {
+        const saved = this.#page
+            .waitForResponse(
+                (response) =>
+                    response.url().includes('/contentUserData/') &&
+                    response.request().method() === 'POST'
+            )
+            .catch((error: Error) => error);
+        const isSaving = await this.#page.evaluate(() => {
+            window.dispatchEvent(new Event('pagehide'));
+            const { H5P } = window as unknown as {
+                H5P: { jQuery: { active: number } };
+            };
+            return H5P.jQuery.active > 0;
+        });
+        if (isSaving) {
+            const result = await saved;
+            if (result instanceof Error) {
+                throw result;
+            }
+        }
+    }
+
     /** Does a step and says whether it was possible */
     async #do(step: Step): Promise<boolean> {
         const button = (label: string) =>
@@ -342,17 +379,7 @@ export class Player {
             case 'cancel':
                 return this.#click(dialogButton(step));
             case 'reload':
-                // H5P saves the answers when the learner leaves the page
-                await Promise.all([
-                    this.#page.waitForResponse(
-                        (response) =>
-                            response.url().includes('/contentUserData/') &&
-                            response.request().method() === 'POST'
-                    ),
-                    this.#page.evaluate(() =>
-                        window.dispatchEvent(new Event('pagehide'))
-                    )
-                ]);
+                await this.#save();
                 await this.open(this.#page.url());
                 return true;
         }
@@ -418,7 +445,7 @@ export class Player {
                     };
                 });
         });
-        const now = await this.#container.evaluate(look);
+        const now = await this.#container.evaluate(look, this.#askForScore);
         for (const blank of now.blanks) {
             if (!Array.isArray(blank.options)) {
                 continue;

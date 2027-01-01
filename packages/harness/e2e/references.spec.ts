@@ -20,7 +20,7 @@ for (const name of fixtureNames()) {
             await preparePage(page);
             const player = new Player(page, fixture.content, fixture);
             const id = await harness.addFixture(fixture, version);
-            await player.open(`${harness.url}/play/${id}`);
+            await player.open(`${harness.url}/exercise/${id}`);
             const played: Recording = {
                 exercise: await player.describe(),
                 moments: await player.play(fixture.steps)

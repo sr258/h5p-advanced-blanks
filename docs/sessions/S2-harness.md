@@ -132,3 +132,11 @@ blank.
 | 2 | Lumi decodes `&#039;` when saving, so the fixture doesn't test it | fixed, content is stored as it was |
 | 2 | Stopping a command leaves data in the temporary folder (both) | fixed |
 | 2 | The address of a fixture accepts versions that can't play it | fixed |
+| 3 | A dialog in a long exercise can't be reached, so one of the ten real packages wasn't played, but was counted (both) | fixed: frame of full height, new fixture `long-text-confirm`, and only played packages count |
+| 3 | In 1.0.1 asking for the score presses "Check", which distorted `test:real` and a statement about 1.0.1 | fixed, all ten now play the same in 1.0.1, 1.1.0 and 1.2.7 |
+| 3 | `test:real` can replace pinned libraries by those of the packages | fixed, own server for the packages |
+| 3 | Question: H5P.Question 1.4.8 is pinned, real content has 1.4.10 | changed to 1.4.10, all recordings stay the same |
+| 3 | `reload` fails if nothing has changed (both) | fixed, `solution-reload` comes back three times |
+| 3 | Feedback opens only once, and entering a dropdown removes its mark | fixed, defect 25 |
+| 3 | Enter sends "answered" twice with auto-check | fixed, defect 26 |
+| 3 | Four more differences are missing in "Intended differences" | fixed |

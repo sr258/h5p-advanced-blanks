@@ -11,6 +11,8 @@
         "check",
         "solution",
         "reload",
-        "check"
+        "check",
+        "reload",
+        "reload"
     ]
 }
