@@ -98,21 +98,22 @@ Record what the existing versions do before anything is replaced.
 
 ## P2 Core (`packages/core`, no DOM)
 
-- ⬜ P2.0 First: fix the findings of round 5 in [S2](sessions/S2-harness.md#review) (missing fixtures and entries, labels that
+- 👀 P2.0 First: fix the findings of round 5 in [S2](sessions/S2-harness.md#review) (missing fixtures and entries, labels that
       contain each other)
-- ⬜ P2.1 Types for the [content format](architecture/content-format.md); settle its open points first
-- ⬜ P2.2 Normaliser for every known input shape
-- ⬜ P2.3 Text parser: blanks, and highlights of any length and distance; `!!` in old content stays as it was
+- 👀 P2.1 Types for the [content format](architecture/content-format.md); settle its open points first
+- 👀 P2.2 Normaliser for every known input shape
+- 👀 P2.3 Text parser: blanks, and highlights of any length and distance; `!!` in old content stays as it was
 - ⬜ P2.4 Evaluation: typing, number, selection
 - ⬜ P2.5 Scoring with the option "Only the first answer counts" (#16); attempt state; save and restore, also of
       state from 1.1
 - ⬜ P2.6 xAPI statements
-- ⬜ P2.7 Snippets
+- 👀 P2.7 Snippets
 
 **Gate:** same results as the P0 recordings, except for a written list of intended changes.
 
 ## P3 Player (`packages/player`)
 
+- ⬜ P3.0 Decide about `h5p-types` (unofficial types, needs `type-fest`) as dev dependency; also for S5
 - ⬜ P3.1 Shell on H5P.Question 1.5, buttons, media, overall feedback; say why the solution isn't available yet
 - ⬜ P3.2 Blank views: text, number, dropdown that can show formulas
 - ⬜ P3.3 Feedback, hint and highlight display, also highlights for hints; mark corrected blanks without a point
@@ -176,7 +177,7 @@ All lineages use the machine name `H5P.AdvancedBlanks`. None is in the public Hu
 
 ### Defects of the old versions
 
-Confirmed in S2. Each has a test in `packages/harness/test/defects.test.ts`; 1 and 6 are in
+Confirmed in S2 and S3. Each has a test in `packages/harness/test/defects.test.ts`; 1 and 6 are in
 `packages/harness/e2e/harness.spec.ts`. The fixtures are in `tests/content`.
 
 | No. | Defect | In | Fixture |
@@ -210,6 +211,11 @@ Confirmed in S2. Each has a test in `packages/harness/test/defects.test.ts`; 1 a
 | 27 | With accepted typos, a wrong answer close to the right one is marked as wrong, but gives the point | all | `typos-accept` |
 | 28 | **A snippet that isn't a paragraph stops the whole exercise.** The editor stores a snippet of one sentence like that | all | `snippets-plain` |
 | 29 | `$$` and `$&` in a snippet are replaced by something else | all | `snippets-special` |
+| 30 | `@score` and `@total` are replaced only once in the overall feedback | all | `score-twice` |
+| 31 | An answer of only spaces counts as an answer, so the solution can be seen | all | `only-spaces` |
+| 32 | The score bar has no text for screen readers if blanks were empty at the check | all | `solution-unanswered` |
+| 33 | A snippet that is one list loses the list around its items | all | `snippets-nested` |
+| 34 | Formatting inside of a highlighted passage is shown as tags, such as `<strong>` | 1.4, 1.5 | `highlights-formatted` |
 
 ### Risks
 

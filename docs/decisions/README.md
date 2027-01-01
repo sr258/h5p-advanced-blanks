@@ -12,3 +12,4 @@ New ones: use the `write-adr` skill.
 | [0006](0006-toolchain.md) | Toolchain | accepted |
 | [0007](0007-lumi-test-harness.md) | Test on Lumi only | accepted |
 | [0008](0008-recorded-references.md) | Record what the old versions do | accepted |
+| [0009](0009-reading-old-content.md) | Passages as marks, and repair only what was broken | accepted |
