@@ -25,6 +25,19 @@
                 null,
                 "three"
             ]
+        },
+        "retry",
+        {
+            "enter": 0,
+            "text": "one"
+        },
+        {
+            "enter": 1,
+            "text": "x"
+        },
+        {
+            "enter": 2,
+            "text": "three"
         }
     ]
 }

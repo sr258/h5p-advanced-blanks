@@ -8,8 +8,9 @@ import { minorOf, type Params } from './upgrade.ts';
 
 /**
  * Blanks are counted from 0.
- * - `answer`: what to type or choose in each blank, `null` to skip it. A list chooses several options.
- * - `open`: click the (i) button of a blank; `hint`: click its hint button; `enter`, `escape`: press the key in it
+ * - `answer`: what to type or choose in each blank, `null` to skip it and "" to clear it. A list chooses several options.
+ * - `open`: click the (i) button of a blank; `hint`: click its hint button; `enter`, `escape`: press the key in it.
+ *   With `text`, type that first and press Enter without leaving the blank
  * - `confirm` and `cancel`: answer the dialog; `reload`: leave the page and come back
  */
 export type Step =
@@ -17,7 +18,7 @@ export type Step =
     | { open: number }
     | { hint: number }
     | { focus: number }
-    | { enter: number }
+    | { enter: number; text?: string }
     | { escape: number }
     | 'check'
     | 'solution'

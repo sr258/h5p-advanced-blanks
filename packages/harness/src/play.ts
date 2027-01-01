@@ -281,6 +281,18 @@ export class Player {
         return true;
     }
 
+    async #type(input: Locator, text: string): Promise<void> {
+        await input.selectText();
+        if (text === '') {
+            await input.press('Backspace');
+        }
+        for (const character of text) {
+            await input.pressSequentially(character);
+            // Learners need time to type, and some versions react to single keys
+            await this.#page.clock.runFor(100);
+        }
+    }
+
     async #answer(index: number, answer: string | string[]): Promise<boolean> {
         const input = this.#blank(index).locator(field);
         if (!(await input.isVisible()) || (await input.isDisabled())) {
@@ -300,12 +312,7 @@ export class Player {
                 wanted.map((position) => ({ index: position }))
             );
         } else {
-            await input.selectText();
-            for (const character of String(answer)) {
-                await input.pressSequentially(character);
-                // Learners need time to type, and some versions react to single keys
-                await this.#page.clock.runFor(100);
-            }
+            await this.#type(input, String(answer));
         }
         await input.blur();
         return true;
@@ -378,6 +385,9 @@ export class Player {
         }
         await input.focus();
         if ('enter' in step) {
+            if (step.text !== undefined) {
+                await this.#type(input, step.text);
+            }
             await input.press('Enter');
         } else if ('escape' in step) {
             await input.press('Escape');

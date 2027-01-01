@@ -194,12 +194,14 @@ Confirmed in S2. Each has a test in `packages/harness/test/defects.test.ts`; 1 a
 | 14 | After "Show solution", coming back later gives the points for the solution | 1.1, 1.2 | `solution-reload` |
 | 15 | "Stop!! \_\_\_ Go!!": a gap between exclamation marks is no gap, and later answers shift | all | `exclamation-marks` |
 | 16 | In a dropdown, an option that differs from the right one only in case counts as right | all | `typos-select` |
-| 17 | Escape causes an error | 1.4, 1.5 | `hints` |
+| 17 | Escape and Enter cause an error, so Enter doesn't move on | 1.4, 1.5 | `hints`, `enter-key` |
 | 18 | Dropdowns aren't locked after "Check", other blanks are | 1.4, 1.5 | `feedback-select` |
 | 19 | Answers in dropdowns are lost when the learner comes back | 1.4 | `select-alternatives-autocheck` |
 | 20 | Only the first answer marked as correct counts. 1.5 also loses those separated by a slash | 1.4, 1.5 | `ndla-1.4-select`, `several-answers` |
 | 21 | With auto-check, typing a space already checks, sends "answered", and can mix up the words | 1.4, 1.5 | `autocheck-words` |
 | 22 | A passage stays highlighted when other feedback opens | all | `highlights` |
+| 23 | If case matters, extra spaces that the learner types cost the point, although the blank is green | all | `case-sensitive` |
+| 24 | With auto-check, coming back marks wrong and empty blanks as wrong and locks them, so the exercise can't be continued | 1.4, 1.5 | `autocheck` |
 
 ### Risks
 

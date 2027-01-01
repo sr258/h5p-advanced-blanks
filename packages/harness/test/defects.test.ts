@@ -220,14 +220,59 @@ describe('defects of the old versions', () => {
             expect(other.highlighted).toEqual(['Yesterday']);
         }
     );
+
+    it.each(all)(
+        '23: extra spaces of the learner cost the point if case matters (%s)',
+        (version) => {
+            const { blanks, score } = played('case-sensitive', version).after(
+                'check'
+            );
+            expect(blanks[1]).toMatchObject({
+                value: 'Correct 2',
+                mark: 'correct'
+            });
+            expect(blanks[3]).toMatchObject({
+                value: ' Correct  4 ',
+                mark: 'correct'
+            });
+            expect(score).toBe(1);
+        }
+    );
 });
 
 describe('defects of NDLA only', () => {
-    it.each(ndla)('17: Escape fails (%s)', (version) => {
-        expect(played('hints', version).after({ escape: 1 }).errors).toEqual([
-            'this.jquery.find is not a function'
-        ]);
+    it.each(ndla)('17: Escape and Enter fail (%s)', (version) => {
+        const errors = ['this.jquery.find is not a function'];
+        expect(played('hints', version).after({ escape: 1 }).errors).toEqual(
+            errors
+        );
+        const enter = (of: string) =>
+            played('enter-key', of).after({ enter: 0 });
+        expect(enter(version).errors).toEqual(errors);
+        expect(enter(version).focus).toBe(0);
+        // Moves on
+        expect(enter('1.1.0').focus).toBe(2);
     });
+
+    it.each(ndla)(
+        '24: with auto-check, empty blanks are wrong and locked after coming back (%s)',
+        (version) => {
+            const blanks = (of: string) =>
+                played('autocheck', of)
+                    .after('reload')
+                    .blanks.map(({ value, mark, locked }) => ({
+                        value,
+                        mark,
+                        locked
+                    }));
+            expect(blanks(version)).toEqual(
+                Array(4).fill({ value: '', mark: 'wrong', locked: true })
+            );
+            expect(blanks('1.1.0')).toEqual(
+                Array(4).fill({ value: '', mark: null, locked: false })
+            );
+        }
+    );
 
     it.each(ndla)(
         '18: dropdowns can still be changed after the check (%s)',

@@ -54,6 +54,8 @@ test('unknown fixtures, versions and actions are refused', async ({
 }) => {
     for (const address of [
         'none/1.1.0/play',
+        // Made with 1.4
+        'ndla-1.4/1.1.0/play',
         'hints/9.9.9/play',
         'hints/1.1.0/delete',
         '..%2F..%2Fdocs/1.1.0/play'
@@ -61,6 +63,18 @@ test('unknown fixtures, versions and actions are refused', async ({
         const response = await request.get(`${harness.url}/fixture/${address}`);
         expect(response.status(), address).toBe(404);
     }
+});
+
+test('content is stored as it was, also special characters', async ({
+    page,
+    harness
+}) => {
+    const id = await harness.addFixture(
+        readFixture('encoded-answers'),
+        '1.1.0'
+    );
+    const { blanks } = await stored(page, harness, id);
+    expect(blanks[0].correctAnswerText).toBe('it&#039;s');
 });
 
 for (const version of versions) {

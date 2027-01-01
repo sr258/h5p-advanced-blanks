@@ -122,3 +122,13 @@ blank.
 | 1 | A killed setup leaves large folders in the cache (both) | fixed |
 | 1 | A server that can't start leaves its data, and the message is unclear (both) | fixed |
 | 1 | Question: the mixed up words of defect 21 depend on the typing speed | kept: the harness always types at the same speed, and the test only needs a wrong result |
+| 2 | If case matters, extra spaces cost the point although the blank is green | fixed, defect 23 |
+| 2 | Enter fails in 1.4 and 1.5 | fixed, defect 17 |
+| 2 | With auto-check, 1.4 and 1.5 lock the blanks after coming back | fixed, defect 24. REQ-CHK-03 says "as in 1.4 and 1.5", which is only right until then: open, a requirement |
+| 2 | `enter-key-autocheck` never presses Enter on a right answer | fixed, new step; what was recorded before is unchanged |
+| 2 | Clearing an answer does nothing | fixed, new fixture `cleared-answer` |
+| 2 | Defects 16 and 22 are missing in "Intended differences" | fixed, 16 to decide in S4 |
+| 2 | A package that Lumi rejects stops `test:real` | fixed |
+| 2 | Lumi decodes `&#039;` when saving, so the fixture doesn't test it | fixed, content is stored as it was |
+| 2 | Stopping a command leaves data in the temporary folder (both) | fixed |
+| 2 | The address of a fixture accepts versions that can't play it | fixed |

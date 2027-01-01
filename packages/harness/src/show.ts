@@ -7,6 +7,7 @@ import { chromium } from '@playwright/test';
 import { fixtureNames, playableIn, readFixture } from './fixtures.ts';
 import { Player, preparePage, type Moment } from './play.ts';
 import { startHarness } from './server.ts';
+import { exitOnSignals } from './temporary.ts';
 
 function describe(moment: Moment): string {
     const blanks = moment.blanks.map(({ value, mark, solution }, index) =>
@@ -35,6 +36,7 @@ function describe(moment: Moment): string {
         .join(' | ');
 }
 
+exitOnSignals();
 const [name = '', wanted] = process.argv.slice(2);
 if (!fixtureNames().includes(name)) {
     console.error(`Name a fixture: ${fixtureNames().join(', ')}`);

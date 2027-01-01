@@ -45,9 +45,10 @@ h5p-nodejs-library.
     "format": "1.1",            // the version whose format the content has
     "randomOptions": true,      // optional: only record how many options a dropdown has
     "steps": [
-        { "answer": ["went", null] },   // type or choose, null skips a blank
+        { "answer": ["went", null] },   // type or choose, null skips a blank, "" clears it
         "check",                        // also: solution, retry, confirm, cancel, reload
-        { "focus": 0 }                  // also: open (the (i) button), hint, enter, escape
+        { "focus": 0 },                 // also: open (the (i) button), hint, enter, escape
+        { "enter": 1, "text": "ran" }   // type and press Enter without leaving the blank
     ]
 }
 ```
@@ -75,15 +76,19 @@ Where our version won't do what the recordings say. Add a line with the requirem
 | Recorded | Ours | Requirement |
 | --- | --- | --- |
 | Special spaces in the right answer cost the point, and a dropdown goes empty (#69) | The answer stays visible and gives the point | REQ-ANS-02 |
-| Another case or extra spaces score 0 before the check | The same score before and after | REQ-SCO-01 |
+| Another case or extra spaces score 0 before the check. If case matters, extra spaces also do after it | The same score before and after, with the point | REQ-ANS-02, REQ-SCO-01 |
 | 1.1, 1.2: the (i) button exists only in dropdowns | In every mode | REQ-FBK-02 |
 | Passages over 40 characters are ignored | Any length | REQ-HLT-02 |
+| A passage stays highlighted when other feedback opens | Only the passage of the open message | REQ-HLT-01 |
+| In a dropdown, an option that differs from the right one only in case gives the point | To decide in S4: keep the point for old content? | REQ-ANS-05 |
 | Snippets are replaced once | Every time | REQ-CNT-02 |
 | Coming back sends "answered" again with auto-check | Nothing is sent | REQ-SCO-02 |
 | 1.1, 1.2: the solution gives points after coming back | It doesn't | REQ-SCO-01 |
 | 1.4, 1.5: empty blanks are marked as wrong | They stay unmarked | REQ-CHK-01 |
 | 1.4, 1.5: dropdowns can be changed although the other blanks are locked | All are locked | REQ-CHK-03 |
 | 1.4, 1.5: coming back unlocks the blanks | They stay locked | REQ-CHK-03 |
+| 1.4, 1.5: with auto-check, coming back marks empty blanks as wrong and locks them | The learner can go on, as in 1.1 | REQ-CHK-03, REQ-STA-01 |
+| 1.4, 1.5: Enter doesn't move on | It does | REQ-KEY-02 |
 | 1.4, 1.5: only the first answer marked as correct counts, so such content scores higher with us | All do | REQ-ANS-03 |
 | 1.4, 1.5: the solution appears next to the learner's wrong answer | It replaces the answer, as in 1.1 | REQ-SOL-01 |
 | 1.4, 1.5: hints can still be used at solved blanks and with the solution | They can't, as in 1.1 | REQ-FBK-03 |

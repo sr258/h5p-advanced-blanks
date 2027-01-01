@@ -1,16 +1,8 @@
 /**
  * A Lumi server with old versions of Advanced Blanks. It starts empty and keeps nothing.
  */
-import {
-    createReadStream,
-    existsSync,
-    mkdirSync,
-    mkdtempSync,
-    readdirSync,
-    rmSync
-} from 'node:fs';
+import { createReadStream, existsSync, mkdirSync, readdirSync } from 'node:fs';
 import type { AddressInfo } from 'node:net';
-import { tmpdir } from 'node:os';
 import path from 'node:path';
 import {
     contentUserDataExpressRouter,
@@ -41,6 +33,7 @@ import {
     versions as allVersions,
     type Version
 } from './references.ts';
+import { removeFolder, temporaryFolder } from './temporary.ts';
 import { minorOf, pinnedFolder, upgrade, type Params } from './upgrade.ts';
 
 const user: IUser = {
@@ -138,11 +131,11 @@ export async function startHarness(
     options: { versions?: Version[]; port?: number } = {}
 ): Promise<Harness> {
     await provideAll();
-    const data = mkdtempSync(path.join(tmpdir(), 'h5p-harness-'));
+    const data = temporaryFolder('h5p-harness-');
     try {
         return await start(data, options.versions ?? allVersions, options.port);
     } catch (error) {
-        rmSync(data, { recursive: true, force: true });
+        removeFolder(data);
         throw error;
     }
 }
@@ -210,10 +203,17 @@ async function start(
         const id = await editor.saveOrUpdateContent(
             // Lumi accepts a missing id for new content, its type doesn't
             undefined as unknown as string,
-            params,
+            structuredClone(params),
             metadata,
             library,
             user
+        );
+        // Saving decodes &#039; and the like, but content of other platforms has it
+        await editor.contentManager.createOrUpdateContent(
+            await editor.contentManager.getContentMetadata(id, user),
+            params,
+            user,
+            id
         );
         for (const file of files && existsSync(files)
             ? readdirSync(files, { recursive: true, withFileTypes: true })
@@ -303,16 +303,22 @@ async function start(
     app.get(
         '/fixture/:name/:version/:action',
         async ({ params: { name, version, action } }, response) => {
-            const known = versions.find((other) => other === version);
-            if (
-                !known ||
-                !fixtureNames().includes(name) ||
-                !['play', 'edit'].includes(action)
-            ) {
-                response.status(404).send('No such fixture or version');
+            const fixture = fixtureNames().includes(name)
+                ? readFixture(name)
+                : undefined;
+            const known = versions.find(
+                (other) =>
+                    other === version &&
+                    fixture &&
+                    playableIn(fixture.format).includes(other)
+            );
+            if (!fixture || !known || !['play', 'edit'].includes(action)) {
+                response
+                    .status(404)
+                    .send('There is no such fixture for this version');
                 return;
             }
-            const id = await addFixture(readFixture(name), known);
+            const id = await addFixture(fixture, known);
             response.redirect(`/${action}/${id}`);
         }
     );
@@ -357,7 +363,7 @@ async function start(
         close: async () => {
             server.closeAllConnections();
             await new Promise((resolve) => server.close(resolve));
-            rmSync(data, { recursive: true, force: true });
+            removeFolder(data);
         }
     };
 }

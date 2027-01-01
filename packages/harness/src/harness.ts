@@ -2,6 +2,7 @@
 import { parseArgs } from 'node:util';
 import { versions } from './references.ts';
 import { startHarness } from './server.ts';
+import { exitOnSignals } from './temporary.ts';
 
 const { values } = parseArgs({
     options: {
@@ -11,7 +12,11 @@ const { values } = parseArgs({
 });
 const only = versions.find((version) => version === values.only);
 
-if (values.only !== undefined && !only) {
+exitOnSignals();
+if (!/^\d{1,5}$/.test(values.port) || Number(values.port) > 65535) {
+    console.error(`${values.port} is no port`);
+    process.exitCode = 1;
+} else if (values.only !== undefined && !only) {
     console.error(
         `There is no version ${values.only}. Choose from ${versions.join(', ')}.`
     );
@@ -29,9 +34,4 @@ if (values.only !== undefined && !only) {
         process.exit(1);
     });
     console.log(`${only ?? 'All versions'}: ${harness.url}`);
-    for (const signal of ['SIGINT', 'SIGTERM'] as const) {
-        process.once(signal, () => {
-            void harness.close().then(() => process.exit(0));
-        });
-    }
 }
