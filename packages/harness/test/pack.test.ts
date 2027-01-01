@@ -177,7 +177,9 @@ describe('checkLibraries', () => {
             'a core version as text',
             'coreApi',
             { majorVersion: '1', minorVersion: 6 }
-        ]
+        ],
+        ['embed types that are no list', 'embedTypes', 'iframe'],
+        ['an unknown embed type', 'embedTypes', ['frame']]
     ])('reports library.json with %s', (_case, key, value) => {
         write(path.join(player, 'library.json'), playerJson({ [key]: value }));
         expect(errors()).toContain(`"${key}"`);
@@ -351,6 +353,15 @@ describe('packLibraries', () => {
             ])
         );
         expect(names).not.toContain('H5P.Demo-2.20/language/.en.json');
+    });
+
+    it('names files in the package without "./"', () => {
+        const preloadedJs = [{ path: './dist/player.js' }];
+        write(path.join(player, 'library.json'), playerJson({ preloadedJs }));
+        const file = path.join(root, 'demo.h5p');
+        packLibraries([player, editor], file);
+        const names = Object.keys(unzipSync(readFileSync(file)));
+        expect(names).toContain('H5P.Demo-2.20/dist/player.js');
     });
 
     it('writes nothing if a check fails', () => {

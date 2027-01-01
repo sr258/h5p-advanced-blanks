@@ -126,6 +126,11 @@ function checkLibraryJson(
     ) {
         errors.push(`${name}: "coreApi" must have a major and a minor version`);
     }
+    checkList(
+        'embedTypes',
+        (type) => type === 'iframe' || type === 'div',
+        '"iframe" or "div"'
+    );
     for (const key of dependencyLists) {
         checkList(key, isDependency, 'libraries with their versions');
     }
@@ -396,9 +401,8 @@ export function packLibraries(directories: string[], target: string): void {
         ];
         for (const file of files) {
             if (existsSync(path.join(directory, file))) {
-                entries[`${folderName(json)}/${file}`] = readFileSync(
-                    path.join(directory, file)
-                );
+                entries[`${folderName(json)}/${path.posix.normalize(file)}`] =
+                    readFileSync(path.join(directory, file));
             }
         }
     }

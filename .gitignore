@@ -48,3 +48,6 @@ out
 
 # Vitest reports
 .vitest
+
+# Personal settings of coding agents
+.claude/settings.local.json

@@ -58,6 +58,14 @@ describe('baseSnapshots', () => {
         expect(lists()).toContain('new');
     });
 
+    it('leaves out the commit before on a branch, so that a new requirement can follow', () => {
+        commit('main');
+        git('switch', '-qc', 'work');
+        commit('requirement');
+        commit('list');
+        expect(lists()).toEqual(['main']);
+    });
+
     it('compares with the commit before when on main itself', () => {
         commit('before');
         commit('after');

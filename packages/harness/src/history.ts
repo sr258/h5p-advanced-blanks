@@ -12,8 +12,8 @@ export function withoutGitVariables(): NodeJS.ProcessEnv {
 }
 
 /**
- * Where the branch left main, both the local one and origin's, because either can be older. The
- * commit before covers main itself.
+ * Where the branch left main, both the local one and origin's, because either can be older. On main
+ * itself that is HEAD, so the commit before is added.
  */
 export function baseSnapshots(
     root: string,
@@ -32,11 +32,16 @@ export function baseSnapshots(
         }
     };
 
-    return [
-        git('merge-base', 'HEAD', 'main'),
-        git('merge-base', 'HEAD', 'origin/main'),
-        git('rev-parse', '--verify', 'HEAD^1')
-    ].flatMap((output) => {
+    const head = git('rev-parse', 'HEAD');
+    const forks = ['main', 'origin/main'].map((branch) =>
+        git('merge-base', 'HEAD', branch)
+    );
+    // On a branch, the commit before may just have added a requirement that is listed now
+    const before = forks.includes(head)
+        ? git('rev-parse', '--verify', 'HEAD^1')
+        : undefined;
+
+    return [...forks, before].flatMap((output) => {
         const commit = output?.trim();
         const requirements =
             commit && git('show', `${commit}:${files.requirements}`);
