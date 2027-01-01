@@ -434,7 +434,8 @@ describe('passages of old content', () => {
         '<ul><li>!!a!!</li>\n<li>!!b!!</li></ul>',
         '!!a!!!!b!!',
         '<strong>!!a!!</strong><em>!!b!!</em>',
-        '<p>!!a!!</p><p>!!b!!</p>'
+        '<p>!!a!!</p><p>!!b!!</p>',
+        '<p>!!a!!</p>\n<p>&nbsp;</p>\n<p>!!b!!</p>'
     ])('REQ-HLT-02: two passages in %j stay two', (html) => {
         expect(passages(html)).toEqual(['a', 'b']);
     });
@@ -587,5 +588,20 @@ describe('gaps and answers that do not line up', () => {
             { alternativesList: [{ text: 'one' }] },
             { hint: 'x' }
         ]);
+        expect(
+            upgradeContent({
+                content: {
+                    blanksText: '___',
+                    blanksList: [
+                        {
+                            incorrectAnswersList: [
+                                { incorrectAnswerText: 'wrong' }
+                            ]
+                        },
+                        { correctAnswerText: 'one' }
+                    ]
+                }
+            }).content.blanksList[1]?.alternativesList
+        ).toMatchObject([{ text: 'wrong' }]);
     });
 });

@@ -106,6 +106,7 @@ Where our version won't do what the recordings say. Add a line with the requirem
 | Snippets are replaced once. Some texts stop the exercise or get lost, and a list loses its tag | Every time, and with any text | REQ-CNT-02 |
 | `@rule_long` can become the snippet "rule" and "_long" | The longest name that fits | REQ-CNT-02 |
 | Snippets in addresses of links are replaced | Only in text | REQ-CNT-02 |
+| HTML in a hint is shown as formatting, if the server let it through | It is shown as text, because a hint is a plain text in `semantics.json`. Snippets keep their formatting | Rule in `AGENTS.md` |
 | `@score` and `@total` are replaced once | Every time | REQ-FBK-05 |
 | The score bar has no text for screen readers if blanks are empty | It always has | REQ-FBK-05 |
 | HTML that a learner types gets into the page | It is shown as text | Rule in `AGENTS.md` |

@@ -75,6 +75,14 @@ describe('parseCloze', () => {
         ).toEqual(['a b cd']);
     });
 
+    it('REQ-HLT-02: an empty paragraph of the editor is only white space', () => {
+        expect(
+            parseCloze(
+                '<p><mark>a</mark></p>\n<p>&nbsp;</p>\n<p><mark>b</mark></p>'
+            ).passages
+        ).toEqual(['a b']);
+    });
+
     it('REQ-HLT-02: an empty mark keeps neighbours apart', () => {
         const { passages, parts } = parseCloze(
             '<ul><li><mark>a</mark><mark></mark></li>\n<li><mark>b</mark></li></ul>'

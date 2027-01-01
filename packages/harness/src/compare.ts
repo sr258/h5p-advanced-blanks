@@ -135,13 +135,14 @@ export function differences(params: Params, recording: Recording): string[] {
             message?.passage === undefined
                 ? undefined
                 : exercise.passages[message.passage];
-        // Old versions leave earlier passages highlighted, so only the new one matters
+        // Old versions leave earlier passages highlighted, so a new one is what counts
+        const added = moment.highlighted.filter((old) => !before.includes(old));
         const isSame =
             words === undefined
-                ? moment.highlighted.every((old) => before.includes(old))
-                : wordsOf(moment.highlighted).includes(
-                      wordsOf([words])[0] ?? ''
-                  );
+                ? added.length === 0
+                : wordsOf(
+                      added.length > 0 ? added : moment.highlighted
+                  ).includes(wordsOf([words])[0] ?? '');
         if (!isSame) {
             compare(`${what}, passage`, words ?? null, moment.highlighted);
         }

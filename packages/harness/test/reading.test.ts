@@ -89,6 +89,19 @@ describe('the comparison notices', () => {
         ).toEqual(['feedback, passage']);
     });
 
+    it('another passage, also if it was highlighted before', () => {
+        const { content } = readFixture('highlights-long');
+        const other = JSON.parse(
+            JSON.stringify(content).replaceAll(
+                '"highlight":-2',
+                '"highlight":-1'
+            )
+        );
+        expect(
+            kindsOf(differences(other, recordingOf('highlights-long', '1.1.0')))
+        ).toEqual(['feedback, passage']);
+    });
+
     it('another order of options, if it is fixed', () => {
         const recording = structuredClone(
             recordingOf('select-fixed-order', '1.4.0')

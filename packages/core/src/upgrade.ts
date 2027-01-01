@@ -173,7 +173,7 @@ function convertText(html: string, gapsCount: boolean): string {
                 return done + part;
             }
             // Without text between them, two passages would become one
-            const isNeighbour = index > 1 && !/\S/.test(textOf(last));
+            const isNeighbour = index > 1 && isEmpty(textOf(last));
             return (
                 done +
                 (isNeighbour ? '<mark></mark>' : '') +

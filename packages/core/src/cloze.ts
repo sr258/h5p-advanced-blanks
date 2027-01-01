@@ -61,7 +61,7 @@ export function parseCloze(html: string): Cloze {
         hasContent = true;
         const goesOn =
             between &&
-            between.text.trim() === '' &&
+            decodeEntities(between.text).trim() === '' &&
             (between.text === '' || between.hasBlock);
         if (!goesOn) {
             passages.push('');

@@ -134,6 +134,12 @@ against `semantics.json` in the same way (read, not run).
 | 3 | Entries without a gap are options of other dropdowns in old versions, and were missing in the model | fixed, with a new fixture |
 | 3 | Of two wrong answers without text, 1.1 only looks at the first, even if it has no feedback. Ours shows that of the second | kept, it is what the author wanted (REQ-FBK-04). Added to "Intended differences" |
 | 3 | `npm run read` drops `<` and `>` in highlighted passages | fixed |
+| 4 | HTML in hints looks different from the old versions, and isn't listed | added to "Intended differences" |
+| 4 | Question: a correct answer that is only a space is hidden, like the one that is only `/` | open for the sign-off, together with that |
+| 4 | The tolerance is set for blanks that aren't for numbers | fixed |
+| 4 | The comparison doesn't notice a wrong passage if it was highlighted before | fixed |
+| 4 | Some rules have no test: unused entries with only wrong answers, empty wrong answers, entries that offer nothing | tests added |
+| 4 | Question: an empty paragraph with `&nbsp;` splits a passage | fixed, it counts as white space |
 
 ## Sign-off
 

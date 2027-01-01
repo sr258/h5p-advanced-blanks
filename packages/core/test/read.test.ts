@@ -113,6 +113,19 @@ describe('blanks', () => {
             correctAnswers: ['is', 'are'],
             problems: []
         });
+        // An entry without a correct answer offers nothing
+        const withEmpty = ours(
+            '___',
+            [
+                { alternativesList: [right('is')] },
+                { alternativesList: [wrong('x')] }
+            ],
+            'selection'
+        );
+        withEmpty.behaviour.selectionSettings.selectAlternatives = 'all';
+        expect(readContent(withEmpty).problems).toEqual([
+            { type: 'answer without gap', entry: 1 }
+        ]);
         // Here they have no use
         expect(read('alternatives').problems).toEqual([
             { type: 'answer without gap', entry: 1 },
@@ -138,7 +151,20 @@ describe('blanks', () => {
             mode: 'typingNumber',
             tolerance: 0.5
         });
-        expect(mode('three')?.mode).toBe('typing');
+        expect(mode('three')).toMatchObject({ mode: 'typing', tolerance: 0 });
+        for (const other of ['typing', 'selection'] as const) {
+            expect(
+                readContent(
+                    ours('___', [
+                        {
+                            mode: other,
+                            tolerance: 0.5,
+                            alternativesList: [right('1')]
+                        }
+                    ])
+                ).blanks[0]?.tolerance
+            ).toBe(0);
+        }
         expect(
             readContent(
                 ours('___', [{ tolerance: -1, alternativesList: [right('1')] }])
@@ -172,6 +198,8 @@ describe('messages', () => {
                 {
                     alternativesList: [
                         right('went'),
+                        // Without feedback it means nothing
+                        wrong(''),
                         wrong('', { incorrectAnswerFeedback: '<p>No</p>' }),
                         wrong('goed', { incorrectAnswerFeedback: '@rule' }),
                         wrong('going')

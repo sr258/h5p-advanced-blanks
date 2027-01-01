@@ -242,10 +242,12 @@ function readBlank(
         ...correctAnswers,
         ...named.map((answer) => answer.text)
     ].every((answer) => parseNumber(answer) !== undefined);
-    const tolerance = Number(stored.tolerance);
+    const usedMode = mode === 'typingNumber' && !allNumbers ? 'typing' : mode;
+    const tolerance =
+        usedMode === 'typingNumber' ? Number(stored.tolerance) : 0;
     return {
         entry,
-        mode: mode === 'typingNumber' && !allNumbers ? 'typing' : mode,
+        mode: usedMode,
         correctAnswers,
         wrongAnswers: named,
         options: textsOf(answers),
