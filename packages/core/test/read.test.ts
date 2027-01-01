@@ -98,6 +98,11 @@ describe('blanks', () => {
             tolerance: 0.5
         });
         expect(mode('three')?.mode).toBe('typing');
+        expect(
+            readContent(
+                ours('___', [{ tolerance: -1, alternativesList: [right('1')] }])
+            ).blanks[0]?.tolerance
+        ).toBe(0);
     });
 
     it('REQ-ANS-06: a blank with several options to choose does not count and is reported', () => {
@@ -110,7 +115,7 @@ describe('blanks', () => {
             { alternativesList: [right('two')] }
         ]);
         expect(readContent(params)).toMatchObject({
-            text: ['A ', ' B ', { blank: 0 }],
+            text: ['A ', { unsupported: 0 }, ' B ', { blank: 0 }],
             blanks: [{ entry: 1, correctAnswers: ['two'] }],
             problems: [{ type: 'several options', entry: 0 }]
         });
@@ -202,8 +207,13 @@ describe('messages', () => {
             });
             expect(blanks[0]?.hint).toEqual({ html: 'Hint' });
             expect(problems).toEqual([
-                { type: 'missing passage', entry: 0, answer: 'y' },
-                { type: 'missing passage', entry: 0, answer: 'hint' }
+                {
+                    type: 'missing passage',
+                    entry: 0,
+                    of: 'feedback',
+                    answer: 'y'
+                },
+                { type: 'missing passage', entry: 0, of: 'hint' }
             ]);
         }
     });
@@ -286,5 +296,29 @@ describe('content with problems', () => {
                 spellingErrorBehaviour: 'mistake'
             }
         });
+    });
+
+    it('REQ-EDT-04: options that do not exist have their default', () => {
+        const { behaviour, blanks } = readContent({
+            content: {
+                blanksText: '___',
+                blanksList: [
+                    { mode: 'other', alternativesList: [right('one')] }
+                ]
+            },
+            behaviour: {
+                afterCheck: 'other',
+                mode: 'other',
+                selectionSettings: { selectAlternatives: 'other' },
+                typingSettings: { spellingErrorBehaviour: 'other' }
+            }
+        });
+        expect(behaviour).toMatchObject({
+            afterCheck: 'correct',
+            mode: 'typing',
+            selectionSettings: { selectAlternatives: 'alternatives' },
+            typingSettings: { spellingErrorBehaviour: 'mistake' }
+        });
+        expect(blanks[0]?.mode).toBe('typing');
     });
 });

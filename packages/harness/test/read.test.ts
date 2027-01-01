@@ -35,6 +35,7 @@ PROBLEM: entry 3: the passage for "stay" is missing`);
         for (const line of [
             '{Every} day, {last year}, {next week}, {often}: Stop!! Yesterday!! she [1] home.',
             '{one} {two} [4]',
+            'Red is a [not supported].',
             '[1] went | ran (typing)',
             '    any other -> It is an irregular verb.',
             '    hint: Past tense: go, went, gone {highlights: last year}',
@@ -44,6 +45,11 @@ PROBLEM: entry 3: the passage for "stay" is missing`);
         ]) {
             expect(text.split('\n')).toContain(line);
         }
+    });
+
+    it('shows characters as the learner sees them', () => {
+        expect(show('encoded-answers')).toContain('No "apostrophe"');
+        expect(show('hints')).toContain('hint: It is <even> & small');
     });
 
     it('runs, and names what it does not know', () => {

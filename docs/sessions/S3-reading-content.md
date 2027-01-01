@@ -107,6 +107,18 @@ against `semantics.json` in the same way (read, not run).
 
 | Round | Finding | Answer: fixed, rejected (evidence), open |
 | --- | --- | --- |
+| 1 | The comparison with the recordings doesn't notice a passage that we lost (both) | fixed, with a test. It only hid the passage in `exclamation-marks` |
+| 1 | If a gap between `!!` counts, its passage was gone, and other positions then meant the wrong one | fixed: the passage stays around the gap. Simpler, and no position changes |
+| 1 | "Any other answer" that only highlights a passage was deleted when upgrading (both) | fixed |
+| 1 | A passage that is only tags wasn't counted, so others shift | fixed, it gets a space |
+| 1 | A problem with the hint looks the same as one with a wrong answer "hint" | fixed |
+| 1 | Options that don't exist reach the model (both) | fixed, they have their default |
+| 1 | "Intended differences" describes another rule for "Stop!! \_\_\_ Go!!" than the code (both) | fixed |
+| 1 | `npm run read` prints `&lt;` instead of `<` | fixed |
+| 1 | Question: a blank with several options vanishes from the text, so learners can't be told where it is | changed: the text has an `unsupported` part there |
+| 1 | Question: after a repaired gap, `!!word!!` stays text | solved by keeping the passage |
+| 1 | Some small rules have no test: entries skipped in 1.4 and 1.5, old `<mark>` tags, negative tolerance | tests added |
+| 1 | 50,000 unclosed tags take half a minute | fixed |
 
 ## Sign-off
 

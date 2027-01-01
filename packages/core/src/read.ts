@@ -5,6 +5,7 @@
 import { parseCloze, type Cloze } from './cloze.ts';
 import {
     blankModes,
+    exerciseModes,
     type StoredBehaviour,
     type StoredBlank,
     type StoredContent,
@@ -42,6 +43,9 @@ export interface Blank {
     tolerance: number;
 }
 
+/** What a message belongs to. Any other answer is the one without text. */
+type MessageOwner = { of: 'hint' } | { of: 'feedback'; answer: string };
+
 /** `entry` is a position in the stored list, `gap` one in the text. Both start with 0. */
 export type Problem =
     /** The learner doesn't see this gap */
@@ -49,15 +53,18 @@ export type Problem =
     | { type: 'answer without gap'; entry: number }
     | { type: 'no correct answer'; entry: number }
     /** The learner sees the message without a highlight */
-    | { type: 'missing passage'; entry: number; answer: string | 'hint' }
+    | ({ type: 'missing passage'; entry: number } & MessageOwner)
     /** Blanks with several options aren't supported yet, so this one doesn't count */
     | { type: 'several options'; entry: number };
 
 export interface Exercise {
     /** HTML */
     task: string;
-    /** HTML, and the numbers of the blanks between it. Passages are <mark data-passage="0">. */
-    text: (string | { blank: number })[];
+    /**
+     * HTML, and the numbers of the blanks between it. Passages are <mark data-passage="0">.
+     * `unsupported` is an entry that we can't show yet. Learners should see that something is there.
+     */
+    text: (string | { blank: number } | { unsupported: number })[];
     /** The words of each passage */
     passages: string[];
     blanks: Blank[];
@@ -95,7 +102,14 @@ const defaults: StoredBehaviour = {
     confirmRetryDialog: false
 };
 
-/** Fills in what is missing. H5P leaves out fields that didn't exist when the content was saved. */
+const options: Record<string, readonly unknown[]> = {
+    mode: exerciseModes,
+    afterCheck: ['correct', 'lock'],
+    selectAlternatives: ['alternatives', 'all'],
+    spellingErrorBehaviour: ['accept', 'warn', 'mistake']
+};
+
+/** Fills in what is missing or unknown. H5P leaves out fields that didn't exist when the content was saved. */
 function withDefaults<T extends object>(known: T, stored: unknown): T {
     const given: Record<string, unknown> = isObject(stored) ? stored : {};
     return Object.fromEntries(
@@ -103,7 +117,8 @@ function withDefaults<T extends object>(known: T, stored: unknown): T {
             name,
             isObject(value)
                 ? withDefaults(value, given[name])
-                : typeof given[name] === typeof value
+                : typeof given[name] === typeof value &&
+                    (options[name]?.includes(given[name]) ?? true)
                   ? given[name]
                   : value
         ])
@@ -164,11 +179,11 @@ function readBlank(
     const message = (
         html: string,
         position: unknown,
-        answer: string
+        owner: MessageOwner
     ): Message | undefined => {
         const passage = passageAt(position, entry, cloze);
         if (position !== undefined && passage === undefined) {
-            problems.push({ type: 'missing passage', entry, answer });
+            problems.push({ type: 'missing passage', entry, ...owner });
         }
         const withSnippets = insertSnippets(html, snippets);
         return withSnippets === '' && passage === undefined
@@ -191,7 +206,7 @@ function readBlank(
                 options['showHighlight'] === true
                     ? (options['highlight'] ?? null)
                     : undefined,
-                name
+                { of: 'feedback', answer: name }
             );
             return { text: name, ...(feedback && { feedback }) };
         });
@@ -202,7 +217,7 @@ function readBlank(
         // The hint is plain text, only its snippets are HTML
         escapeHtml(decodeEntities(text(stored.hint))).trim(),
         stored.hintHighlight,
-        'hint'
+        { of: 'hint' }
     );
     const named = wrongAnswers.filter((answer) => answer.text !== '');
     // NDLA's version also lets learners type words if one of the answers isn't a number
@@ -269,7 +284,15 @@ export function readContent(params: unknown): Exercise {
                 return [part];
             }
             const blank = inGap[part.gap];
-            return blank === undefined ? [] : [{ blank }];
+            if (blank !== undefined) {
+                return [{ blank }];
+            }
+            const isUnsupported = problems.some(
+                (problem) =>
+                    problem.type === 'several options' &&
+                    problem.entry === part.gap
+            );
+            return isUnsupported ? [{ unsupported: part.gap }] : [];
         }),
         passages: cloze.passages,
         blanks,

@@ -3,13 +3,13 @@
  * packages/player/semantics.json describes the same.
  */
 
-export const blankModes = [
-    'global',
+export const exerciseModes = [
     'typing',
     'typingNumber',
     'selection',
     'selectionMultiple'
 ] as const;
+export const blankModes = ['global', ...exerciseModes] as const;
 export type BlankMode = (typeof blankModes)[number];
 
 export interface StoredAnswer {
@@ -42,7 +42,7 @@ export interface StoredSnippet {
 }
 
 export interface StoredBehaviour {
-    mode: Exclude<BlankMode, 'global'>;
+    mode: (typeof exerciseModes)[number];
     selectionSettings: {
         /** Options are the wrong answers of the blank, or the correct answers of all blanks */
         selectAlternatives: 'alternatives' | 'all';

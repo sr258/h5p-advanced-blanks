@@ -112,5 +112,7 @@ describe('parseCloze', () => {
         expect(parseCloze('</mark>a<mark>b ___').passages).toEqual(['b ']);
         expect(parseCloze('5 < 3 ___ > <').gaps).toEqual([0]);
         expect(parseCloze('').parts).toEqual([]);
+        // Took half a minute
+        expect(parseCloze(`${'<a '.repeat(50_000)}___`).gaps).toEqual([0]);
     });
 });

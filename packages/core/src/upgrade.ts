@@ -5,6 +5,7 @@
 import { gapsIn } from './cloze.ts';
 import {
     blankModes,
+    exerciseModes,
     type StoredAnswer,
     type StoredBehaviour,
     type StoredBlank,
@@ -46,13 +47,14 @@ function wrongAnswers(texts: string[], options: Json): StoredAnswer[] {
     const feedback = string(options['incorrectAnswerFeedback']);
     // H5P stored it as a number or as a text
     const highlight = Number(options['highlight']);
+    const showHighlight = Boolean(options['showHighlight']);
     const optionsIncorrect = {
         ...(feedback !== '' && { incorrectAnswerFeedback: feedback }),
-        showHighlight: Boolean(options['showHighlight']),
+        showHighlight,
         ...(Number.isInteger(highlight) && { highlight })
     };
     return texts
-        .filter((text) => text !== '' || feedback !== '')
+        .filter((text) => text !== '' || feedback !== '' || showHighlight)
         .map((text) => ({
             text,
             isCorrect: false,
@@ -133,19 +135,22 @@ function readBlank(entry: unknown): OldBlank {
 }
 
 /** Puts each text into its own mark, so that marks never overlap with other tags. */
-const mark = (html: string): string =>
-    tokenize(html)
+function mark(html: string): string {
+    const marked = tokenize(html)
         .map(({ type, html: part }) =>
             type === 'tag' ? part : `<mark>${part}</mark>`
         )
         .join('');
+    // Passages are counted, so one without text needs something that counts
+    return marked.includes('<mark>') ? marked : `<mark> </mark>${marked}`;
+}
 
 /**
  * Turns `!!passages!!` into marks, exactly those that old versions found: 1 to 40 characters of HTML in
- * one line, and gaps count as three. They also took a gap between exclamation marks as part of a
- * passage. `keepSwallowed` leaves it like that. Otherwise it is a gap, and the exclamation marks are text.
+ * one line, where a gap counts as three. Old versions show such a gap as text. It only becomes a real
+ * one with `gapsCount`.
  */
-function convertText(html: string, keepSwallowed: boolean): string {
+function convertText(html: string, gapsCount: boolean): string {
     let last = '';
     return html
         .replace(/<\/?mark\b[^>]*>/gi, '')
@@ -156,15 +161,13 @@ function convertText(html: string, keepSwallowed: boolean): string {
                 last = part;
                 return done + part;
             }
-            if (gapsIn(part) > 0) {
-                if (!keepSwallowed) {
-                    return `${done}!!${part}!!`;
-                }
-                part = part.replaceAll('___', '__');
-            }
             // Without text between them, two passages would become one
             const isNeighbour = index > 1 && !/\S/.test(textOf(last));
-            return done + (isNeighbour ? '<mark></mark>' : '') + mark(part);
+            return (
+                done +
+                (isNeighbour ? '<mark></mark>' : '') +
+                mark(gapsCount ? part : part.replaceAll('___', '__'))
+            );
         }, '');
 }
 
@@ -185,9 +188,9 @@ function convertBlanks(
 ): { text: string; blanks: StoredBlank[] } {
     const used = entries.filter(({ isSkipped }) => !isSkipped);
     const skipped = entries.filter(({ isSkipped }) => isSkipped);
-    const asBefore = convertText(text, true);
+    const asBefore = convertText(text, false);
     const fits = gapsIn(asBefore) === used.length;
-    const converted = fits ? asBefore : convertText(text, false);
+    const converted = fits ? asBefore : convertText(text, true);
     const keepsPlaces = gapsIn(converted) > used.length;
     return {
         text: converted,
@@ -213,10 +216,7 @@ function convertBehaviour(old: Json, isNdla: boolean): StoredBehaviour {
     const limit = Number(selection['selectAlternativeRestriction']);
     const isOn = (name: string) => Boolean(old[name]);
     return {
-        mode:
-            blankModes
-                .filter((mode) => mode !== 'global')
-                .find((mode) => mode === old['mode']) ?? 'typing',
+        mode: exerciseModes.find((mode) => mode === old['mode']) ?? 'typing',
         selectionSettings: {
             selectAlternatives: ['alternatives', undefined].includes(
                 selection['selectAlternatives'] as string | undefined

@@ -22,7 +22,13 @@ const bare = (html: string) =>
 
 const textOf = ({ text }: Exercise) =>
     text
-        .map((part) => (typeof part === 'string' ? part : `[${part.blank}]`))
+        .map((part) =>
+            typeof part === 'string'
+                ? part
+                : 'blank' in part
+                  ? `[${part.blank}]`
+                  : '[unsupported]'
+        )
         .join('');
 
 /**
@@ -34,7 +40,7 @@ const ndla = ['1.4.0', '1.5.1'];
 const intended: [fixture: string, versions: string[], what: string[]][] = [
     // REQ-EDT-04: answers go to the gap they were written for
     ['missing-answer', all, ['text']],
-    ['exclamation-marks', all, ['text', 'points']],
+    ['exclamation-marks', all, ['text', 'points', 'feedback, passage']],
     // REQ-EDT-04: two underscores instead of three, because three are a gap
     ['exclamation-marks-fit', all, ['text', 'feedback, passage']],
     // REQ-HLT-02: valid HTML, and formatting instead of visible tags
@@ -110,7 +116,8 @@ export function differences(params: Params, recording: Recording): string[] {
     const compareMessage = (
         what: string,
         message: Message | null,
-        moment: Moment
+        moment: Moment,
+        before: string[]
     ) => {
         compare(
             what,
@@ -121,16 +128,26 @@ export function differences(params: Params, recording: Recording): string[] {
             message?.passage === undefined
                 ? undefined
                 : exercise.passages[message.passage];
-        // Old versions leave earlier passages highlighted, so only the needed one is looked for
-        if (words !== undefined && !moment.highlighted.includes(words)) {
-            compare(`${what}, passage`, words, moment.highlighted);
+        // Old versions leave earlier passages highlighted, so only the new one matters
+        const isSame =
+            words === undefined
+                ? moment.highlighted.every((old) => before.includes(old))
+                : moment.highlighted.includes(words);
+        if (!isSame) {
+            compare(`${what}, passage`, words ?? null, moment.highlighted);
         }
     };
 
     compare('task', exercise.task, recording.exercise.task);
     compare('text', bare(textOf(exercise)), bare(recording.exercise.text));
+    let highlighted: string[] = [];
     for (const moment of recording.moments) {
-        if (!('blanks' in moment) || moment.notPossible) {
+        if (!('blanks' in moment)) {
+            continue;
+        }
+        const before = highlighted;
+        highlighted = moment.highlighted;
+        if (moment.notPossible) {
             continue;
         }
         compare('points', exercise.blanks.length, moment.maxScore);
@@ -167,7 +184,8 @@ export function differences(params: Params, recording: Recording): string[] {
             compareMessage(
                 `hint ${after.hint}`,
                 exercise.blanks[after.hint]?.hint ?? null,
-                moment
+                moment,
+                before
             );
         }
         const opened =
@@ -181,7 +199,7 @@ export function differences(params: Params, recording: Recording): string[] {
         if (opened !== undefined && blank?.mark === 'wrong') {
             const feedback = feedbackFor(exercise, opened, blank.value);
             if (feedback !== undefined) {
-                compareMessage(`feedback ${opened}`, feedback, moment);
+                compareMessage(`feedback ${opened}`, feedback, moment, before);
             }
         }
     }

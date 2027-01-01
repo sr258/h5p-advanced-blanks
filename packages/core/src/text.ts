@@ -91,7 +91,7 @@ export type Token = { type: 'tag' | 'text'; html: string };
 /** Splits HTML into tags (and comments) and the text between them. Together they are the same HTML again. */
 export const tokenize = (html: string): Token[] =>
     html
-        .split(/(<!--[\s\S]*?-->|<\/?[a-z][^>]*>)/i)
+        .split(/(<!--[\s\S]*?-->|<\/?[a-z][^<>]*>)/i)
         .map((part, index): Token => ({
             type: index % 2 === 1 ? 'tag' : 'text',
             html: part

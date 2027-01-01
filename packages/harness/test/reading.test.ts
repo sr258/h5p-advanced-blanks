@@ -76,6 +76,19 @@ describe('the comparison notices', () => {
         expect(withChange(other, 'hints')).toContain('hint');
     });
 
+    it('a passage that we lost', () => {
+        const { content } = readFixture('highlights');
+        const without = JSON.parse(
+            JSON.stringify(content).replaceAll(
+                '"showHighlight":true',
+                '"showHighlight":false'
+            )
+        );
+        expect(
+            kindsOf(differences(without, recordingOf('highlights', '1.1.0')))
+        ).toEqual(['feedback, passage']);
+    });
+
     it('other options or another solution', () => {
         expect(
             withChange(

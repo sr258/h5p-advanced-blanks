@@ -169,7 +169,9 @@ function look(params: unknown): string {
         .map((part) =>
             typeof part === 'string'
                 ? part
-                : `[${blanks[part.blank]?.correctAnswers.join('|')}]`
+                : 'unsupported' in part
+                  ? '[unsupported]'
+                  : `[${blanks[part.blank]?.correctAnswers.join('|')}]`
         )
         .join('');
 }
@@ -326,19 +328,25 @@ describe('answers', () => {
     );
 
     it('REQ-FBK-04: a wrong answer without text needs feedback to mean something', () => {
-        const list = (feedback: string) =>
-            upgradeContent(
-                old('___', ['a'], {
-                    incorrectAnswersList: [
-                        {
-                            incorrectAnswerText: ' ',
-                            incorrectAnswerFeedback: feedback
-                        }
-                    ]
-                })
-            ).content.blanksList[0]?.alternativesList;
-        expect(list('Try again')).toHaveLength(2);
-        expect(list('')).toHaveLength(1);
+        const read = (incorrectAnswerFeedback: string, showHighlight = false) =>
+            readContent(
+                upgradeContent(
+                    old('!!a!! ___', ['a'], {
+                        incorrectAnswersList: [
+                            {
+                                incorrectAnswerText: ' ',
+                                incorrectAnswerFeedback,
+                                showHighlight,
+                                highlight: -1
+                            }
+                        ]
+                    })
+                )
+            ).blanks[0]?.anyOtherAnswer;
+        expect(read('Try again')).toEqual({ html: 'Try again' });
+        expect(read('')).toBeUndefined();
+        // Only a highlight, without a message
+        expect(read('', true)).toEqual({ html: '', passage: 0 });
     });
 });
 
@@ -356,6 +364,17 @@ describe('passages of old content', () => {
         expect(passages('!!!! ')).toEqual([]);
         // Tags and encoded characters count, too
         expect(passages(`!!<strong>${'x'.repeat(24)}</strong>!!`)).toEqual([]);
+    });
+
+    it('REQ-HLT-02: a passage that is only tags still counts', () => {
+        // 1.1 finds three: "Yesterday", the tags, and "now"
+        expect(
+            passages('<p>!!Yesterday!! was loud!!</p><p>!! She !!now!!</p>')
+        ).toEqual(['Yesterday', ' ', 'now']);
+    });
+
+    it('REQ-HLT-02: marks that are already in old content are no passages', () => {
+        expect(passages('<mark>a</mark> !!b!!')).toEqual(['b']);
     });
 
     it('REQ-HLT-02: exclamation marks that are no passage stay', () => {
@@ -410,12 +429,81 @@ describe('gaps and answers that do not line up', () => {
     it('REQ-EDT-04: a gap between exclamation marks is one if there is an answer for it', () => {
         const html = 'A ___ Stop!! ___ Go!! B ___';
         expect(look(old(html, ['one', 'two', 'three']))).toBe(
-            'A [one] Stop!! [two] Go!! B [three]'
+            'A [one] Stop<mark data-passage="0"> </mark>[two]<mark data-passage="0"> Go</mark> B [three]'
         );
         // 1.1 shows underscores there, and the author wrote no answer for them
         expect(look(old(html, ['one', 'three']))).toBe(
             'A [one] Stop<mark data-passage="0"> __ Go</mark> B [three]'
         );
+    });
+
+    it('REQ-HLT-02: a gap that counts does not change which passage is meant', () => {
+        const at = (highlight: number) =>
+            readContent({
+                content: {
+                    blanksText:
+                        '!!Yesterday!! she said: !!he ___ home!! and ___.',
+                    blanksList: [
+                        { correctAnswerText: 'left' },
+                        {
+                            correctAnswerText: 'slept',
+                            incorrectAnswersList: [
+                                {
+                                    incorrectAnswerText: 'x',
+                                    showHighlight: true,
+                                    highlight
+                                }
+                            ]
+                        }
+                    ]
+                }
+            });
+        expect(at(-1).passages).toEqual(['Yesterday', 'he  home']);
+        expect(
+            [-1, -2].map(
+                (highlight) =>
+                    at(highlight).blanks[1]?.wrongAnswers[0]?.feedback?.passage
+            )
+        ).toEqual([1, 0]);
+    });
+
+    it('REQ-EDT-04: entries of 1.4 and 1.5 are skipped as those versions do it', () => {
+        const answer = (text: string, isCorrect = true) => ({
+            text,
+            isCorrect
+        });
+        const blanks = (blanksList: unknown[]) =>
+            look({ content: { blanksText: 'A ___ B ___', blanksList } });
+        // Only the first answer that is marked as correct decides
+        expect(
+            blanks([
+                [answer('one')],
+                [answer(''), answer('no')],
+                [answer('x', false), answer('two')]
+            ])
+        ).toBe('A [one] B [two]');
+        expect(
+            blanks([
+                { alternativesList: [answer('one')] },
+                { alternativesList: [answer('no', false)] },
+                { alternativesList: [answer('two')] }
+            ])
+        ).toBe('A [one] B [two]');
+        // With several options, any of them does
+        expect(
+            readContent({
+                content: {
+                    blanksText: 'A ___ B ___',
+                    blanksList: [
+                        {
+                            mode: 'selectionMultiple',
+                            alternativesList: [answer(''), answer('one')]
+                        },
+                        { alternativesList: [answer('two')] }
+                    ]
+                }
+            }).text
+        ).toEqual(['A ', { unsupported: 0 }, ' B ', { blank: 0 }]);
     });
 
     it('REQ-EDT-04: what the author wrote for an unused entry is kept', () => {

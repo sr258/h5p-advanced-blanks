@@ -1,6 +1,6 @@
 export { MACHINE_NAME } from './machine-name.ts';
 export type * from './format.ts';
-export { blankModes } from './format.ts';
+export { blankModes, exerciseModes } from './format.ts';
 export {
     readContent,
     type Blank,

@@ -1,8 +1,13 @@
-import type { Exercise, Message, Problem } from '@advanced-blanks/core';
+import {
+    decodeEntities,
+    type Exercise,
+    type Message,
+    type Problem
+} from '@advanced-blanks/core';
 
+/** As the learner sees it */
 const plain = (html: string) =>
-    html
-        .replace(/<[^>]*>/g, '')
+    decodeEntities(html.replace(/<[^>]*>/g, ''))
         .replace(/\s+/g, ' ')
         .trim();
 
@@ -15,7 +20,7 @@ function nameOf(problem: Problem): string {
         case 'no correct answer':
             return `entry ${problem.entry + 1} has no correct answer and isn't shown`;
         case 'missing passage':
-            return `entry ${problem.entry + 1}: the passage for "${problem.answer}" is missing`;
+            return `entry ${problem.entry + 1}: the passage for ${problem.of === 'hint' ? 'the hint' : problem.answer === '' ? 'any other answer' : `"${problem.answer}"`} is missing`;
         case 'several options':
             return `entry ${problem.entry + 1}: choosing several options isn't supported yet, so it doesn't count`;
     }
@@ -34,7 +39,11 @@ export function describeExercise(exercise: Exercise): string {
             .join(' ');
     const html = text
         .map((part) =>
-            typeof part === 'string' ? part : `[${part.blank + 1}]`
+            typeof part === 'string'
+                ? part
+                : 'blank' in part
+                  ? `[${part.blank + 1}]`
+                  : '[not supported]'
         )
         .join('')
         .replace(/<\/t[dh]>/g, ' ')
@@ -43,7 +52,8 @@ export function describeExercise(exercise: Exercise): string {
         // Marks of the same passage
         .replace(
             /<mark data-passage="(\d+)">([^<]*(?:<\/mark><mark data-passage="\1">[^<]*)*)<\/mark>/g,
-            (_, _passage, words: string) => `{${plain(words)}}`
+            (_, _passage, words: string) =>
+                `{${words.replace(/<[^>]*>/g, '').trim()}}`
         );
     return [
         // One line for each paragraph, row or item
