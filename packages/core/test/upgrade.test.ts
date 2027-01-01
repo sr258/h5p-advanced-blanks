@@ -273,7 +273,7 @@ describe('upgradeContent', () => {
         expect(look(ours)).toBe('<p>Stop!! now!! [went|ran]</p>');
     });
 
-    it('REQ-ANS-05: the fixed order of 1.4 and 1.5 stays', () => {
+    it('REQ-EDT-04: the fixed order of 1.4 and 1.5 stays', () => {
         for (const behaviour of [
             { randomAnswers: false },
             { selectionSettings: { randomAnswers: false } }
