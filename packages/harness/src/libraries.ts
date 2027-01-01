@@ -236,6 +236,10 @@ function compareEntry(
         return;
     }
     for (const key of requiredTexts) {
+        // An empty text has nothing to translate, so it may be left out
+        if (field[key] === '' && !(key in entry)) {
+            continue;
+        }
         if (key in field !== key in entry) {
             errors.push(
                 `${where}: "${key}" ${key in field ? 'is missing' : 'is too much'}`
@@ -316,7 +320,11 @@ function checkLanguages(
     const folder = path.join(directory, 'language');
     const present = existsSync(folder) ? readdirSync(folder) : [];
     const files = present.filter((file) => languageFile.test(file));
-    for (const file of present.filter((file) => !languageFile.test(file))) {
+    // Other hidden files, such as those of the system, are never packed
+    const strays = present.filter(
+        (file) => !languageFile.test(file) && !file.startsWith('.')
+    );
+    for (const file of strays) {
         errors.push(`${name}/${file}: H5P doesn't accept this file name`);
     }
     // Editor widgets have no semantics; their texts are compared with the English ones

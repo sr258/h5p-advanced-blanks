@@ -347,6 +347,25 @@ describe('checkLibraries', () => {
         }
     );
 
+    // 1.1 translations leave out descriptions that are empty
+    it.each([
+        ['left out', {}],
+        ['repeated', { description: '' }]
+    ])('accepts an empty text that is %s', (_case, extra) => {
+        write(path.join(player, 'semantics.json'), [
+            { name: 'a', type: 'text', label: 'A', description: '' }
+        ]);
+        write(path.join(player, 'language/de.json'), {
+            semantics: [{ label: 'A', ...extra }]
+        });
+        expect(errors()).toBe('');
+    });
+
+    it('ignores hidden files that are no translations', () => {
+        write(path.join(player, 'language/.DS_Store'), 'x');
+        expect(errors()).toBe('');
+    });
+
     it('checks the English template too', () => {
         write(path.join(player, 'language/.en.json'), { semantics: [] });
         expect(errors()).toContain('player/language/.en.json');

@@ -115,6 +115,8 @@ the files. **Not checked:** CI and Renovate running on GitHub, installing the pa
 | 3 | A fast-forward merge makes the requirement check fail on `main` (both reviewers) | fixed |
 | 3 | Broken select options and `library` fields are packed | fixed |
 | 3 | Pull requests from forks get no CI | fixed |
+| 4 | An empty `description` that a translation leaves out is reported (behaviour; code: no findings) | fixed |
+| 4 | Noted, not counted: a hidden file in `language/` fails the pack | fixed |
 
 ## Sign-off
 
