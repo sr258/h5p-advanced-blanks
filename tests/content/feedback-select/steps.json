@@ -1,0 +1,29 @@
+{
+    "shows": "Feedback in a dropdown exercise, opened with the button",
+    "format": "1.1",
+    "steps": [
+        {
+            "answer": [
+                "goed",
+                "bought",
+                "a"
+            ]
+        },
+        "check",
+        {
+            "open": 0
+        },
+        {
+            "open": 2
+        },
+        {
+            "focus": 0
+        },
+        {
+            "answer": [
+                "went"
+            ]
+        },
+        "check"
+    ]
+}

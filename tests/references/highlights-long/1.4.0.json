@@ -1,0 +1,291 @@
+{
+ "exercise": {
+  "task": "<p>Fill in the missing words.</p>\n",
+  "text": "<div class=\"h5p-advanced-blanks-content\"><div class=\"h5p-cloze-container h5p-advanced-blanks-type-mode\"><p><span><span>these forty characters are still a match</span></span> <span>[0]</span> !!these forty-one characters are no match..!!</p>\n<p>Stop! Wait<span><span> A single </span></span>! and <span>[1]</span>.</p>\n</div></div>"
+ },
+ "moments": [
+  {
+   "after": "start",
+   "score": 0,
+   "maxScore": 2,
+   "answerGiven": false,
+   "blanks": [
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [
+    "Check"
+   ],
+   "overallFeedback": null,
+   "scoreBar": null,
+   "dialog": null,
+   "focus": null,
+   "savedState": [
+    "",
+    ""
+   ],
+   "answered": []
+  },
+  {
+   "after": {
+    "answer": [
+     "x",
+     "x"
+    ]
+   },
+   "score": 0,
+   "maxScore": 2,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "x",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "x",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [
+    "Check"
+   ],
+   "overallFeedback": null,
+   "scoreBar": null,
+   "dialog": null,
+   "focus": null,
+   "savedState": [
+    "x",
+    "x"
+   ],
+   "answered": []
+  },
+  {
+   "after": "check",
+   "score": 0,
+   "maxScore": 2,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "x",
+     "mark": "wrong",
+     "locked": true,
+     "feedbackButton": true,
+     "hintButton": null
+    },
+    {
+     "value": "x",
+     "mark": "wrong",
+     "locked": true,
+     "feedbackButton": true,
+     "hintButton": null
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [
+    "Show solution",
+    "Retry"
+   ],
+   "overallFeedback": "Feedback",
+   "scoreBar": "You got 0 out of 2 points 0/2",
+   "dialog": null,
+   "focus": "Show solution",
+   "savedState": [
+    "x",
+    "x"
+   ],
+   "answered": [
+    {
+     "result": {
+      "score": {
+       "min": 0,
+       "max": 2,
+       "raw": 0,
+       "scaled": 0
+      },
+      "completion": true,
+      "response": "x[,]x"
+     },
+     "definition": {
+      "extensions": {
+       "https://h5p.org/x-api/case-sensitivity": false,
+       "https://h5p.org/x-api/alternatives": [
+        [
+         "one"
+        ],
+        [
+         "two"
+        ]
+       ]
+      },
+      "name": {
+       "en-US": "Harness"
+      },
+      "description": {
+       "en-US": "<p><p>Fill in the missing words.</p>\n</p><p>these forty characters are still a match __________ these forty-one characters are no match..</p>\n<p>Stop! Wait A single ! and __________.</p>\n"
+      },
+      "type": "http://adlnet.gov/expapi/activities/cmi.interaction",
+      "interactionType": "fill-in",
+      "correctResponsesPattern": [
+       "{case_matters=false}one[,]two"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "after": {
+    "focus": 0
+   },
+   "notPossible": true
+  },
+  {
+   "after": {
+    "open": 0
+   },
+   "score": 0,
+   "maxScore": 2,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "x",
+     "mark": "wrong",
+     "locked": true,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "x",
+     "mark": "wrong",
+     "locked": true,
+     "feedbackButton": true,
+     "hintButton": null
+    }
+   ],
+   "message": "Before.",
+   "highlighted": [
+    "these forty characters are still a match"
+   ],
+   "buttons": [
+    "Show solution",
+    "Retry"
+   ],
+   "overallFeedback": "Feedback",
+   "scoreBar": "You got 0 out of 2 points 0/2",
+   "dialog": null,
+   "focus": null,
+   "savedState": [
+    "x",
+    "x"
+   ],
+   "answered": []
+  },
+  {
+   "after": {
+    "focus": 1
+   },
+   "notPossible": true
+  },
+  {
+   "after": {
+    "open": 1
+   },
+   "score": 0,
+   "maxScore": 2,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "x",
+     "mark": "wrong",
+     "locked": true,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "x",
+     "mark": "wrong",
+     "locked": true,
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": "Before.",
+   "highlighted": [
+    "these forty characters are still a match",
+    " A single "
+   ],
+   "buttons": [
+    "Show solution",
+    "Retry"
+   ],
+   "overallFeedback": "Feedback",
+   "scoreBar": "You got 0 out of 2 points 0/2",
+   "dialog": null,
+   "focus": null,
+   "savedState": [
+    "x",
+    "x"
+   ],
+   "answered": []
+  },
+  {
+   "after": {
+    "answer": [
+     "y",
+     "y"
+    ]
+   },
+   "notPossible": true
+  },
+  {
+   "after": "check",
+   "notPossible": true
+  },
+  {
+   "after": {
+    "focus": 0
+   },
+   "notPossible": true
+  },
+  {
+   "after": {
+    "open": 0
+   },
+   "notPossible": true
+  },
+  {
+   "after": {
+    "focus": 1
+   },
+   "notPossible": true
+  },
+  {
+   "after": {
+    "open": 1
+   },
+   "notPossible": true
+  }
+ ]
+}

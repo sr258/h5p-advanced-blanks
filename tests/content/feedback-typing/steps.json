@@ -1,0 +1,52 @@
+{
+    "shows": "Feedback for wrong answers, opened by entering the blank",
+    "format": "1.1",
+    "steps": [
+        {
+            "answer": [
+                "goed",
+                "buyed",
+                "a"
+            ]
+        },
+        "check",
+        {
+            "open": 0
+        },
+        {
+            "focus": 0
+        },
+        {
+            "escape": 0
+        },
+        {
+            "focus": 1
+        },
+        {
+            "answer": [
+                "wented"
+            ]
+        },
+        "check",
+        {
+            "focus": 0
+        },
+        {
+            "answer": [
+                "go"
+            ]
+        },
+        {
+            "focus": 0
+        },
+        {
+            "answer": [
+                "gone"
+            ]
+        },
+        "check",
+        {
+            "focus": 0
+        }
+    ]
+}

@@ -1,0 +1,76 @@
+{
+    "media": {
+        "disableImageZooming": false
+    },
+    "content": {
+        "task": "<p>Fill in the missing words.</p>\n",
+        "blanksText": "<p>She _____ home and _____ _____ bread.</p>\n",
+        "blanksList": [
+            {
+                "correctAnswerText": "went",
+                "incorrectAnswersList": [
+                    {
+                        "incorrectAnswerText": "goed/wented",
+                        "incorrectAnswerFeedback": "<p><strong>Irregular</strong> verb, see <a href=\"https://example.com/verbs\">the list</a>.</p>\n"
+                    },
+                    {
+                        "incorrectAnswerText": "go",
+                        "incorrectAnswerFeedback": "Past tense, please."
+                    }
+                ]
+            },
+            {
+                "correctAnswerText": "bought",
+                "incorrectAnswersList": [
+                    {
+                        "incorrectAnswerText": "buyed",
+                        "incorrectAnswerFeedback": "Irregular, too."
+                    }
+                ]
+            },
+            {
+                "correctAnswerText": "the"
+            }
+        ]
+    },
+    "overallFeedback": [
+        {
+            "from": 0,
+            "to": 100,
+            "feedback": "Feedback"
+        }
+    ],
+    "behaviour": {
+        "mode": "typing",
+        "selectAlternatives": "alternatives",
+        "selectAlternativeRestriction": 5,
+        "spellingErrorBehaviour": "mistake",
+        "caseSensitive": false,
+        "autoCheck": false,
+        "enableSolutionsButton": true,
+        "showSolutionsRequiresInput": true,
+        "enableRetry": true,
+        "enableCheckButton": true,
+        "confirmCheckDialog": false,
+        "confirmRetryDialog": false
+    },
+    "showSolutions": "Show solution",
+    "tryAgain": "Retry",
+    "checkAnswer": "Check",
+    "notFilledOut": "Please fill in all blanks to view solution",
+    "tipLabel": "Tip",
+    "spellingMistakeWarning": "You've made a spelling mistake: @mistake",
+    "confirmCheck": {
+        "header": "Finish ?",
+        "body": "Are you sure you wish to finish ?",
+        "cancelLabel": "Cancel",
+        "confirmLabel": "Finish"
+    },
+    "confirmRetry": {
+        "header": "Retry ?",
+        "body": "Are you sure you wish to retry ?",
+        "cancelLabel": "Cancel",
+        "confirmLabel": "Confirm"
+    },
+    "scoreBarLabel": "You got :num out of :total points"
+}

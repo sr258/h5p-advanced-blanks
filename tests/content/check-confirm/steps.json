@@ -1,0 +1,18 @@
+{
+    "shows": "A dialog before checking",
+    "format": "1.0",
+    "steps": [
+        {
+            "answer": [
+                "correct 1",
+                "Incorrect 2-1",
+                "something",
+                null
+            ]
+        },
+        "check",
+        "cancel",
+        "check",
+        "confirm"
+    ]
+}

@@ -1,0 +1,393 @@
+{
+ "exercise": {
+  "task": "<p>Fill in the missing words.</p>\n",
+  "text": "<div class=\"h5p-advanced-blanks\"><div class=\"h5p-advanced-blanks-type-mode\"><p>A <span>[0]</span> B <span>[1]</span> C <span>[2]</span></p>\n</div></div>"
+ },
+ "moments": [
+  {
+   "after": "start",
+   "score": 0,
+   "maxScore": 3,
+   "answerGiven": false,
+   "blanks": [
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": "Tip"
+    },
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [
+    "Check"
+   ],
+   "overallFeedback": null,
+   "scoreBar": null,
+   "dialog": null,
+   "focus": null,
+   "savedState": [
+    "",
+    "",
+    ""
+   ],
+   "answered": []
+  },
+  {
+   "after": {
+    "answer": [
+     "x",
+     "x",
+     "x"
+    ]
+   },
+   "score": 0,
+   "maxScore": 3,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "x",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "x",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": "Tip"
+    },
+    {
+     "value": "x",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [
+    "Check"
+   ],
+   "overallFeedback": null,
+   "scoreBar": null,
+   "dialog": null,
+   "focus": null,
+   "savedState": [
+    "x",
+    "x",
+    "x"
+   ],
+   "answered": []
+  },
+  {
+   "after": "check",
+   "score": 0,
+   "maxScore": 3,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "x",
+     "mark": "wrong",
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "x",
+     "mark": "wrong",
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": "Tip"
+    },
+    {
+     "value": "x",
+     "mark": "wrong",
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [
+    "Show solution",
+    "Retry"
+   ],
+   "overallFeedback": "Feedback",
+   "scoreBar": "You got 0 out of 3 points 0/3",
+   "dialog": null,
+   "focus": "Show solution",
+   "savedState": [
+    "x",
+    "x",
+    "x"
+   ],
+   "answered": [
+    {
+     "result": {
+      "score": {
+       "min": 0,
+       "max": 3,
+       "raw": 0,
+       "scaled": 0
+      },
+      "completion": true,
+      "response": "x[,]x[,]x"
+     },
+     "definition": {
+      "extensions": {
+       "https://h5p.org/x-api/case-sensitivity": false,
+       "https://h5p.org/x-api/alternatives": [
+        [
+         "one"
+        ],
+        [
+         "two"
+        ],
+        [
+         "three"
+        ]
+       ]
+      },
+      "name": {
+       "en-US": "Harness"
+      },
+      "description": {
+       "en-US": "<p><p>Fill in the missing words.</p>\n</p><p>A __________ B __________ C __________</p>\n"
+      },
+      "type": "http://adlnet.gov/expapi/activities/cmi.interaction",
+      "interactionType": "fill-in",
+      "correctResponsesPattern": [
+       "{case_matters=false}one[,]two[,]three"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "after": {
+    "focus": 0
+   },
+   "score": 0,
+   "maxScore": 3,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "x",
+     "mark": "wrong",
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "x",
+     "mark": "wrong",
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": "Tip"
+    },
+    {
+     "value": "x",
+     "mark": "wrong",
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": "<em>The rule</em> and again @rule",
+   "highlighted": [],
+   "buttons": [
+    "Show solution",
+    "Retry"
+   ],
+   "overallFeedback": "Feedback",
+   "scoreBar": "You got 0 out of 3 points 0/3",
+   "dialog": null,
+   "focus": 0,
+   "savedState": [
+    "x",
+    "x",
+    "x"
+   ],
+   "answered": []
+  },
+  {
+   "after": {
+    "open": 0
+   },
+   "notPossible": true
+  },
+  {
+   "after": {
+    "focus": 1
+   },
+   "score": 0,
+   "maxScore": 3,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "x",
+     "mark": "wrong",
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "x",
+     "mark": "wrong",
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": "Tip"
+    },
+    {
+     "value": "x",
+     "mark": "wrong",
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": "<em>The rule</em>_long or @rule",
+   "highlighted": [],
+   "buttons": [
+    "Show solution",
+    "Retry"
+   ],
+   "overallFeedback": "Feedback",
+   "scoreBar": "You got 0 out of 3 points 0/3",
+   "dialog": null,
+   "focus": 1,
+   "savedState": [
+    "x",
+    "x",
+    "x"
+   ],
+   "answered": []
+  },
+  {
+   "after": {
+    "open": 1
+   },
+   "notPossible": true
+  },
+  {
+   "after": {
+    "focus": 2
+   },
+   "score": 0,
+   "maxScore": 3,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "x",
+     "mark": "wrong",
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "x",
+     "mark": "wrong",
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": "Tip"
+    },
+    {
+     "value": "x",
+     "mark": "wrong",
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": "@unknown and mail<em>The rule</em>",
+   "highlighted": [],
+   "buttons": [
+    "Show solution",
+    "Retry"
+   ],
+   "overallFeedback": "Feedback",
+   "scoreBar": "You got 0 out of 3 points 0/3",
+   "dialog": null,
+   "focus": 2,
+   "savedState": [
+    "x",
+    "x",
+    "x"
+   ],
+   "answered": []
+  },
+  {
+   "after": {
+    "open": 2
+   },
+   "notPossible": true
+  },
+  {
+   "after": {
+    "hint": 1
+   },
+   "score": 0,
+   "maxScore": 3,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "x",
+     "mark": "wrong",
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "x",
+     "mark": "wrong",
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": "Tip"
+    },
+    {
+     "value": "x",
+     "mark": "wrong",
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": "Remember: <em>The rule</em>",
+   "highlighted": [],
+   "buttons": [
+    "Show solution",
+    "Retry"
+   ],
+   "overallFeedback": "Feedback",
+   "scoreBar": "You got 0 out of 3 points 0/3",
+   "dialog": null,
+   "focus": 1,
+   "savedState": [
+    "x",
+    "x",
+    "x"
+   ],
+   "answered": []
+  }
+ ]
+}

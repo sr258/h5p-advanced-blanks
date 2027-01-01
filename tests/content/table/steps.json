@@ -1,0 +1,29 @@
+{
+    "shows": "Blanks in table cells, in formatted text and in a list",
+    "format": "1.1",
+    "steps": [
+        {
+            "answer": [
+                "went",
+                "by",
+                "seed",
+                "were"
+            ]
+        },
+        "check",
+        {
+            "focus": 2
+        },
+        {
+            "hint": 1
+        },
+        {
+            "answer": [
+                null,
+                "buy",
+                "saw"
+            ]
+        },
+        "check"
+    ]
+}

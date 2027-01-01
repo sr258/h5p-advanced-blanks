@@ -1,0 +1,35 @@
+{
+    "shows": "Snippets: twice in one text, in a hint, with similar names, and one that doesn't exist",
+    "format": "1.1",
+    "steps": [
+        {
+            "answer": [
+                "x",
+                "x",
+                "x"
+            ]
+        },
+        "check",
+        {
+            "focus": 0
+        },
+        {
+            "open": 0
+        },
+        {
+            "focus": 1
+        },
+        {
+            "open": 1
+        },
+        {
+            "focus": 2
+        },
+        {
+            "open": 2
+        },
+        {
+            "hint": 1
+        }
+    ]
+}

@@ -1,0 +1,446 @@
+{
+ "exercise": {
+  "task": "<p>Fill in the missing words.</p>\n",
+  "text": "<div class=\"h5p-advanced-blanks-content\"><div class=\"h5p-cloze-container h5p-advanced-blanks-type-mode\"><p><span><span>Yesterday</span></span> she <span>[0]</span> home. He <span>[1]</span> home.</p>\n</div></div>"
+ },
+ "moments": [
+  {
+   "after": "start",
+   "score": 0,
+   "maxScore": 2,
+   "answerGiven": false,
+   "blanks": [
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": "Tip"
+    },
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [
+    "Check"
+   ],
+   "overallFeedback": null,
+   "scoreBar": null,
+   "dialog": null,
+   "focus": null,
+   "savedState": [
+    "",
+    ""
+   ],
+   "answered": []
+  },
+  {
+   "after": {
+    "hint": 0
+   },
+   "score": 0,
+   "maxScore": 2,
+   "answerGiven": false,
+   "blanks": [
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": "Tip"
+    },
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": "Past tense",
+   "highlighted": [],
+   "buttons": [
+    "Check"
+   ],
+   "overallFeedback": null,
+   "scoreBar": null,
+   "dialog": null,
+   "focus": 0,
+   "savedState": [
+    "",
+    ""
+   ],
+   "answered": []
+  },
+  {
+   "after": {
+    "answer": [
+     "goed",
+     "came"
+    ]
+   },
+   "score": 1,
+   "maxScore": 2,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "goed",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": "Tip"
+    },
+    {
+     "value": "came",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [
+    "Check"
+   ],
+   "overallFeedback": null,
+   "scoreBar": null,
+   "dialog": null,
+   "focus": null,
+   "savedState": [
+    "goed",
+    "came"
+   ],
+   "answered": []
+  },
+  {
+   "after": "check",
+   "score": 1,
+   "maxScore": 2,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "goed",
+     "mark": "wrong",
+     "locked": true,
+     "feedbackButton": true,
+     "hintButton": "Tip"
+    },
+    {
+     "value": "came",
+     "mark": "correct",
+     "locked": true,
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [
+    "Show solution",
+    "Retry"
+   ],
+   "overallFeedback": "Feedback",
+   "scoreBar": "You got 1 out of 2 points 1/2",
+   "dialog": null,
+   "focus": "Show solution",
+   "savedState": [
+    "goed",
+    "came"
+   ],
+   "answered": [
+    {
+     "result": {
+      "score": {
+       "min": 0,
+       "max": 2,
+       "raw": 1,
+       "scaled": 0.5
+      },
+      "completion": true,
+      "response": "goed[,]came"
+     },
+     "definition": {
+      "extensions": {
+       "https://h5p.org/x-api/case-sensitivity": false
+      },
+      "name": {
+       "en-US": "Harness"
+      },
+      "description": {
+       "en-US": "<p><p>Fill in the missing words.</p>\n</p><p>Yesterday she __________ home. He __________ home.</p>\n"
+      },
+      "type": "http://adlnet.gov/expapi/activities/cmi.interaction",
+      "interactionType": "fill-in",
+      "correctResponsesPattern": [
+       "{case_matters=false}went[,]came"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "after": {
+    "open": 0
+   },
+   "score": 1,
+   "maxScore": 2,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "goed",
+     "mark": "wrong",
+     "locked": true,
+     "feedbackButton": false,
+     "hintButton": "Tip"
+    },
+    {
+     "value": "came",
+     "mark": "correct",
+     "locked": true,
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": "Irregular verb.",
+   "highlighted": [
+    "Yesterday"
+   ],
+   "buttons": [
+    "Show solution",
+    "Retry"
+   ],
+   "overallFeedback": "Feedback",
+   "scoreBar": "You got 1 out of 2 points 1/2",
+   "dialog": null,
+   "focus": null,
+   "savedState": [
+    "goed",
+    "came"
+   ],
+   "answered": []
+  },
+  {
+   "after": "solution",
+   "score": 1,
+   "maxScore": 2,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "goed",
+     "mark": "wrong",
+     "locked": true,
+     "feedbackButton": false,
+     "hintButton": "Tip",
+     "solution": "went"
+    },
+    {
+     "value": "came",
+     "mark": "correct",
+     "locked": true,
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [
+    "Retry"
+   ],
+   "overallFeedback": "Feedback",
+   "scoreBar": "You got 1 out of 2 points 1/2",
+   "dialog": null,
+   "focus": "Retry",
+   "savedState": [
+    "goed",
+    "came"
+   ],
+   "answered": []
+  },
+  {
+   "after": "retry",
+   "score": 0,
+   "maxScore": 2,
+   "answerGiven": false,
+   "blanks": [
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": "Tip"
+    },
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [
+    "Check"
+   ],
+   "overallFeedback": null,
+   "scoreBar": null,
+   "dialog": null,
+   "focus": "Check",
+   "savedState": [
+    "",
+    ""
+   ],
+   "answered": []
+  },
+  {
+   "after": {
+    "answer": [
+     "ran",
+     "x"
+    ]
+   },
+   "score": 0,
+   "maxScore": 2,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "ran",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": "Tip"
+    },
+    {
+     "value": "x",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [
+    "Check"
+   ],
+   "overallFeedback": null,
+   "scoreBar": null,
+   "dialog": null,
+   "focus": null,
+   "savedState": [
+    "ran",
+    "x"
+   ],
+   "answered": []
+  },
+  {
+   "after": "check",
+   "score": 0,
+   "maxScore": 2,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "ran",
+     "mark": "wrong",
+     "locked": true,
+     "feedbackButton": false,
+     "hintButton": "Tip"
+    },
+    {
+     "value": "x",
+     "mark": "wrong",
+     "locked": true,
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [
+    "Show solution",
+    "Retry"
+   ],
+   "overallFeedback": "Feedback",
+   "scoreBar": "You got 0 out of 2 points 0/2",
+   "dialog": null,
+   "focus": "Show solution",
+   "savedState": [
+    "ran",
+    "x"
+   ],
+   "answered": [
+    {
+     "result": {
+      "score": {
+       "min": 0,
+       "max": 2,
+       "raw": 0,
+       "scaled": 0
+      },
+      "completion": true,
+      "response": "ran[,]x"
+     },
+     "definition": {
+      "extensions": {
+       "https://h5p.org/x-api/case-sensitivity": false
+      },
+      "name": {
+       "en-US": "Harness"
+      },
+      "description": {
+       "en-US": "<p><p>Fill in the missing words.</p>\n</p><p>Yesterday she __________ home. He __________ home.</p>\n"
+      },
+      "type": "http://adlnet.gov/expapi/activities/cmi.interaction",
+      "interactionType": "fill-in",
+      "correctResponsesPattern": [
+       "{case_matters=false}went[,]came"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "after": "reload",
+   "score": 0,
+   "maxScore": 2,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "ran",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": "Tip"
+    },
+    {
+     "value": "x",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [
+    "Check"
+   ],
+   "overallFeedback": null,
+   "scoreBar": null,
+   "dialog": null,
+   "focus": null,
+   "savedState": [
+    "ran",
+    "x"
+   ],
+   "answered": []
+  }
+ ]
+}

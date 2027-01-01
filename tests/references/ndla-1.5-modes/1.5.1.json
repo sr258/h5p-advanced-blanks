@@ -1,0 +1,781 @@
+{
+ "exercise": {
+  "task": "<p>Fill in the missing words.</p>\n",
+  "text": "<div class=\"h5p-advanced-blanks-content\"><div class=\"h5p-cloze-container h5p-advanced-blanks-type-mode\"><p>A <span>[0]</span> B <span>[1]</span> C <span>[2]</span> D <span>[3]</span></p>\n</div></div>"
+ },
+ "moments": [
+  {
+   "after": "start",
+   "score": 0,
+   "maxScore": 4,
+   "answerGiven": false,
+   "blanks": [
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": "Tip"
+    },
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "options": [
+      "",
+      "too",
+      "two"
+     ],
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "options": [
+      "blue",
+      "dog",
+      "red"
+     ],
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [
+    "Check"
+   ],
+   "overallFeedback": null,
+   "scoreBar": null,
+   "dialog": null,
+   "focus": null,
+   "savedState": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "answered": []
+  },
+  {
+   "after": {
+    "answer": [
+     "one",
+     "too",
+     "2.50",
+     [
+      "red",
+      "dog"
+     ]
+    ]
+   },
+   "score": 2,
+   "maxScore": 4,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "one",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": "Tip"
+    },
+    {
+     "value": "too",
+     "mark": null,
+     "locked": false,
+     "options": [
+      "",
+      "too",
+      "two"
+     ],
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "2.50",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "red + dog",
+     "mark": null,
+     "locked": false,
+     "options": [
+      "blue",
+      "dog",
+      "red"
+     ],
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [
+    "Check"
+   ],
+   "overallFeedback": null,
+   "scoreBar": null,
+   "dialog": null,
+   "focus": null,
+   "savedState": [
+    "one",
+    "too",
+    "2.50",
+    "red[|]dog"
+   ],
+   "answered": []
+  },
+  {
+   "after": "check",
+   "score": 2,
+   "maxScore": 4,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "one",
+     "mark": "correct",
+     "locked": true,
+     "feedbackButton": false,
+     "hintButton": "Tip"
+    },
+    {
+     "value": "too",
+     "mark": "wrong",
+     "locked": false,
+     "options": [
+      "",
+      "too",
+      "two"
+     ],
+     "feedbackButton": true,
+     "hintButton": null
+    },
+    {
+     "value": "2.50",
+     "mark": "correct",
+     "locked": true,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "red + dog",
+     "mark": "wrong",
+     "locked": false,
+     "options": [
+      "blue",
+      "dog",
+      "red"
+     ],
+     "feedbackButton": true,
+     "hintButton": null
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [
+    "Show solution",
+    "Retry"
+   ],
+   "overallFeedback": "Feedback",
+   "scoreBar": "You got 2 out of 4 points 2/4",
+   "dialog": null,
+   "focus": "Show solution",
+   "savedState": [
+    "one",
+    "too",
+    "2.50",
+    "red[|]dog"
+   ],
+   "answered": [
+    {
+     "result": {
+      "score": {
+       "min": 0,
+       "max": 4,
+       "raw": 2,
+       "scaled": 0.5
+      },
+      "completion": true,
+      "response": "one[,]too[,]2.50[,]red[|]dog"
+     },
+     "definition": {
+      "extensions": {
+       "https://h5p.org/x-api/case-sensitivity": false
+      },
+      "name": {
+       "en-US": "Harness"
+      },
+      "description": {
+       "en-US": "<p><p>Fill in the missing words.</p>\n</p><p>A __________ B __________ C __________ D __________</p>\n"
+      },
+      "type": "http://adlnet.gov/expapi/activities/cmi.interaction",
+      "interactionType": "fill-in",
+      "correctResponsesPattern": [
+       "{case_matters=false}one[,]two[,]2.5[,]red[|]blue"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "after": {
+    "open": 1
+   },
+   "score": 2,
+   "maxScore": 4,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "one",
+     "mark": "correct",
+     "locked": true,
+     "feedbackButton": false,
+     "hintButton": "Tip"
+    },
+    {
+     "value": "too",
+     "mark": "wrong",
+     "locked": false,
+     "options": [
+      "",
+      "too",
+      "two"
+     ],
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "2.50",
+     "mark": "correct",
+     "locked": true,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "red + dog",
+     "mark": "wrong",
+     "locked": false,
+     "options": [
+      "blue",
+      "dog",
+      "red"
+     ],
+     "feedbackButton": true,
+     "hintButton": null
+    }
+   ],
+   "message": "Also.",
+   "highlighted": [],
+   "buttons": [
+    "Show solution",
+    "Retry"
+   ],
+   "overallFeedback": "Feedback",
+   "scoreBar": "You got 2 out of 4 points 2/4",
+   "dialog": null,
+   "focus": null,
+   "savedState": [
+    "one",
+    "too",
+    "2.50",
+    "red[|]dog"
+   ],
+   "answered": []
+  },
+  {
+   "after": {
+    "open": 3
+   },
+   "score": 2,
+   "maxScore": 4,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "one",
+     "mark": "correct",
+     "locked": true,
+     "feedbackButton": false,
+     "hintButton": "Tip"
+    },
+    {
+     "value": "too",
+     "mark": "wrong",
+     "locked": false,
+     "options": [
+      "",
+      "too",
+      "two"
+     ],
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "2.50",
+     "mark": "correct",
+     "locked": true,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "red + dog",
+     "mark": "wrong",
+     "locked": false,
+     "options": [
+      "blue",
+      "dog",
+      "red"
+     ],
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": "An animal.",
+   "highlighted": [],
+   "buttons": [
+    "Show solution",
+    "Retry"
+   ],
+   "overallFeedback": "Feedback",
+   "scoreBar": "You got 2 out of 4 points 2/4",
+   "dialog": null,
+   "focus": null,
+   "savedState": [
+    "one",
+    "too",
+    "2.50",
+    "red[|]dog"
+   ],
+   "answered": []
+  },
+  {
+   "after": "solution",
+   "score": 2,
+   "maxScore": 4,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "one",
+     "mark": "correct",
+     "locked": true,
+     "feedbackButton": false,
+     "hintButton": "Tip"
+    },
+    {
+     "value": "too",
+     "mark": "wrong",
+     "locked": false,
+     "options": [
+      "",
+      "too",
+      "two"
+     ],
+     "feedbackButton": false,
+     "hintButton": null,
+     "solution": "two"
+    },
+    {
+     "value": "2.50",
+     "mark": "correct",
+     "locked": true,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "red + dog",
+     "mark": "wrong",
+     "locked": false,
+     "options": [
+      "blue",
+      "dog",
+      "red"
+     ],
+     "feedbackButton": false,
+     "hintButton": null,
+     "solution": "red, blue"
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [
+    "Retry"
+   ],
+   "overallFeedback": "Feedback",
+   "scoreBar": "You got 2 out of 4 points 2/4",
+   "dialog": null,
+   "focus": "Retry",
+   "savedState": [
+    "one",
+    "too",
+    "2.50",
+    "red[|]dog"
+   ],
+   "answered": []
+  },
+  {
+   "after": "retry",
+   "score": 0,
+   "maxScore": 4,
+   "answerGiven": false,
+   "blanks": [
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": "Tip"
+    },
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "options": [
+      "",
+      "too",
+      "two"
+     ],
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "options": [
+      "blue",
+      "dog",
+      "red"
+     ],
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [
+    "Check"
+   ],
+   "overallFeedback": null,
+   "scoreBar": null,
+   "dialog": null,
+   "focus": "Check",
+   "savedState": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "answered": []
+  },
+  {
+   "after": {
+    "answer": [
+     "ONE",
+     "two",
+     "3",
+     [
+      "red",
+      "blue"
+     ]
+    ]
+   },
+   "score": 2,
+   "maxScore": 4,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "ONE",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": "Tip"
+    },
+    {
+     "value": "two",
+     "mark": null,
+     "locked": false,
+     "options": [
+      "",
+      "too",
+      "two"
+     ],
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "3",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "blue + red",
+     "mark": null,
+     "locked": false,
+     "options": [
+      "blue",
+      "dog",
+      "red"
+     ],
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [
+    "Check"
+   ],
+   "overallFeedback": null,
+   "scoreBar": null,
+   "dialog": null,
+   "focus": null,
+   "savedState": [
+    "ONE",
+    "two",
+    "3",
+    "blue[|]red"
+   ],
+   "answered": []
+  },
+  {
+   "after": "check",
+   "score": 3,
+   "maxScore": 4,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "one",
+     "mark": "correct",
+     "locked": true,
+     "feedbackButton": false,
+     "hintButton": "Tip"
+    },
+    {
+     "value": "two",
+     "mark": "correct",
+     "locked": false,
+     "options": [
+      "",
+      "too",
+      "two"
+     ],
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "3",
+     "mark": "wrong",
+     "locked": true,
+     "feedbackButton": true,
+     "hintButton": null
+    },
+    {
+     "value": "blue + red",
+     "mark": "correct",
+     "locked": false,
+     "options": [
+      "blue",
+      "dog",
+      "red"
+     ],
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [
+    "Show solution",
+    "Retry"
+   ],
+   "overallFeedback": "Feedback",
+   "scoreBar": "You got 3 out of 4 points 3/4",
+   "dialog": null,
+   "focus": "Show solution",
+   "savedState": [
+    "one",
+    "two",
+    "3",
+    "blue[|]red"
+   ],
+   "answered": [
+    {
+     "result": {
+      "score": {
+       "min": 0,
+       "max": 4,
+       "raw": 3,
+       "scaled": 0.75
+      },
+      "completion": true,
+      "response": "one[,]two[,]3[,]red[|]blue"
+     },
+     "definition": {
+      "extensions": {
+       "https://h5p.org/x-api/case-sensitivity": false
+      },
+      "name": {
+       "en-US": "Harness"
+      },
+      "description": {
+       "en-US": "<p><p>Fill in the missing words.</p>\n</p><p>A __________ B __________ C __________ D __________</p>\n"
+      },
+      "type": "http://adlnet.gov/expapi/activities/cmi.interaction",
+      "interactionType": "fill-in",
+      "correctResponsesPattern": [
+       "{case_matters=false}one[,]two[,]2.5[,]red[|]blue"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "after": {
+    "open": 2
+   },
+   "score": 3,
+   "maxScore": 4,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "one",
+     "mark": "correct",
+     "locked": true,
+     "feedbackButton": false,
+     "hintButton": "Tip"
+    },
+    {
+     "value": "two",
+     "mark": "correct",
+     "locked": false,
+     "options": [
+      "",
+      "too",
+      "two"
+     ],
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "3",
+     "mark": "wrong",
+     "locked": true,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "blue + red",
+     "mark": "correct",
+     "locked": false,
+     "options": [
+      "blue",
+      "dog",
+      "red"
+     ],
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": "Too much.",
+   "highlighted": [],
+   "buttons": [
+    "Show solution",
+    "Retry"
+   ],
+   "overallFeedback": "Feedback",
+   "scoreBar": "You got 3 out of 4 points 3/4",
+   "dialog": null,
+   "focus": null,
+   "savedState": [
+    "one",
+    "two",
+    "3",
+    "blue[|]red"
+   ],
+   "answered": []
+  },
+  {
+   "after": "reload",
+   "score": 3,
+   "maxScore": 4,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "one",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": "Tip"
+    },
+    {
+     "value": "two",
+     "mark": null,
+     "locked": false,
+     "options": [
+      "",
+      "too",
+      "two"
+     ],
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "3",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "blue + red",
+     "mark": null,
+     "locked": false,
+     "options": [
+      "blue",
+      "dog",
+      "red"
+     ],
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [
+    "Check"
+   ],
+   "overallFeedback": null,
+   "scoreBar": null,
+   "dialog": null,
+   "focus": null,
+   "savedState": [
+    "one",
+    "two",
+    "3",
+    "blue[|]red"
+   ],
+   "answered": []
+  }
+ ]
+}

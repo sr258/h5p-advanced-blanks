@@ -1,0 +1,28 @@
+{
+    "shows": "Texts for ranges of the score, with the score in them",
+    "format": "1.1",
+    "steps": [
+        "check",
+        {
+            "answer": [
+                "one"
+            ]
+        },
+        "check",
+        {
+            "answer": [
+                null,
+                "two"
+            ]
+        },
+        "check",
+        {
+            "answer": [
+                null,
+                null,
+                "three"
+            ]
+        },
+        "check"
+    ]
+}

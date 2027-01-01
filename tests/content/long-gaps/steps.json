@@ -1,0 +1,14 @@
+{
+    "shows": "Gaps of 3, 4 and 12 underscores, two underscores as text, and a line of underscores in the task",
+    "format": "1.1",
+    "steps": [
+        {
+            "answer": [
+                "one",
+                "x",
+                "three"
+            ]
+        },
+        "check"
+    ]
+}

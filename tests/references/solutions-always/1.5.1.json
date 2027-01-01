@@ -1,0 +1,280 @@
+{
+ "exercise": {
+  "task": "Fill in the missing words.",
+  "text": "<div class=\"h5p-advanced-blanks-content\"><div class=\"h5p-cloze-container h5p-advanced-blanks-type-mode\"><p>Blank 1: <span>[0]</span></p>\n<p>Blank 2: <span>[1]</span></p>\n<p>Blank 3: <span>[2]</span></p>\n<p>Blank 4: <span>[3]</span></p>\n</div></div>"
+ },
+ "moments": [
+  {
+   "after": "start",
+   "score": 0,
+   "maxScore": 4,
+   "answerGiven": false,
+   "blanks": [
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": "Tip"
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [
+    "Show solution"
+   ],
+   "overallFeedback": null,
+   "scoreBar": null,
+   "dialog": null,
+   "focus": null,
+   "savedState": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "answered": []
+  },
+  {
+   "after": "solution",
+   "score": 0,
+   "maxScore": 4,
+   "answerGiven": false,
+   "blanks": [
+    {
+     "value": "",
+     "mark": "wrong",
+     "locked": true,
+     "feedbackButton": false,
+     "hintButton": null,
+     "solution": "Correct 1"
+    },
+    {
+     "value": "",
+     "mark": "wrong",
+     "locked": true,
+     "feedbackButton": false,
+     "hintButton": null,
+     "solution": "Correct 2"
+    },
+    {
+     "value": "",
+     "mark": "wrong",
+     "locked": true,
+     "feedbackButton": false,
+     "hintButton": null,
+     "solution": "Correct 3"
+    },
+    {
+     "value": "",
+     "mark": "wrong",
+     "locked": true,
+     "feedbackButton": false,
+     "hintButton": "Tip",
+     "solution": "Correct 4"
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [
+    "Retry"
+   ],
+   "overallFeedback": "Feedback",
+   "scoreBar": "You got 0 out of 4 points 0/4",
+   "dialog": null,
+   "focus": "Retry",
+   "savedState": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "answered": []
+  },
+  {
+   "after": "retry",
+   "score": 0,
+   "maxScore": 4,
+   "answerGiven": false,
+   "blanks": [
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": "Tip"
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [
+    "Show solution"
+   ],
+   "overallFeedback": null,
+   "scoreBar": null,
+   "dialog": null,
+   "focus": "Show solution",
+   "savedState": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "answered": []
+  },
+  {
+   "after": {
+    "answer": [
+     "Incorrect 1-1"
+    ]
+   },
+   "score": 0,
+   "maxScore": 4,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "Incorrect 1-1",
+     "mark": "wrong",
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": "Tip"
+    }
+   ],
+   "message": "Feedback 1-1",
+   "highlighted": [],
+   "buttons": [
+    "Show solution"
+   ],
+   "overallFeedback": null,
+   "scoreBar": "You got 0 out of 4 points 0/4",
+   "dialog": null,
+   "focus": null,
+   "savedState": [
+    "Incorrect 1-1",
+    "",
+    "",
+    ""
+   ],
+   "answered": []
+  },
+  {
+   "after": "solution",
+   "score": 0,
+   "maxScore": 4,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "Incorrect 1-1",
+     "mark": "wrong",
+     "locked": true,
+     "feedbackButton": false,
+     "hintButton": null,
+     "solution": "Correct 1"
+    },
+    {
+     "value": "",
+     "mark": "solution",
+     "locked": true,
+     "feedbackButton": false,
+     "hintButton": null,
+     "solution": "Correct 2"
+    },
+    {
+     "value": "",
+     "mark": "solution",
+     "locked": true,
+     "feedbackButton": false,
+     "hintButton": null,
+     "solution": "Correct 3"
+    },
+    {
+     "value": "",
+     "mark": "solution",
+     "locked": true,
+     "feedbackButton": false,
+     "hintButton": "Tip",
+     "solution": "Correct 4"
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [
+    "Retry"
+   ],
+   "overallFeedback": "Feedback",
+   "scoreBar": "You got 0 out of 4 points 0/4",
+   "dialog": null,
+   "focus": "Retry",
+   "savedState": [
+    "Incorrect 1-1",
+    "",
+    "",
+    ""
+   ],
+   "answered": []
+  }
+ ]
+}

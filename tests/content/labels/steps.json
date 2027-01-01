@@ -1,0 +1,22 @@
+{
+    "shows": "Texts for learners that differ from the defaults",
+    "format": "1.1",
+    "steps": [
+        {
+            "hint": 0
+        },
+        {
+            "answer": [
+                "x"
+            ]
+        },
+        "check",
+        {
+            "answer": [
+                "x",
+                "y"
+            ]
+        },
+        "check"
+    ]
+}

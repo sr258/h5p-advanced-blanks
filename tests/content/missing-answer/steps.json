@@ -1,0 +1,15 @@
+{
+    "shows": "A blank without a correct answer between two others",
+    "format": "1.1",
+    "steps": [
+        {
+            "answer": [
+                "one",
+                "two",
+                "three"
+            ]
+        },
+        "check",
+        "solution"
+    ]
+}

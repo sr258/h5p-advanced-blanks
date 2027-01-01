@@ -1,0 +1,42 @@
+{
+    "shows": "Content made with NDLA 1.5: another mode for each blank",
+    "format": "1.5",
+    "steps": [
+        {
+            "answer": [
+                "one",
+                "too",
+                "2.50",
+                [
+                    "red",
+                    "dog"
+                ]
+            ]
+        },
+        "check",
+        {
+            "open": 1
+        },
+        {
+            "open": 3
+        },
+        "solution",
+        "retry",
+        {
+            "answer": [
+                "ONE",
+                "two",
+                "3",
+                [
+                    "red",
+                    "blue"
+                ]
+            ]
+        },
+        "check",
+        {
+            "open": 2
+        },
+        "reload"
+    ]
+}

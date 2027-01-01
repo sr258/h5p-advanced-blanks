@@ -1,0 +1,22 @@
+{
+    "shows": "Options that differ in one letter or only in case. Typos and case mean nothing in a dropdown",
+    "format": "1.1",
+    "steps": [
+        {
+            "answer": [
+                "car",
+                "cat",
+                "cat"
+            ]
+        },
+        "check",
+        {
+            "answer": [
+                null,
+                "car",
+                "Cat"
+            ]
+        },
+        "check"
+    ]
+}

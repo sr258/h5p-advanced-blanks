@@ -1,0 +1,13 @@
+{
+    "shows": "More gaps in the text than answers",
+    "format": "1.1",
+    "steps": [
+        {
+            "answer": [
+                "one",
+                "two"
+            ]
+        },
+        "check"
+    ]
+}

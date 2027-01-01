@@ -1,0 +1,12 @@
+{
+    "shows": "More answers than gaps in the text",
+    "format": "1.1",
+    "steps": [
+        {
+            "answer": [
+                "one"
+            ]
+        },
+        "check"
+    ]
+}

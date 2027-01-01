@@ -1,1 +1,7 @@
-The tests in the 'content' folder are bare content.json files that are supposed to be run by the h5p-cli server. Each test allows you to check if one individual feature / setting works as intended by opening it in the browser and checking the behavior manually.
+# Fixtures and recordings
+
+How they work is described in [docs/architecture/testing.md](../docs/architecture/testing.md).
+
+- `content/`: exercises, each with the steps to play
+- `references/`: what the old versions did with them. Never change these files to make a test pass.
+- `requirements-untested.txt`: requirements without a test

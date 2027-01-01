@@ -1,0 +1,16 @@
+{
+    "shows": "Repeated and special spaces in the options of a dropdown (issue 69)",
+    "format": "1.1",
+    "steps": [
+        {
+            "answer": [
+                "at 8  o'clock",
+                "New York",
+                "a   b",
+                "plain"
+            ]
+        },
+        "check",
+        "reload"
+    ]
+}

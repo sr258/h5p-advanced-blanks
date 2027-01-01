@@ -1,0 +1,24 @@
+{
+    "shows": "Content made with NDLA 1.5: numbers",
+    "format": "1.5",
+    "steps": [
+        {
+            "answer": [
+                "2.5",
+                "2.50",
+                "1e3"
+            ]
+        },
+        "check",
+        "retry",
+        {
+            "answer": [
+                "02.5",
+                "2.6",
+                "999"
+            ]
+        },
+        "check",
+        "solution"
+    ]
+}

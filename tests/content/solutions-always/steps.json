@@ -1,0 +1,14 @@
+{
+    "shows": "The solution can be seen without answering first",
+    "format": "1.0",
+    "steps": [
+        "solution",
+        "retry",
+        {
+            "answer": [
+                "Incorrect 1-1"
+            ]
+        },
+        "solution"
+    ]
+}

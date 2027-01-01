@@ -1,0 +1,25 @@
+{
+    "shows": "Several correct answers and the same answer twice in a dropdown",
+    "format": "1.1",
+    "steps": [
+        {
+            "answer": [
+                "ran",
+                "went"
+            ]
+        },
+        "check",
+        "retry",
+        {
+            "answer": [
+                "wented",
+                "went"
+            ]
+        },
+        "check",
+        {
+            "open": 0
+        },
+        "solution"
+    ]
+}

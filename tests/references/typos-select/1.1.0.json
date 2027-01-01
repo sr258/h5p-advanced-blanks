@@ -1,0 +1,413 @@
+{
+ "exercise": {
+  "task": "<p>Fill in the missing words.</p>\n",
+  "text": "<div class=\"h5p-advanced-blanks\"><div class=\"h5p-advanced-blanks-select-mode\"><p>A <span>[0]</span> B <span>[1]</span> C <span>[2]</span></p>\n</div></div>"
+ },
+ "moments": [
+  {
+   "after": "start",
+   "score": 0,
+   "maxScore": 3,
+   "answerGiven": false,
+   "blanks": [
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "options": [
+      "",
+      "Cat",
+      "car",
+      "cat"
+     ],
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "options": [
+      "",
+      "Cat",
+      "car",
+      "cat"
+     ],
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "options": [
+      "",
+      "Cat",
+      "car",
+      "cat"
+     ],
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [
+    "Check"
+   ],
+   "overallFeedback": null,
+   "scoreBar": null,
+   "dialog": null,
+   "focus": null,
+   "savedState": [
+    "",
+    "",
+    ""
+   ],
+   "answered": []
+  },
+  {
+   "after": {
+    "answer": [
+     "car",
+     "cat",
+     "cat"
+    ]
+   },
+   "score": 0,
+   "maxScore": 3,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "car",
+     "mark": null,
+     "locked": false,
+     "options": [
+      "",
+      "Cat",
+      "car",
+      "cat"
+     ],
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "cat",
+     "mark": null,
+     "locked": false,
+     "options": [
+      "",
+      "Cat",
+      "car",
+      "cat"
+     ],
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "cat",
+     "mark": null,
+     "locked": false,
+     "options": [
+      "",
+      "Cat",
+      "car",
+      "cat"
+     ],
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [
+    "Check"
+   ],
+   "overallFeedback": null,
+   "scoreBar": null,
+   "dialog": null,
+   "focus": null,
+   "savedState": [
+    "car",
+    "cat",
+    "cat"
+   ],
+   "answered": []
+  },
+  {
+   "after": "check",
+   "score": 1,
+   "maxScore": 3,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "car",
+     "mark": "wrong",
+     "locked": false,
+     "options": [
+      "",
+      "Cat",
+      "car",
+      "cat"
+     ],
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "cat",
+     "mark": "wrong",
+     "locked": false,
+     "options": [
+      "",
+      "Cat",
+      "car",
+      "cat"
+     ],
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "Cat",
+     "mark": "correct",
+     "locked": true,
+     "options": [
+      "",
+      "Cat",
+      "car",
+      "cat"
+     ],
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [
+    "Show solution",
+    "Retry"
+   ],
+   "overallFeedback": "Feedback",
+   "scoreBar": "You got 1 out of 3 points 1/3",
+   "dialog": null,
+   "focus": "Show solution",
+   "savedState": [
+    "car",
+    "cat",
+    "Cat"
+   ],
+   "answered": [
+    {
+     "result": {
+      "score": {
+       "min": 0,
+       "max": 3,
+       "raw": 1,
+       "scaled": 0.3333
+      },
+      "completion": true,
+      "response": "car[,]cat[,]Cat"
+     },
+     "definition": {
+      "extensions": {
+       "https://h5p.org/x-api/case-sensitivity": false,
+       "https://h5p.org/x-api/alternatives": [
+        [
+         "cat"
+        ],
+        [
+         "car"
+        ],
+        [
+         "Cat"
+        ]
+       ]
+      },
+      "name": {
+       "en-US": "Harness"
+      },
+      "description": {
+       "en-US": "<p><p>Fill in the missing words.</p>\n</p><p>A __________ B __________ C __________</p>\n"
+      },
+      "type": "http://adlnet.gov/expapi/activities/cmi.interaction",
+      "interactionType": "fill-in",
+      "correctResponsesPattern": [
+       "{case_matters=false}cat[,]car[,]Cat"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "after": {
+    "answer": [
+     null,
+     "car",
+     "Cat"
+    ]
+   },
+   "score": 2,
+   "maxScore": 3,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "car",
+     "mark": "wrong",
+     "locked": false,
+     "options": [
+      "",
+      "Cat",
+      "car",
+      "cat"
+     ],
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "car",
+     "mark": null,
+     "locked": false,
+     "options": [
+      "",
+      "Cat",
+      "car",
+      "cat"
+     ],
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "Cat",
+     "mark": "correct",
+     "locked": true,
+     "options": [
+      "",
+      "Cat",
+      "car",
+      "cat"
+     ],
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [
+    "Check"
+   ],
+   "overallFeedback": "Feedback",
+   "scoreBar": "You got 1 out of 3 points 1/3",
+   "dialog": null,
+   "focus": null,
+   "savedState": [
+    "car",
+    "car",
+    "Cat"
+   ],
+   "answered": [],
+   "notPossible": true
+  },
+  {
+   "after": "check",
+   "score": 2,
+   "maxScore": 3,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "car",
+     "mark": "wrong",
+     "locked": false,
+     "options": [
+      "",
+      "Cat",
+      "car",
+      "cat"
+     ],
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "car",
+     "mark": "correct",
+     "locked": true,
+     "options": [
+      "",
+      "Cat",
+      "car",
+      "cat"
+     ],
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "Cat",
+     "mark": "correct",
+     "locked": true,
+     "options": [
+      "",
+      "Cat",
+      "car",
+      "cat"
+     ],
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [
+    "Show solution",
+    "Retry"
+   ],
+   "overallFeedback": "Feedback",
+   "scoreBar": "You got 2 out of 3 points 2/3",
+   "dialog": null,
+   "focus": "Show solution",
+   "savedState": [
+    "car",
+    "car",
+    "Cat"
+   ],
+   "answered": [
+    {
+     "result": {
+      "score": {
+       "min": 0,
+       "max": 3,
+       "raw": 2,
+       "scaled": 0.6667
+      },
+      "completion": true,
+      "response": "car[,]car[,]Cat"
+     },
+     "definition": {
+      "extensions": {
+       "https://h5p.org/x-api/case-sensitivity": false,
+       "https://h5p.org/x-api/alternatives": [
+        [
+         "cat"
+        ],
+        [
+         "car"
+        ],
+        [
+         "Cat"
+        ]
+       ]
+      },
+      "name": {
+       "en-US": "Harness"
+      },
+      "description": {
+       "en-US": "<p><p>Fill in the missing words.</p>\n</p><p>A __________ B __________ C __________</p>\n"
+      },
+      "type": "http://adlnet.gov/expapi/activities/cmi.interaction",
+      "interactionType": "fill-in",
+      "correctResponsesPattern": [
+       "{case_matters=false}cat[,]car[,]Cat"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{
+    "shows": "A slash at the start or end of the correct answer",
+    "format": "1.1",
+    "steps": [
+        "check",
+        {
+            "answer": [
+                "one",
+                "x"
+            ]
+        },
+        "check"
+    ]
+}

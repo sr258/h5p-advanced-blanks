@@ -1,0 +1,28 @@
+{
+ "exercise": {
+  "task": null,
+  "text": "<div class=\"h5p-advanced-blanks-content\"><div class=\"h5p-advanced-blanks-message-box\"><p class=\"h5p-advanced-blanks-message-box-message\">No blanks were defined for this exercise.</p></div></div>"
+ },
+ "moments": [
+  {
+   "after": "start",
+   "score": 0,
+   "maxScore": 0,
+   "answerGiven": true,
+   "blanks": [],
+   "message": null,
+   "highlighted": [],
+   "buttons": [],
+   "overallFeedback": null,
+   "scoreBar": null,
+   "dialog": null,
+   "focus": null,
+   "savedState": [],
+   "answered": []
+  },
+  {
+   "after": "check",
+   "notPossible": true
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+    "shows": "The learner sees the solution and comes back later",
+    "format": "1.1",
+    "steps": [
+        {
+            "answer": [
+                "one",
+                "x"
+            ]
+        },
+        "check",
+        "solution",
+        "reload",
+        "check"
+    ]
+}

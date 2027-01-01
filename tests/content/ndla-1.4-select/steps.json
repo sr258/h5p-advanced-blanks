@@ -1,0 +1,23 @@
+{
+    "shows": "Content made with NDLA 1.4: a dropdown whose order is fixed, and two correct answers",
+    "format": "1.4",
+    "steps": [
+        {
+            "answer": [
+                "went"
+            ]
+        },
+        "check",
+        "retry",
+        {
+            "answer": [
+                "goed"
+            ]
+        },
+        "check",
+        {
+            "open": 0
+        },
+        "solution"
+    ]
+}

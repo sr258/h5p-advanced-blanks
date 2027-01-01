@@ -1,0 +1,22 @@
+{
+    "shows": "Special characters in a dropdown",
+    "format": "1.1",
+    "steps": [
+        {
+            "answer": [
+                "it's",
+                "Rock & Roll"
+            ]
+        },
+        "check",
+        "retry",
+        {
+            "answer": [
+                "its",
+                "<b>"
+            ]
+        },
+        "check",
+        "solution"
+    ]
+}

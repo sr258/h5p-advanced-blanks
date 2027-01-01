@@ -1,0 +1,622 @@
+{
+ "exercise": {
+  "task": "Fill in the missing words.",
+  "text": "<div class=\"h5p-advanced-blanks-content\"><div class=\"h5p-cloze-container h5p-advanced-blanks-type-mode\"><p>Blank 1: <span>[0]</span></p>\n<p>Blank 2: <span>[1]</span></p>\n<p>Blank 3: <span>[2]</span></p>\n<p>Blank 4: <span>[3]</span></p>\n</div></div>"
+ },
+ "moments": [
+  {
+   "after": "start",
+   "score": 0,
+   "maxScore": 4,
+   "answerGiven": false,
+   "blanks": [
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": "Tip"
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [],
+   "overallFeedback": null,
+   "scoreBar": null,
+   "dialog": null,
+   "focus": null,
+   "savedState": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "answered": []
+  },
+  {
+   "after": {
+    "answer": [
+     "correct 1"
+    ]
+   },
+   "score": 1,
+   "maxScore": 4,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "Correct 1",
+     "mark": "correct",
+     "locked": true,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": "Tip"
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [],
+   "overallFeedback": null,
+   "scoreBar": "1/4",
+   "dialog": null,
+   "focus": null,
+   "savedState": [
+    "Correct 1",
+    "",
+    "",
+    ""
+   ],
+   "answered": []
+  },
+  {
+   "after": {
+    "answer": [
+     null,
+     "Incorrect 2-1"
+    ]
+   },
+   "score": 1,
+   "maxScore": 4,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "Correct 1",
+     "mark": "correct",
+     "locked": true,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "Incorrect 2-1",
+     "mark": "wrong",
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": "Tip"
+    }
+   ],
+   "message": "Feedback 2-1",
+   "highlighted": [],
+   "buttons": [],
+   "overallFeedback": null,
+   "scoreBar": "1/4",
+   "dialog": null,
+   "focus": null,
+   "savedState": [
+    "Correct 1",
+    "Incorrect 2-1",
+    "",
+    ""
+   ],
+   "answered": []
+  },
+  {
+   "after": {
+    "answer": [
+     null,
+     "Correct 2"
+    ]
+   },
+   "score": 2,
+   "maxScore": 4,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "Correct 1",
+     "mark": "correct",
+     "locked": true,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "Correct 2",
+     "mark": "correct",
+     "locked": true,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": "Tip"
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [],
+   "overallFeedback": null,
+   "scoreBar": "2/4",
+   "dialog": null,
+   "focus": null,
+   "savedState": [
+    "Correct 1",
+    "Correct 2",
+    "",
+    ""
+   ],
+   "answered": []
+  },
+  {
+   "after": {
+    "answer": [
+     null,
+     null,
+     "something"
+    ]
+   },
+   "score": 2,
+   "maxScore": 4,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "Correct 1",
+     "mark": "correct",
+     "locked": true,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "Correct 2",
+     "mark": "correct",
+     "locked": true,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "something",
+     "mark": "wrong",
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": "Tip"
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [],
+   "overallFeedback": null,
+   "scoreBar": "2/4",
+   "dialog": null,
+   "focus": null,
+   "savedState": [
+    "Correct 1",
+    "Correct 2",
+    "something",
+    ""
+   ],
+   "answered": []
+  },
+  {
+   "after": {
+    "answer": [
+     null,
+     null,
+     null,
+     "Correct 4"
+    ]
+   },
+   "score": 3,
+   "maxScore": 4,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "Correct 1",
+     "mark": "correct",
+     "locked": true,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "Correct 2",
+     "mark": "correct",
+     "locked": true,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "something",
+     "mark": "wrong",
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "Correct 4",
+     "mark": "correct",
+     "locked": true,
+     "feedbackButton": false,
+     "hintButton": "Tip"
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [
+    "Show solution",
+    "Retry"
+   ],
+   "overallFeedback": "Feedback",
+   "scoreBar": "3/4",
+   "dialog": null,
+   "focus": null,
+   "savedState": [
+    "Correct 1",
+    "Correct 2",
+    "something",
+    "Correct 4"
+   ],
+   "answered": [
+    {
+     "result": {
+      "score": {
+       "min": 0,
+       "max": 4,
+       "raw": 2,
+       "scaled": 0.5
+      },
+      "completion": true,
+      "response": "Correct 1[,]Correct 2[,]something[,]Correct"
+     },
+     "definition": {
+      "extensions": {
+       "https://h5p.org/x-api/case-sensitivity": false,
+       "https://h5p.org/x-api/alternatives": [
+        [
+         "Correct 1"
+        ],
+        [
+         "Correct 2"
+        ],
+        [
+         "Correct 3"
+        ],
+        [
+         "Correct 4"
+        ]
+       ]
+      },
+      "name": {
+       "en-US": "Harness"
+      },
+      "description": {
+       "en-US": "<p>Fill in the missing words.</p><p>Blank 1: __________</p>\n<p>Blank 2: __________</p>\n<p>Blank 3: __________</p>\n<p>Blank 4: __________</p>\n"
+      },
+      "type": "http://adlnet.gov/expapi/activities/cmi.interaction",
+      "interactionType": "fill-in",
+      "correctResponsesPattern": [
+       "{case_matters=false}Correct 1[,]Correct 2[,]Correct 3[,]Correct 4"
+      ]
+     }
+    },
+    {
+     "result": {
+      "score": {
+       "min": 0,
+       "max": 4,
+       "raw": 3,
+       "scaled": 0.75
+      },
+      "completion": true,
+      "response": "Correct 1[,]Correct 2[,]something[,]Correct 4"
+     },
+     "definition": {
+      "extensions": {
+       "https://h5p.org/x-api/case-sensitivity": false,
+       "https://h5p.org/x-api/alternatives": [
+        [
+         "Correct 1"
+        ],
+        [
+         "Correct 2"
+        ],
+        [
+         "Correct 3"
+        ],
+        [
+         "Correct 4"
+        ]
+       ]
+      },
+      "name": {
+       "en-US": "Harness"
+      },
+      "description": {
+       "en-US": "<p>Fill in the missing words.</p><p>Blank 1: __________</p>\n<p>Blank 2: __________</p>\n<p>Blank 3: __________</p>\n<p>Blank 4: __________</p>\n"
+      },
+      "type": "http://adlnet.gov/expapi/activities/cmi.interaction",
+      "interactionType": "fill-in",
+      "correctResponsesPattern": [
+       "{case_matters=false}Correct 1[,]Correct 2[,]Correct 3[,]Correct 4"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "after": "solution",
+   "score": 3,
+   "maxScore": 4,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "Correct 1",
+     "mark": "correct",
+     "locked": true,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "Correct 2",
+     "mark": "correct",
+     "locked": true,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "something",
+     "mark": "wrong",
+     "locked": true,
+     "feedbackButton": false,
+     "hintButton": null,
+     "solution": "Correct 3"
+    },
+    {
+     "value": "Correct 4",
+     "mark": "correct",
+     "locked": true,
+     "feedbackButton": false,
+     "hintButton": "Tip"
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [
+    "Retry"
+   ],
+   "overallFeedback": "Feedback",
+   "scoreBar": "3/4",
+   "dialog": null,
+   "focus": "Retry",
+   "savedState": [
+    "Correct 1",
+    "Correct 2",
+    "something",
+    "Correct 4"
+   ],
+   "answered": []
+  },
+  {
+   "after": "retry",
+   "score": 0,
+   "maxScore": 4,
+   "answerGiven": false,
+   "blanks": [
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": "Tip"
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [],
+   "overallFeedback": null,
+   "scoreBar": null,
+   "dialog": null,
+   "focus": null,
+   "savedState": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "answered": []
+  },
+  {
+   "after": "reload",
+   "score": 0,
+   "maxScore": 4,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "",
+     "mark": "wrong",
+     "locked": true,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "",
+     "mark": "wrong",
+     "locked": true,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "",
+     "mark": "wrong",
+     "locked": true,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "",
+     "mark": "wrong",
+     "locked": true,
+     "feedbackButton": false,
+     "hintButton": "Tip"
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [
+    "Show solution",
+    "Retry"
+   ],
+   "overallFeedback": "Feedback",
+   "scoreBar": "0/4",
+   "dialog": null,
+   "focus": null,
+   "savedState": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "answered": [
+    {
+     "result": {
+      "score": {
+       "min": 0,
+       "max": 4,
+       "raw": 0,
+       "scaled": 0
+      },
+      "completion": true,
+      "response": "[,][,][,]"
+     },
+     "definition": {
+      "extensions": {
+       "https://h5p.org/x-api/case-sensitivity": false,
+       "https://h5p.org/x-api/alternatives": [
+        [
+         "Correct 1"
+        ],
+        [
+         "Correct 2"
+        ],
+        [
+         "Correct 3"
+        ],
+        [
+         "Correct 4"
+        ]
+       ]
+      },
+      "name": {
+       "en-US": "Harness"
+      },
+      "description": {
+       "en-US": "<p>Fill in the missing words.</p><p>Blank 1: __________</p>\n<p>Blank 2: __________</p>\n<p>Blank 3: __________</p>\n<p>Blank 4: __________</p>\n"
+      },
+      "type": "http://adlnet.gov/expapi/activities/cmi.interaction",
+      "interactionType": "fill-in",
+      "correctResponsesPattern": [
+       "{case_matters=false}Correct 1[,]Correct 2[,]Correct 3[,]Correct 4"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

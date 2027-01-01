@@ -1,0 +1,22 @@
+{
+    "shows": "No \"Retry\" button",
+    "format": "1.0",
+    "steps": [
+        {
+            "answer": [
+                "correct 1",
+                "Incorrect 2-1",
+                "something",
+                null
+            ]
+        },
+        "check",
+        {
+            "answer": [
+                null,
+                "Correct 2"
+            ]
+        },
+        "check"
+    ]
+}
