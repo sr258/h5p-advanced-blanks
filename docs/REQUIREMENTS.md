@@ -44,7 +44,8 @@ As a learner, I want unimportant differences to be ignored, so that I'm judged o
 - [ ] Upper and lower case is ignored unless the author turned on "Case sensitive".
 - [ ] If case is ignored, a correct answer is changed to the author's spelling after the check.
 - [ ] 🟠 Repeated or special spaces inside the author's answer are ignored too. The right answer stays visible and
-      gives the point, also in a dropdown (1.1: no point, and the dropdown goes empty; #69).
+      gives the point, also in a dropdown (1.1: no point, and the dropdown goes empty; #69). Special are non-breaking,
+      narrow and wide spaces. Invisible characters (zero-width spaces, soft hyphens) are left out.
 
 ### REQ-ANS-03 Several correct answers 🟢 👍️
 
@@ -52,6 +53,7 @@ As an author, I want to accept several answers for a blank, so that learners are
 
 - [ ] Each correct answer gives the point.
 - [ ] In old content, answers are separated by `/`. They become separate answers.
+- [ ] 🟠 An empty blank never gives a point (1.1, 1.2, 1.4: it does if the answer starts or ends with `/`).
 - [ ] 🆕 New answers may contain `/`, for example `km/h`.
 
 ### REQ-ANS-04 Spelling mistakes 🟢 👍️
@@ -82,6 +84,8 @@ As a learner, I want to choose from given options, so that I can practise before
 As an author, I want to mix typing and choosing in one exercise, so that I can vary the difficulty.
 
 - [ ] Each blank uses the mode of the exercise or its own.
+- [ ] Blanks where learners choose several options (NDLA 1.5) aren't supported yet. Their content is kept. They can't be
+      filled in, don't count, and don't hold back the solution. Learner and author are told.
 
 ### REQ-ANS-07 Numbers 🆕 👍️
 
@@ -169,8 +173,10 @@ As an author, I want to mark passages and link them, so that feedback refers to 
 
 - [ ] The link is still there after the editor is reopened (#17).
 - [ ] 🆕 A passage can have any length and any distance from the blank (1.1: 40 characters, 3 positions).
-- [ ] A missing passage is never ignored silently.
-- [ ] Exclamation marks that 1.1 showed as normal text stay normal text in existing content.
+- [ ] A passage can contain formatting and can run over several paragraphs. It still counts as one.
+- [ ] A missing passage is never ignored silently: the learner gets the feedback without a highlight, the author is told.
+- [ ] Exclamation marks that 1.1 showed as normal text stay normal text in existing content. 🆕 In new content they
+      always are.
 
 ### REQ-FBK-05 Overall feedback 🟢 👍️
 
@@ -299,6 +305,7 @@ As an author, I want to add a task description, a formatted text and a medium.
       size, family and colours.
 - [ ] Image (zoom can be turned off) or video above the exercise. 🆕 Audio.
 - [ ] 🟠 Blanks work inside table cells (#22).
+- [ ] A gap without a correct answer isn't shown to learners and doesn't count, as in 1.1. The author is told.
 - [ ] 🆕 An exercise without blanks shows a message instead of an empty exercise (idea from 1.4).
 
 ### REQ-CNT-02 Reusable feedback 🟢 👍️
@@ -307,6 +314,9 @@ As an author, I want to write recurring explanations once, so that I save time.
 
 - [ ] A snippet has a name (letters, digits, underscore) and a formatted text.
 - [ ] `@name` in feedback and hints is replaced by it, **every time** it occurs.
+- [ ] The longest name that fits counts: `@rule_long` is the snippet "rule_long". If there is none, it is "rule" and the
+      text "_long", as in 1.1. Unknown names stay as text.
+- [ ] A snippet can contain other snippets, but not itself.
 
 ### REQ-EDT-01 Edit without markup 🆕 👍️
 
@@ -335,4 +345,6 @@ As an author, I want to see problems at once, so that learners never get a broke
 As an author, I want my existing exercises to keep working, so that I don't have to rebuild them.
 
 - [ ] Content from 1.0, 1.1, 1.2, 1.4 and 1.5 can be upgraded and scores as before.
+- [ ] If an old version finds as many gaps as answers, all of them stay where they are. Otherwise each answer goes to the
+      gap it was written for, also if an answer is missing before it or a gap is between `!!` (1.1: later ones shift).
 - [ ] Opening and saving without a change doesn't change the exercise.
