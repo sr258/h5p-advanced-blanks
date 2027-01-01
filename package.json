@@ -11,9 +11,12 @@
         "format:check": "prettier --check .",
         "test": "vitest run",
         "lint:docs": "node scripts/check-docs.mjs",
-        "check": "concurrently -g \"npm:lint\" \"npm:format:check\" \"npm:typecheck\" \"npm:test\" \"npm:lint:docs\" \"npm:pack\" \"npm audit --audit-level=high\"",
+        "check": "concurrently -g \"npm:lint\" \"npm:format:check\" \"npm:typecheck\" \"npm:test\" \"npm:lint:docs\" \"npm:check:requirements\" \"npm:pack:checked\" \"npm audit --audit-level=high\"",
         "prepare": "husky",
-        "pack": "npm run build && node packages/harness/src/pack.ts"
+        "pack": "npm run build && node packages/harness/src/pack.ts",
+        "check:requirements": "node packages/harness/src/check-requirements.ts",
+        "pack:checked": "npm run pack && npm run check:size",
+        "check:size": "node packages/harness/src/check-size.ts"
     },
     "repository": {
         "type": "git",

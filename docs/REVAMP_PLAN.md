@@ -86,8 +86,8 @@ Record what the existing versions do before anything is replaced.
 - ⬜ P1.4 Extend the Husky hooks: lint and format before a commit, tests before a push
 - ⬜ P1.5 `scripts/worktree-setup.sh` and a session-start hook, as in h5p-nodejs-library
 - ⬜ P1.6 Grouped dependency updates; secret scanning (👀 needs a repository setting)
-- ⬜ P1.7 Check that every requirement id is named by at least one test
-- ⬜ P1.8 Size limit for the player bundle
+- 👀 P1.7 Check that every requirement id is named by at least one test
+- 👀 P1.8 Size limit for the player bundle
 - ⬜ P1.9 Delete `legacy/` and `.travis.yml` (once P3 replaces the old code)
 
 **Gate:** `npm ci` is clean; `npm audit` shows nothing high or critical; CI is green.
