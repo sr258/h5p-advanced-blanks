@@ -1,6 +1,6 @@
 # S2: Harness and references
 
-Phase: implement
+Phase: sign-off
 Branch: `session/s2-harness`, base: `58129f1`
 
 ## Plan
@@ -147,3 +147,42 @@ blank.
 | 4 | Ten more differences are missing in "Intended differences" | fixed, the list is sorted by version |
 | 4 | `test:real` counts steps that weren't possible as the same | fixed |
 | 4 | A button whose label has an encoded character isn't found | fixed, the fixture `labels` has one |
+| 5 | A blank without an answer (`missing-answer`) and choosing several options (`ndla-1.5-modes`) will differ from the recordings, but are missing in "Intended differences". The first one changes scores | accepted, open |
+| 5 | The score bar has no text for screen readers if blanks were empty at the first check (all versions). Not listed | accepted, open |
+| 5 | "Solution without answering first" is only recorded with auto-check; the normal case needs its own fixture | accepted, open |
+| 5 | Audio in 1.4 and 1.5 has no fixture and doesn't appear in recordings | accepted, open |
+| 5 | `@score` is replaced only once, and an answer of only spaces counts as filled. Not recorded | accepted, open |
+| 5 | A step presses the wrong button if one label contains another | accepted, open |
+
+Round 5 was the last one, so its findings aren't fixed. Findings per round (code + behaviour): 5 + 7, 3 + 8, 4 + 5,
+2 + 4, 1 + 5. Some were reported by both.
+
+## Sign-off
+
+**How to check:** in the worktree, about ten minutes.
+
+1. `npm run harness:setup`, then `npm run harness`, and open http://127.0.0.1:8090: a table with all fixtures.
+2. `spaces-select`, 1.1.0, "play": choose "at 8  o'clock" in the first dropdown and press "Check". The field is green and
+   empty (#69).
+3. `feedback-typing`, 1.1.0 and 1.4.0: type "goed", press "Check". In 1.1.0 you can correct the answer, in 1.4.0 the blank is
+   locked and has an (i) button.
+4. Stop with Ctrl+C. `npm run harness -- --only 1.1.0`, `highlights`, "edit": the form opens with the old editor.
+5. In `tests/references/hints/1.1.0.json` change a `"score": 1` to 2 and run `npm run e2e -- -g "hints in 1.1.0"`: it fails and
+   shows the difference. Then `git checkout tests/references`.
+6. Read the [defects](../REVAMP_PLAN.md#defects-of-the-old-versions) and the
+   [intended differences](../architecture/testing.md#intended-differences).
+
+**Open:**
+
+- REQ-CHK-03 with REQ-SOL-02: in a locked exercise with an empty blank the solution can never be seen. Suggestion: offer it
+  after "Check" if the exercise is locked, as 1.4 and 1.5 do.
+- REQ-CHK-03: "as in 1.4 and 1.5" is wrong for coming back with auto-check. Suggestion: remove these words.
+- ADR 0008: 1.1.0 decides where old versions disagree.
+- The findings of round 5. Suggestion: fix them at the start of S3, except for the blank without an answer, which needs a
+  decision when S3 is planned.
+- CI: the new job has never run, it needs a push.
+
+**Checked / not checked:** `npm run check` passes: 293 unit tests and 260 browser tests, about two minutes. Each recording was
+played again many times with the same result. A fresh clone with an empty cache worked after the implementation (before the
+reviews), and the reviewers built everything again. The ten real packages were played. Not checked: CI on GitHub, other
+browsers, the report view of H5P (it is PHP).
