@@ -14,28 +14,30 @@ import { minorOf, upgrade } from './upgrade.ts';
 
 const results = path.resolve(import.meta.dirname, '../../../out/real');
 
-/** Short enough for a list: "5/10: 5 correct, 5 wrong". Blanks without an answer don't count. */
+const letters = {
+    correct: 'c',
+    wrong: 'w',
+    'try again': 't',
+    solution: 's'
+} as const;
+
+/** One letter for each blank, such as "1/3 cw-". "-" is empty and "?" isn't checked. */
 const outcome = (moment: Moment | Skipped | undefined): string => {
     if (!moment || !('blanks' in moment)) {
         return 'not possible';
     }
     const marks = moment.blanks.map(({ value, mark }) =>
-        value === '' ? 'empty' : (mark ?? 'not checked')
+        value === '' ? '-' : mark ? letters[mark] : '?'
     );
-    const counts = [...new Set(marks)]
-        .sort()
-        .map(
-            (mark) =>
-                `${marks.filter((other) => other === mark).length} ${mark}`
-        );
-    return `${moment.score}/${moment.maxScore}: ${counts.join(', ')}`;
+    return `${moment.score}/${moment.maxScore} ${marks.join('')}`;
 };
 
-const files = findPackages(process.argv[2]);
-if (typeof files === 'string') {
-    console.error(files);
+const { files, problems } = findPackages(process.argv[2]);
+if (problems.length > 0) {
+    console.error(problems.join('\n'));
     process.exitCode = 1;
-} else {
+}
+if (files.length > 0) {
     const harness = await startHarness();
     const browser = await chromium.launch();
     const media = mkdtempSync(path.join(tmpdir(), 'real-'));

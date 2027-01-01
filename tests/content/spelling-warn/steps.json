@@ -34,6 +34,16 @@
                 "Correct 1"
             ]
         },
+        "check",
+        "retry",
+        {
+            "answer": [
+                "Correct 1",
+                "Correct 2",
+                "Correct 3",
+                "Correct 4"
+            ]
+        },
         "check"
     ]
 }

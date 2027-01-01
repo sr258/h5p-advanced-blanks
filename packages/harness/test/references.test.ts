@@ -5,6 +5,7 @@ import {
     readFileSync,
     readdirSync,
     rmSync,
+    utimesSync,
     writeFileSync
 } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -97,9 +98,17 @@ describe('provide', () => {
         expect(readdirSync(cache)).toEqual([]);
     });
 
-    it('ignores what an interrupted run has left', async () => {
-        mkdirSync(path.join(cache, '.work-old/result'), { recursive: true });
-        expect((await provided()).isNew).toBe(true);
+    it('removes what an interrupted run has left, but not the work of others', async () => {
+        for (const name of ['.work-old', '.work-other']) {
+            mkdirSync(path.join(cache, name, 'result'), { recursive: true });
+        }
+        const twoHoursAgo = Date.now() / 1000 - 7200;
+        utimesSync(path.join(cache, '.work-old'), twoHoursAgo, twoHoursAgo);
+        const { folder, isNew } = await provided();
+        expect(isNew).toBe(true);
+        expect(readdirSync(cache).sort()).toEqual(
+            ['.work-other', path.basename(folder)].sort()
+        );
     });
 
     it('accepts that another worktree was faster', async () => {

@@ -47,6 +47,35 @@
         "check",
         {
             "focus": 0
+        },
+        "retry",
+        {
+            "answer": [
+                "wented",
+                "bought",
+                "the"
+            ]
+        },
+        "check",
+        {
+            "focus": 0
+        },
+        {
+            "open": 0
+        },
+        "retry",
+        {
+            "answer": [
+                "go",
+                "x"
+            ]
+        },
+        "check",
+        {
+            "focus": 0
+        },
+        {
+            "open": 0
         }
     ]
 }

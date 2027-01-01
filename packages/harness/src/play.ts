@@ -10,7 +10,7 @@ export interface Blank {
     mark: 'correct' | 'wrong' | 'try again' | 'solution' | null;
     /** The input can't be changed */
     locked: boolean;
-    /** Options of a dropdown, sorted, or their number if they are random */
+    /** Options of a dropdown: sorted if their order is random, and only their number if they are random too */
     options?: string[] | number;
     /** The (i) button that opens the feedback can be seen */
     feedbackButton: boolean;
@@ -134,9 +134,9 @@ function look(
             mark: mark ? marks[mark] : null,
             locked: input?.disabled ?? true,
             ...(input instanceof HTMLSelectElement && {
-                options: [...input.options]
-                    .map((option) => option.textContent ?? '')
-                    .sort()
+                options: [...input.options].map(
+                    (option) => option.textContent ?? ''
+                )
             }),
             feedbackButton: visible(blank.querySelector('.h5p-notification')),
             hintButton:
@@ -216,6 +216,18 @@ export async function preparePage(page: Page): Promise<void> {
             return seed / 2147483647;
         };
     });
+}
+
+/** NDLA's versions have a setting for it, which moved into a group in 1.5. In 1.1 the order is always random. */
+function hasFixedOrder(content: Params): boolean {
+    const behaviour = content['behaviour'] as {
+        randomAnswers?: boolean;
+        selectionSettings?: { randomAnswers?: boolean };
+    };
+    return (
+        (behaviour.selectionSettings?.randomAnswers ??
+            behaviour.randomAnswers) === false
+    );
 }
 
 /** Lets all animations and delays pass. Otherwise the time stands still, so nothing changes by itself. */
@@ -397,11 +409,14 @@ export class Player {
                 });
         });
         const now = await this.#container.evaluate(look);
-        if (this.#randomOptions) {
-            for (const blank of now.blanks) {
-                if (Array.isArray(blank.options)) {
-                    blank.options = blank.options.length;
-                }
+        for (const blank of now.blanks) {
+            if (!Array.isArray(blank.options)) {
+                continue;
+            }
+            if (this.#randomOptions) {
+                blank.options = blank.options.length;
+            } else if (!hasFixedOrder(this.#content)) {
+                blank.options.sort();
             }
         }
         const errors = this.#errors.splice(0);

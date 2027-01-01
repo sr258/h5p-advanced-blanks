@@ -1,4 +1,6 @@
 import { subscribe, unsubscribe } from 'node:diagnostics_channel';
+import { mkdtempSync, readdirSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import path from 'node:path';
 import type { Page } from '@playwright/test';
 import { readFixture } from '../src/fixtures.ts';
@@ -85,6 +87,48 @@ for (const version of versions) {
         }
     });
 }
+
+test('the editor can replace an image', async ({ page }) => {
+    const harness = await startHarness({ versions: ['1.1.0'] });
+    try {
+        const fixture = readFixture('image');
+        const id = await harness.addFixture(fixture, '1.1.0');
+        const form = await openEditor(page, harness, id);
+        // H5P asks for the file with an input that it doesn't add to the page
+        const chooser = page.waitForEvent('filechooser');
+        await form
+            .getByTitle('Change file')
+            .evaluate((link: HTMLElement) => link.click());
+        const uploaded = page.waitForResponse(/action=files/);
+        await (
+            await chooser
+        ).setFiles(path.join(fixture.folder, 'images/file-5885c18261805.jpg'));
+        expect((await uploaded).status()).toBe(200);
+    } finally {
+        await harness.close();
+    }
+});
+
+test("a server that can't start leaves nothing behind", async ({ harness }) => {
+    const folders = () =>
+        readdirSync(tmpdir()).filter((name) => name.startsWith('h5p-harness-'));
+    const own = process.env['TMPDIR'];
+    const empty = mkdtempSync(path.join(tmpdir(), 'start-'));
+    process.env['TMPDIR'] = empty;
+    try {
+        await expect(
+            startHarness({ port: Number(new URL(harness.url).port) })
+        ).rejects.toThrow('EADDRINUSE');
+        expect(folders()).toEqual([]);
+    } finally {
+        if (own === undefined) {
+            delete process.env['TMPDIR'];
+        } else {
+            process.env['TMPDIR'] = own;
+        }
+        rmSync(empty, { recursive: true });
+    }
+});
 
 test('the editor upgrades to the newest version that is installed', async ({
     page,

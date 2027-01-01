@@ -286,6 +286,252 @@
     "open": 1
    },
    "notPossible": true
+  },
+  {
+   "after": "retry",
+   "score": 0,
+   "maxScore": 2,
+   "answerGiven": false,
+   "blanks": [
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [
+    "Check"
+   ],
+   "overallFeedback": null,
+   "scoreBar": null,
+   "dialog": null,
+   "focus": "Check",
+   "savedState": [
+    "",
+    ""
+   ],
+   "answered": []
+  },
+  {
+   "after": {
+    "answer": [
+     "y",
+     "y"
+    ]
+   },
+   "score": 0,
+   "maxScore": 2,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "y",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "y",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [
+    "Check"
+   ],
+   "overallFeedback": null,
+   "scoreBar": null,
+   "dialog": null,
+   "focus": null,
+   "savedState": [
+    "y",
+    "y"
+   ],
+   "answered": []
+  },
+  {
+   "after": "check",
+   "score": 0,
+   "maxScore": 2,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "y",
+     "mark": "wrong",
+     "locked": true,
+     "feedbackButton": true,
+     "hintButton": null
+    },
+    {
+     "value": "y",
+     "mark": "wrong",
+     "locked": true,
+     "feedbackButton": true,
+     "hintButton": null
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [
+    "Show solution",
+    "Retry"
+   ],
+   "overallFeedback": "Feedback",
+   "scoreBar": "You got 0 out of 2 points 0/2",
+   "dialog": null,
+   "focus": "Show solution",
+   "savedState": [
+    "y",
+    "y"
+   ],
+   "answered": [
+    {
+     "result": {
+      "score": {
+       "min": 0,
+       "max": 2,
+       "raw": 0,
+       "scaled": 0
+      },
+      "completion": true,
+      "response": "y[,]y"
+     },
+     "definition": {
+      "extensions": {
+       "https://h5p.org/x-api/case-sensitivity": false,
+       "https://h5p.org/x-api/alternatives": [
+        [
+         "one"
+        ],
+        [
+         "two"
+        ]
+       ]
+      },
+      "name": {
+       "en-US": "Harness"
+      },
+      "description": {
+       "en-US": "<p><p>Fill in the missing words.</p>\n</p><p>these forty characters are still a match __________ these forty-one characters are no match..</p>\n<p>Stop! Wait A single ! and __________.</p>\n"
+      },
+      "type": "http://adlnet.gov/expapi/activities/cmi.interaction",
+      "interactionType": "fill-in",
+      "correctResponsesPattern": [
+       "{case_matters=false}one[,]two"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "after": {
+    "focus": 0
+   },
+   "notPossible": true
+  },
+  {
+   "after": {
+    "open": 0
+   },
+   "score": 0,
+   "maxScore": 2,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "y",
+     "mark": "wrong",
+     "locked": true,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "y",
+     "mark": "wrong",
+     "locked": true,
+     "feedbackButton": true,
+     "hintButton": null
+    }
+   ],
+   "message": "After.",
+   "highlighted": [
+    " A single "
+   ],
+   "buttons": [
+    "Show solution",
+    "Retry"
+   ],
+   "overallFeedback": "Feedback",
+   "scoreBar": "You got 0 out of 2 points 0/2",
+   "dialog": null,
+   "focus": null,
+   "savedState": [
+    "y",
+    "y"
+   ],
+   "answered": []
+  },
+  {
+   "after": {
+    "focus": 1
+   },
+   "notPossible": true
+  },
+  {
+   "after": {
+    "open": 1
+   },
+   "score": 0,
+   "maxScore": 2,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "y",
+     "mark": "wrong",
+     "locked": true,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "y",
+     "mark": "wrong",
+     "locked": true,
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": "Before that.",
+   "highlighted": [
+    "these forty characters are still a match",
+    " A single "
+   ],
+   "buttons": [
+    "Show solution",
+    "Retry"
+   ],
+   "overallFeedback": "Feedback",
+   "scoreBar": "You got 0 out of 2 points 0/2",
+   "dialog": null,
+   "focus": null,
+   "savedState": [
+    "y",
+    "y"
+   ],
+   "answered": []
   }
  ]
 }

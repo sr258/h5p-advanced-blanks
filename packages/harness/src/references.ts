@@ -13,6 +13,7 @@ import {
     readdirSync,
     renameSync,
     rmSync,
+    statSync,
     writeFileSync
 } from 'node:fs';
 import { homedir } from 'node:os';
@@ -127,6 +128,21 @@ async function build(pin: Pin, folder: string): Promise<void> {
     }
 }
 
+/** A run that was killed leaves its work behind. Younger folders may belong to another worktree. */
+function removeLeftovers(cache: string): void {
+    const anHourAgo = Date.now() - 3_600_000;
+    for (const name of readdirSync(cache)) {
+        const folder = path.join(cache, name);
+        if (
+            name.startsWith('.work-') &&
+            (statSync(folder, { throwIfNoEntry: false })?.mtimeMs ?? Infinity) <
+                anHourAgo
+        ) {
+            rmSync(folder, { recursive: true, force: true });
+        }
+    }
+}
+
 /**
  * Makes sure that the result of a pin is in the cache and returns its folder.
  * It only gets its final name when it is complete, so an interrupted run leaves nothing usable behind.
@@ -142,6 +158,7 @@ export async function provide(
         return { folder: target, isNew: false };
     }
     mkdirSync(cache, { recursive: true });
+    removeLeftovers(cache);
     const work = mkdtempSync(path.join(cache, '.work-'));
     try {
         const source = path.join(work, 'source');

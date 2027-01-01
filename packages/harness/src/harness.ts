@@ -20,6 +20,13 @@ if (values.only !== undefined && !only) {
     const harness = await startHarness({
         port: Number(values.port),
         ...(only && { versions: [only] })
+    }).catch((error: NodeJS.ErrnoException) => {
+        console.error(
+            error.code === 'EADDRINUSE'
+                ? `Port ${values.port} is in use. Choose another one with --port.`
+                : error
+        );
+        process.exit(1);
     });
     console.log(`${only ?? 'All versions'}: ${harness.url}`);
     for (const signal of ['SIGINT', 'SIGTERM'] as const) {

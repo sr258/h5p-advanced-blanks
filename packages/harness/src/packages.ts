@@ -32,21 +32,57 @@ const json = (bytes: Uint8Array | undefined) =>
 const manifest = (file: string): Manifest =>
     json(open(file, (name) => name === 'h5p.json')['h5p.json']);
 
-/** The packages with Advanced Blanks in a folder, or what is wrong with it. */
-export function findPackages(folder: string | undefined): string[] | string {
-    if (!folder) {
-        return 'Name the folder with the packages: npm run test:real -- <folder>';
+const versionOf = ({ preloadedDependencies }: Manifest) => {
+    const library = preloadedDependencies.find(
+        ({ machineName }) => machineName === 'H5P.AdvancedBlanks'
+    );
+    return library && `${library.majorVersion}.${library.minorVersion}`;
+};
+
+/** NDLA's versions store answers in another way, and the older ones can't play that */
+const supported = ['1.0', '1.1', '1.2'];
+
+/** The packages with Advanced Blanks in a folder, and what can't be used and why. */
+export function findPackages(folder: string | undefined): {
+    files: string[];
+    problems: string[];
+} {
+    if (!folder || !existsSync(folder)) {
+        const problem = folder
+            ? `There is no folder ${folder}`
+            : 'Name the folder with the packages: npm run test:real -- <folder>';
+        return { files: [], problems: [problem] };
     }
-    if (!existsSync(folder)) {
-        return `There is no folder ${folder}`;
+    const files: string[] = [];
+    const problems: string[] = [];
+    for (const name of readdirSync(folder).sort()) {
+        if (!name.endsWith('.h5p')) {
+            continue;
+        }
+        const file = path.join(folder, name);
+        try {
+            const found = manifest(file);
+            const version = versionOf(found) ?? 'unknown';
+            if (found.mainLibrary !== 'H5P.AdvancedBlanks') {
+                continue;
+            }
+            if (supported.includes(version)) {
+                files.push(file);
+            } else {
+                problems.push(
+                    `${name}: version ${version} isn't supported, only ${supported.join(', ')}`
+                );
+            }
+        } catch (error) {
+            problems.push(
+                `${name}: can't be read (${(error as Error).message})`
+            );
+        }
     }
-    const files = readdirSync(folder)
-        .filter((name) => name.endsWith('.h5p'))
-        .map((name) => path.join(folder, name))
-        .filter((file) => manifest(file).mainLibrary === 'H5P.AdvancedBlanks');
-    return files.length > 0
-        ? files
-        : `${folder} has no packages with Advanced Blanks`;
+    if (files.length === 0) {
+        problems.push(`${folder} has no packages that can be played`);
+    }
+    return { files, problems };
 }
 
 /** Returns the content with its version, such as "1.0", and puts images and the like into a folder. */
@@ -54,10 +90,8 @@ export function readPackage(
     file: string,
     target: string
 ): { format: string; params: Params } {
-    const library = manifest(file).preloadedDependencies.find(
-        ({ machineName }) => machineName === 'H5P.AdvancedBlanks'
-    );
-    if (!library) {
+    const format = versionOf(manifest(file));
+    if (!format) {
         throw new Error(`${file} doesn't say which version it needs`);
     }
     const { 'content/content.json': content, ...media } = open(
@@ -75,7 +109,7 @@ export function readPackage(
         writeFileSync(destination, bytes);
     }
     return {
-        format: `${library.majorVersion}.${library.minorVersion}`,
+        format,
         params: json(content)
     };
 }

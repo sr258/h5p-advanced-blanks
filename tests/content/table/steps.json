@@ -24,6 +24,16 @@
                 "saw"
             ]
         },
+        "check",
+        "retry",
+        {
+            "answer": [
+                "went",
+                "buy",
+                "saw",
+                "was"
+            ]
+        },
         "check"
     ]
 }

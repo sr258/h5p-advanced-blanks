@@ -40,6 +40,16 @@
             ]
         },
         "check",
-        "reload"
+        "reload",
+        {
+            "answer": [
+                "Correct 1",
+                "Correct 2",
+                "x",
+                "nothing"
+            ]
+        },
+        "check",
+        "solution"
     ]
 }

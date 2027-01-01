@@ -21,6 +21,14 @@
             ]
         },
         "check",
-        "reload"
+        "reload",
+        "retry",
+        {
+            "answer": [
+                "<img src=x>",
+                "x < y"
+            ]
+        },
+        "check"
     ]
 }

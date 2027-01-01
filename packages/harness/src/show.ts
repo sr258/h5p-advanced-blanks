@@ -24,7 +24,12 @@ function describe(moment: Moment): string {
         moment.message !== null && `message: ${moment.message.trim()}`,
         moment.highlighted.length > 0 &&
             `highlighted: ${moment.highlighted.join(', ')}`,
-        `buttons: ${moment.buttons.join(', ')}`
+        `buttons: ${moment.buttons.join(', ')}`,
+        moment.overallFeedback !== null &&
+            `overall feedback: ${moment.overallFeedback}`,
+        moment.dialog !== null && `dialog: ${moment.dialog}`,
+        moment.notPossible && 'PARTLY NOT POSSIBLE',
+        moment.errors && `ERROR IN THE BROWSER: ${moment.errors.join(', ')}`
     ]
         .filter(Boolean)
         .join(' | ');

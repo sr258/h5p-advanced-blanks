@@ -28,6 +28,7 @@ import {
     type IUser
 } from '@lumieducation/h5p-server';
 import express, { type Request } from 'express';
+import fileUpload from 'express-fileupload';
 import {
     fixtureNames,
     playableIn,
@@ -136,10 +137,21 @@ ${
 export async function startHarness(
     options: { versions?: Version[]; port?: number } = {}
 ): Promise<Harness> {
-    const versions = options.versions ?? allVersions;
     await provideAll();
-
     const data = mkdtempSync(path.join(tmpdir(), 'h5p-harness-'));
+    try {
+        return await start(data, options.versions ?? allVersions, options.port);
+    } catch (error) {
+        rmSync(data, { recursive: true, force: true });
+        throw error;
+    }
+}
+
+async function start(
+    data: string,
+    versions: Version[],
+    port = 0
+): Promise<Harness> {
     const folder = (name: string) => {
         mkdirSync(path.join(data, name));
         return path.join(data, name);
@@ -229,6 +241,7 @@ export async function startHarness(
     const app = express();
     app.use(express.json({ limit: '50mb' }));
     app.use(express.urlencoded({ extended: true }));
+    app.use(fileUpload());
     app.use((request, _response, next) => {
         (request as Request & { user: IUser }).user = user;
         next();
@@ -318,7 +331,7 @@ export async function startHarness(
         response.send(overview(versions));
     });
 
-    const server = app.listen(options.port ?? 0, '127.0.0.1');
+    const server = app.listen(port, '127.0.0.1');
     await new Promise<void>((resolve, reject) => {
         server.once('listening', resolve);
         server.once('error', reject);

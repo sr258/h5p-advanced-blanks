@@ -17,6 +17,14 @@
                 "y"
             ]
         },
+        "check",
+        "retry",
+        {
+            "answer": [
+                "x",
+                "y"
+            ]
+        },
         "check"
     ]
 }

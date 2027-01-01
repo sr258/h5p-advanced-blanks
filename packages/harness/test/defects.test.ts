@@ -254,7 +254,19 @@ describe('defects of NDLA only', () => {
         );
     });
 
-    it('20: 1.5.1 keeps only the first of several correct answers', () => {
+    it.each(ndla)(
+        '20: only the first answer marked as correct counts (%s)',
+        (version) => {
+            const { after } = played('ndla-1.4-select', version);
+            // "zoomed" and "went" are both marked as correct
+            expect(after('check').blanks[0]).toMatchObject({
+                value: 'went',
+                mark: 'wrong'
+            });
+        }
+    );
+
+    it('20: 1.5.1 also loses answers separated by a slash', () => {
         const check = (version: string) =>
             marks(played('several-answers', version).after('check'));
         expect(check('1.4.0')[0]).toBe('correct');
@@ -267,10 +279,8 @@ describe('defects of NDLA only', () => {
             const { moments } = played('autocheck-words', version);
             // Two blanks, but a space in the answer counts as leaving the blank
             expect(moments[1]?.answered).toHaveLength(3);
-            expect(moments[3]?.blanks[0]).toMatchObject({
-                value: 'couldwe',
-                mark: 'wrong'
-            });
+            // What is left of "we could" depends on the typing speed
+            expect(moments[3]?.blanks[0]?.mark).toBe('wrong');
         }
     );
 });

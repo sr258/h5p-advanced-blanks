@@ -30,7 +30,8 @@ const params = {
 function pack(
     name: string,
     mainLibrary: string,
-    files: Record<string, string> = {}
+    files: Record<string, string> = {},
+    minorVersion = '0'
 ): string {
     const file = path.join(folder, name);
     const contents = {
@@ -40,7 +41,7 @@ function pack(
                 {
                     machineName: mainLibrary,
                     majorVersion: '1',
-                    minorVersion: '0'
+                    minorVersion
                 }
             ]
         }),
@@ -71,16 +72,28 @@ describe('findPackages', () => {
         const file = pack('a.h5p', 'H5P.AdvancedBlanks');
         pack('b.h5p', 'H5P.Blanks');
         writeFileSync(path.join(folder, 'c.txt'), '');
-        expect(findPackages(folder)).toEqual([file]);
+        expect(findPackages(folder)).toEqual({ files: [file], problems: [] });
+    });
+
+    it('goes on if one package is broken or too new, and names it', () => {
+        const file = pack('a.h5p', 'H5P.AdvancedBlanks');
+        writeFileSync(path.join(folder, 'broken.h5p'), 'x');
+        pack('new.h5p', 'H5P.AdvancedBlanks', {}, '4');
+        const { files, problems } = findPackages(folder);
+        expect(files).toEqual([file]);
+        expect(problems).toEqual([
+            expect.stringMatching(/^broken\.h5p: can't be read/),
+            expect.stringMatching(/^new\.h5p: version 1\.4 isn't supported/)
+        ]);
     });
 
     it('says what is wrong with the folder', () => {
-        expect(findPackages(undefined)).toMatch(
-            /npm run test:real -- <folder>/
-        );
-        expect(findPackages(path.join(folder, 'none'))).toMatch(/no folder/);
+        const problem = (name: string | undefined) =>
+            findPackages(name).problems.join();
+        expect(problem(undefined)).toMatch(/npm run test:real -- <folder>/);
+        expect(problem(path.join(folder, 'none'))).toMatch(/no folder/);
         mkdirSync(path.join(folder, 'empty'));
-        expect(findPackages(path.join(folder, 'empty'))).toMatch(/no packages/);
+        expect(problem(path.join(folder, 'empty'))).toMatch(/no packages/);
     });
 });
 

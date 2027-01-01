@@ -101,4 +101,24 @@ blank.
 - New commands that the plan didn't name: `npm run harness:show` for the skill, and `npm run record`.
 - Fixtures were recorded again several times while the harness was being built. They are final since the first commit.
 
+- New dev dependency `express-fileupload` with its types, which Lumi needs to receive files from the editor.
+
 **Parked:** nothing
+
+## Review
+
+| Round | Finding | Answer: fixed, rejected (evidence), open |
+| --- | --- | --- |
+| 1 | Locked exercise with an empty blank: the solution can never be seen (REQ-CHK-03 with REQ-SOL-02) | open, a requirement |
+| 1 | 1.4, too, counts only the first answer marked as correct (defect 20) | fixed |
+| 1 | The fixed order of a dropdown isn't recorded | fixed |
+| 1 | Steps after "Check" do nothing in 1.4 and 1.5, so feedback and highlights are missing there | fixed, 13 fixtures have more steps; what was recorded before is unchanged |
+| 1 | Images can't be uploaded in the editor | fixed |
+| 1 | Differences of 1.4 and 1.5 are missing in "Intended differences" | fixed |
+| 1 | `test:real` gives meaningless results for packages from 1.4 and 1.5 | fixed, it names and skips them |
+| 1 | One broken package stops `test:real` | fixed |
+| 1 | Question: `test:real` only compares how many blanks are wrong, not which | fixed |
+| 1 | `harness:show` hides browser errors and impossible steps (both reviewers) | fixed |
+| 1 | A killed setup leaves large folders in the cache (both) | fixed |
+| 1 | A server that can't start leaves its data, and the message is unclear (both) | fixed |
+| 1 | Question: the mixed up words of defect 21 depend on the typing speed | kept: the harness always types at the same speed, and the test only needs a wrong result |

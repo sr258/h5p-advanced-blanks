@@ -197,7 +197,7 @@ Confirmed in S2. Each has a test in `packages/harness/test/defects.test.ts`; 1 a
 | 17 | Escape causes an error | 1.4, 1.5 | `hints` |
 | 18 | Dropdowns aren't locked after "Check", other blanks are | 1.4, 1.5 | `feedback-select` |
 | 19 | Answers in dropdowns are lost when the learner comes back | 1.4 | `select-alternatives-autocheck` |
-| 20 | Only the first of several correct answers counts after the upgrade | 1.5 | `several-answers` |
+| 20 | Only the first answer marked as correct counts. 1.5 also loses those separated by a slash | 1.4, 1.5 | `ndla-1.4-select`, `several-answers` |
 | 21 | With auto-check, typing a space already checks, sends "answered", and can mix up the words | 1.4, 1.5 | `autocheck-words` |
 | 22 | A passage stays highlighted when other feedback opens | all | `highlights` |
 

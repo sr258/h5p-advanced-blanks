@@ -12,7 +12,8 @@ Commands are in [AGENTS.md](../../AGENTS.md). Decisions: [ADR 0007](../decisions
 | Accessibility | Every state of a blank | axe, plus manual checks |
 
 Test titles start with the requirement id. `npm run check:requirements` runs the unit tests and lists the Playwright
-tests to get their titles, so ids from `it.each` count and tests marked as skipped don't. Tests of the old versions name
+tests to get their titles, so ids from `it.each` count and tests marked as skipped don't. A `test.skip(condition)` inside a
+Playwright test isn't noticed. Tests of the old versions name
 no ids, because they don't test our code.
 
 So far only the old versions are played. The new player gets its own tests with the same fixtures in S6.
@@ -61,7 +62,8 @@ score, value and mark of each blank, options, feedback, highlights, buttons, sav
 "answered". A step that wasn't possible has `notPossible`. The page's clock only moves when the test says so, and
 "random" numbers are always the same, so that two runs give the same result.
 
-- **Adding a fixture:** write both files, run `npm run record`, and read the new recordings.
+- **Adding a fixture:** write both files, run `npm run record -- -g <fixture>`, and read the new recordings. NDLA's versions
+  lock blanks after "Check", so let the steps end with a round after "retry".
 - **Recording never overwrites a file.** If a recording is wrong because the harness was wrong, delete the file, record
   again, and say so in the commit.
 - **When versions disagree,** 1.1.0 decides. See ADR 0008.
@@ -82,12 +84,16 @@ Where our version won't do what the recordings say. Add a line with the requirem
 | 1.4, 1.5: empty blanks are marked as wrong | They stay unmarked | REQ-CHK-01 |
 | 1.4, 1.5: dropdowns can be changed although the other blanks are locked | All are locked | REQ-CHK-03 |
 | 1.4, 1.5: coming back unlocks the blanks | They stay locked | REQ-CHK-03 |
-| 1.5: only the first correct answer counts | All do | REQ-ANS-03 |
+| 1.4, 1.5: only the first answer marked as correct counts, so such content scores higher with us | All do | REQ-ANS-03 |
+| 1.4, 1.5: the solution appears next to the learner's wrong answer | It replaces the answer, as in 1.1 | REQ-SOL-01 |
+| 1.4, 1.5: hints can still be used at solved blanks and with the solution | They can't, as in 1.1 | REQ-FBK-03 |
+| 1.1: with auto-check, "answered" is sent after each blank; later versions send it when all blanks are filled | To decide in S4 | REQ-SCO-02 |
+| 1.1: the description in xAPI contains the `!!` of highlights | To decide in S4 | REQ-SCO-02 |
 
 ## Real packages
 
 `npm run test:real -- <folder>` plays `.h5p` files with Advanced Blanks in the version they came with and in all others,
-and lists the differences. Use it with the private repository `h5p-content-fixtures`. The details go to `out/real`, which
+and lists the differences. It knows the formats 1.0 to 1.2 and names other packages. Use it with the private repository `h5p-content-fixtures`. The details go to `out/real`, which
 Git ignores. Nothing of the packages may be committed.
 
 Result with its ten packages, all from 1.0.1 (2027-01-01): the same answers give the same points in all

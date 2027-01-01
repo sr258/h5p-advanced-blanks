@@ -9,6 +9,14 @@
                 "x"
             ]
         },
+        "check",
+        "retry",
+        {
+            "answer": [
+                "one",
+                "x"
+            ]
+        },
         "check"
     ]
 }

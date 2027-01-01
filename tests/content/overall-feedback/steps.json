@@ -23,6 +23,30 @@
                 "three"
             ]
         },
+        "check",
+        "retry",
+        {
+            "answer": [
+                "one"
+            ]
+        },
+        "check",
+        "retry",
+        {
+            "answer": [
+                "one",
+                "two"
+            ]
+        },
+        "check",
+        "retry",
+        {
+            "answer": [
+                "one",
+                "two",
+                "three"
+            ]
+        },
         "check"
     ]
 }
