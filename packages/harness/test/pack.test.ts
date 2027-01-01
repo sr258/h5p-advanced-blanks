@@ -1,0 +1,271 @@
+import {
+    mkdirSync,
+    mkdtempSync,
+    readFileSync,
+    rmSync,
+    writeFileSync
+} from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { unzipSync } from 'fflate';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { checkLibraries, packLibraries } from '../src/libraries.ts';
+
+let root: string;
+let player: string;
+let editor: string;
+
+const semantics = [
+    { name: 'task', type: 'text', label: 'Task', default: 'Fill in' },
+    {
+        name: 'behaviour',
+        type: 'group',
+        label: 'Behaviour',
+        fields: [
+            {
+                name: 'mode',
+                type: 'select',
+                label: 'Mode',
+                options: [{ value: 'a', label: 'A' }]
+            }
+        ]
+    },
+    {
+        name: 'snippets',
+        type: 'list',
+        label: 'Snippets',
+        entity: 'snippet',
+        field: { name: 'snippet', type: 'text', label: 'Snippet' }
+    }
+];
+const translation = () => [
+    { label: 'Aufgabe', default: 'Ausfüllen' },
+    {
+        label: 'Verhalten',
+        fields: [{ label: 'Modus', options: [{ label: 'A' }] }]
+    },
+    { label: 'Bausteine', entity: 'Baustein', field: { label: 'Baustein' } }
+];
+
+function write(file: string, content: unknown): void {
+    mkdirSync(path.dirname(file), { recursive: true });
+    writeFileSync(
+        file,
+        typeof content === 'string' ? content : JSON.stringify(content)
+    );
+}
+
+const library = (name: string, extra: object) => ({
+    title: name,
+    machineName: name,
+    majorVersion: 2,
+    minorVersion: 20,
+    patchVersion: 0,
+    runnable: 0,
+    ...extra
+});
+
+const playerJson = (extra: object = {}) =>
+    library('H5P.Demo', {
+        runnable: 1,
+        preloadedJs: [{ path: 'dist/player.js' }],
+        editorDependencies: [
+            { machineName: 'H5PEditor.Demo', majorVersion: 2, minorVersion: 20 }
+        ],
+        ...extra
+    });
+
+const errors = () => checkLibraries([player, editor]).join('\n');
+
+beforeEach(() => {
+    root = mkdtempSync(path.join(tmpdir(), 'pack-'));
+    player = path.join(root, 'player');
+    editor = path.join(root, 'editor');
+    write(path.join(player, 'library.json'), playerJson());
+    write(path.join(player, 'semantics.json'), semantics);
+    write(path.join(player, 'language/de.json'), { semantics: translation() });
+    write(path.join(player, 'dist/player.js'), '');
+    write(path.join(player, 'src/index.ts'), '');
+    write(
+        path.join(editor, 'library.json'),
+        library('H5PEditor.Demo', { preloadedJs: [{ path: 'dist/editor.js' }] })
+    );
+    write(path.join(editor, 'language/en.json'), {
+        libraryStrings: { add: 'Add' }
+    });
+    write(path.join(editor, 'language/de.json'), {
+        libraryStrings: { add: 'Neu' }
+    });
+    write(path.join(editor, 'dist/editor.js'), '');
+});
+
+afterEach(() => rmSync(root, { recursive: true, force: true }));
+
+describe('checkLibraries', () => {
+    it('accepts valid libraries', () => {
+        expect(errors()).toBe('');
+    });
+
+    it.each([
+        ['broken JSON', '{', 'player/library.json: is not valid JSON'],
+        ['a missing field', playerJson({ title: undefined }), '"title"'],
+        [
+            'a version as text',
+            playerJson({ minorVersion: '20' }),
+            '"minorVersion"'
+        ],
+        [
+            'a bad machine name',
+            playerJson({ machineName: 'H5P Demo' }),
+            '"machineName"'
+        ],
+        [
+            'a missing file',
+            playerJson({ preloadedCss: [{ path: 'dist/x.css' }] }),
+            'dist/x.css'
+        ],
+        [
+            'a file outside of the library',
+            playerJson({ preloadedJs: [{ path: '../editor/dist/editor.js' }] }),
+            'outside'
+        ],
+        [
+            'another version of a packed library',
+            playerJson({
+                editorDependencies: [
+                    {
+                        machineName: 'H5PEditor.Demo',
+                        majorVersion: 2,
+                        minorVersion: 19
+                    }
+                ]
+            }),
+            'H5PEditor.Demo 2.19'
+        ]
+    ])('reports library.json with %s', (_case, content, message) => {
+        write(path.join(player, 'library.json'), content);
+        expect(errors()).toContain(message);
+    });
+
+    it('requires semantics.json for runnable libraries', () => {
+        rmSync(path.join(player, 'semantics.json'));
+        expect(errors()).toContain('player/semantics.json: missing');
+    });
+
+    it.each([
+        ['no list', {}, 'must be a list'],
+        ['a field without name', [{ type: 'text' }], '"name"'],
+        [
+            'an unknown type',
+            [{ name: 'a', type: 'string' }],
+            'unknown type "string"'
+        ],
+        [
+            'a name used twice',
+            [
+                { name: 'a', type: 'text' },
+                { name: 'a', type: 'text' }
+            ],
+            'used twice'
+        ],
+        ['a group without fields', [{ name: 'a', type: 'group' }], '"fields"'],
+        ['a list without field', [{ name: 'a', type: 'list' }], '"field"'],
+        [
+            'a select without options',
+            [{ name: 'a', type: 'select' }],
+            '"options"'
+        ],
+        [
+            'a broken nested field',
+            [{ name: 'a', type: 'list', field: { name: 'b' } }],
+            'unknown type'
+        ]
+    ])('reports semantics.json with %s', (_case, content, message) => {
+        write(path.join(player, 'semantics.json'), content);
+        write(path.join(player, 'language/de.json'), { semantics: [] });
+        expect(errors()).toContain(message);
+    });
+
+    it.each([
+        ['a missing entry', (t: ReturnType<typeof translation>) => t.slice(1)],
+        [
+            'a missing label',
+            (t: ReturnType<typeof translation>) => [{}, t[1], t[2]]
+        ],
+        [
+            'a missing nested field',
+            (t: ReturnType<typeof translation>) => [
+                t[0],
+                { label: 'x', fields: [] },
+                t[2]
+            ]
+        ],
+        [
+            'a missing option',
+            (t: ReturnType<typeof translation>) => [
+                t[0],
+                { label: 'x', fields: [{ label: 'y', options: [] }] },
+                t[2]
+            ]
+        ],
+        [
+            'no list field',
+            (t: ReturnType<typeof translation>) => [
+                t[0],
+                t[1],
+                { label: 'x', entity: 'y' }
+            ]
+        ],
+        [
+            'a key that is not translatable',
+            (t: ReturnType<typeof translation>) => [
+                { label: 'x', name: 'task' },
+                t[1],
+                t[2]
+            ]
+        ]
+    ])('reports a language file with %s', (_case, change) => {
+        write(path.join(player, 'language/de.json'), {
+            semantics: change(translation())
+        });
+        expect(errors()).toContain('player/language/de.json');
+    });
+
+    it('reports only the broken file if semantics.json can not be read', () => {
+        write(path.join(player, 'semantics.json'), '[');
+        expect(errors()).toBe('player/semantics.json: is not valid JSON');
+    });
+
+    it('reports editor texts that differ from the English ones', () => {
+        write(path.join(editor, 'language/de.json'), {
+            libraryStrings: { remove: 'Weg' }
+        });
+        expect(errors()).toContain('editor/language/de.json');
+    });
+});
+
+describe('packLibraries', () => {
+    it('packs each library into a folder named after its version, without sources', () => {
+        const file = path.join(root, 'out/demo.h5p');
+        packLibraries([player, editor], file);
+        expect(Object.keys(unzipSync(readFileSync(file))).sort()).toEqual([
+            'H5P.Demo-2.20/dist/player.js',
+            'H5P.Demo-2.20/language/de.json',
+            'H5P.Demo-2.20/library.json',
+            'H5P.Demo-2.20/semantics.json',
+            'H5PEditor.Demo-2.20/dist/editor.js',
+            'H5PEditor.Demo-2.20/language/de.json',
+            'H5PEditor.Demo-2.20/language/en.json',
+            'H5PEditor.Demo-2.20/library.json'
+        ]);
+    });
+
+    it('writes nothing if a check fails', () => {
+        rmSync(path.join(player, 'dist/player.js'));
+        const file = path.join(root, 'out/demo.h5p');
+        expect(() => packLibraries([player, editor], file)).toThrow(
+            'dist/player.js'
+        );
+        expect(() => readFileSync(file)).toThrow();
+    });
+});
