@@ -1,0 +1,10 @@
+{
+    "name": "@advanced-blanks/editor",
+    "version": "2.20.0",
+    "private": true,
+    "license": "MIT",
+    "type": "module",
+    "scripts": {
+        "build": "vite build"
+    }
+}

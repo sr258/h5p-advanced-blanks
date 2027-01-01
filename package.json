@@ -1,25 +1,51 @@
 {
-  "name": "h5p-advanced-blanks",
-  "version": "1.1.0",
-  "description": "Fill the blanks exercise with individual feedback",
-  "private": true,
-  "scripts": {
-    "lint:docs": "node scripts/check-docs.mjs",
-    "prepare": "husky"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/sr258/h5p-advanced-blanks.git"
-  },
-  "keywords": [
-    "h5p",
-    "library"
-  ],
-  "author": "Joubel",
-  "license": "MIT",
-  "devDependencies": {
-    "@commitlint/config-conventional": "21.3.0",
-    "commitlint": "21.3.0",
-    "husky": "9.1.7"
-  }
+    "name": "h5p-advanced-blanks",
+    "version": "1.1.0",
+    "description": "Fill the blanks exercise with individual feedback",
+    "private": true,
+    "scripts": {
+        "build": "npm run build --workspaces --if-present",
+        "typecheck": "concurrently -g \"tsc -p tsconfig.json\" \"tsc -p packages/core\" \"tsc -p packages/player\" \"tsc -p packages/editor\" \"tsc -p packages/harness\"",
+        "lint": "eslint . --max-warnings 0",
+        "format": "prettier --write .",
+        "format:check": "prettier --check .",
+        "test": "vitest run",
+        "lint:docs": "node scripts/check-docs.mjs",
+        "check": "concurrently -g \"npm:lint\" \"npm:format:check\" \"npm:typecheck\" \"npm:test\" \"npm:lint:docs\" \"npm:pack\" \"npm audit --audit-level=high\"",
+        "prepare": "husky",
+        "pack": "npm run build && node packages/harness/src/pack.ts"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/sr258/h5p-advanced-blanks.git"
+    },
+    "keywords": [
+        "h5p",
+        "library"
+    ],
+    "author": "Joubel",
+    "license": "MIT",
+    "devDependencies": {
+        "@commitlint/config-conventional": "21.3.0",
+        "@eslint/js": "^10.0.1",
+        "@types/node": "^26.6.12",
+        "commitlint": "21.3.0",
+        "concurrently": "^10.1.0",
+        "eslint": "^10.17.0",
+        "eslint-config-prettier": "^10.3.0",
+        "fflate": "^0.8.4",
+        "globals": "^17.15.1",
+        "husky": "9.1.7",
+        "prettier": "^3.10.3",
+        "typescript": "~6.0.3",
+        "typescript-eslint": "^8.79.0",
+        "vite": "^8.4.6",
+        "vitest": "^5.1.2"
+    },
+    "workspaces": [
+        "packages/*"
+    ],
+    "engines": {
+        "node": ">=26"
+    }
 }

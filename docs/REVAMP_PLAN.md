@@ -65,7 +65,8 @@ The split is a proposal; each planning phase can change it.
 
 Record what the existing versions do before anything is replaced.
 
-- ⬜ P0.1 `packages/harness`: Lumi server with H5P core and editor at pinned commits
+- ⬜ P0.1 `packages/harness`: Lumi server with H5P core and editor at pinned commits; Playwright, and the e2e
+      step in CI
 - ⬜ P0.2 Build and install the references: 1.1.0, h5p 1.2.7, NDLA 1.4.0, NDLA 1.5.1
       (1.1.0 from its tag needs `npm install`, because its lock file is broken)
 - ⬜ P0.3 Fixtures: the 17 cases in `tests/content`, plus new ones for highlights, feedback, snippets,
@@ -79,9 +80,9 @@ Record what the existing versions do before anything is replaced.
 
 ## P1 Toolchain
 
-- ⬜ P1.1 npm workspaces, `.nvmrc`, strict TypeScript, Vite, Vitest, Playwright, ESLint, Prettier
+- 👀 P1.1 npm workspaces, `.nvmrc`, strict TypeScript, Vite, Vitest, ESLint, Prettier
 - ⬜ P1.2 Script that packs `.h5p` files and checks `library.json`, `semantics.json` and languages
-- ⬜ P1.3 CI: lint, types, unit, e2e, pack, docs check, `npm audit`
+- ⬜ P1.3 CI: lint, types, unit, pack, docs check, `npm audit` (e2e comes with P0.1)
 - ⬜ P1.4 Extend the Husky hooks: lint and format before a commit, tests before a push
 - ⬜ P1.5 `scripts/worktree-setup.sh` and a session-start hook, as in h5p-nodejs-library
 - ⬜ P1.6 Grouped dependency updates; secret scanning (👀 needs a repository setting)
