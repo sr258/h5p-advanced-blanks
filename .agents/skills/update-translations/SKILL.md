@@ -1,9 +1,11 @@
 ---
 name: update-translations
-description: Sync the files in language/ with semantics.json, add a language, or merge translations from pull requests and forks.
+description: Sync the files in packages/player/language/ with its semantics.json, add a language, or merge translations from pull requests and forks.
 ---
 
 # Update translations
+
+The files are in `packages/player/language/`; those of 1.1, to merge from, are in `legacy/language/`.
 
 Language files repeat the structure of `semantics.json` and contain only translatable texts (`label`,
 `description`, `placeholder`, `default` of texts, `entity`, labels of options, `important`).

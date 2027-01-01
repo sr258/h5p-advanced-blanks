@@ -87,7 +87,7 @@ Record what the existing versions do before anything is replaced.
 - ⬜ P1.6 Grouped dependency updates; secret scanning (👀 needs a repository setting)
 - ⬜ P1.7 Check that every requirement id is named by at least one test
 - ⬜ P1.8 Size limit for the player bundle
-- ⬜ P1.9 Remove Ractive, old webpack/babel/tslint files and `.travis.yml` (once P3 replaces them)
+- ⬜ P1.9 Delete `legacy/` and `.travis.yml` (once P3 replaces the old code)
 
 **Gate:** `npm ci` is clean; `npm audit` shows nothing high or critical; CI is green.
 

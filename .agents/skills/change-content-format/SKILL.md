@@ -12,9 +12,9 @@ Authors have content made with five older versions. A mistake here destroys thei
 2. Change together, in one change:
    - `content-format.md`
    - the types and the normaliser in `packages/core`
-   - `semantics.json`
-   - `upgrades.js` and the minor version in `library.json`, if stored data has to change
-   - all files in `language/` (same structure as the semantics)
+   - `packages/player/semantics.json`
+   - `upgrades.js` and the minor version in `library.json`, both in `packages/player`, if stored data has to change
+   - all files in `packages/player/language/` (same structure as the semantics)
    - the editor widget, if authors can set the field
 3. Remember: an upgrade step runs only if its minor version is higher than the minor version of the old
    content. Never move content to a version with a lower minor number.

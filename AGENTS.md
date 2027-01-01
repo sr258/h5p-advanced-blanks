@@ -7,8 +7,8 @@ Instructions for all coding agents. `CLAUDE.md` only imports this file; make cha
 `H5P.AdvancedBlanks`: an H5P content type for fill-in-the-blanks exercises with feedback for each wrong
 answer, mostly used for language learning. It is being rewritten.
 
-**Current state:** `src/`, `semantics.json`, `library.json` and the webpack setup are the old 1.1 code.
-They are the reference for behaviour. Don't improve them; build the new code in `packages/`.
+**Current state:** `legacy/` is the old 1.1 code with its own dependencies. It is the reference for behaviour.
+Don't improve it; build the new code in `packages/`.
 
 ## Where to look
 
