@@ -1,6 +1,6 @@
 # S1: Toolchain
 
-Phase: review
+Phase: sign-off
 Branch: `session/s1-toolchain`, base: `bbf69ee`
 
 ## Plan
@@ -117,14 +117,30 @@ the files. **Not checked:** CI and Renovate running on GitHub, installing the pa
 | 3 | Pull requests from forks get no CI | fixed |
 | 4 | An empty `description` that a translation leaves out is reported (behaviour; code: no findings) | fixed |
 | 4 | Noted, not counted: a hidden file in `language/` fails the pack | fixed |
+| 5 | No findings from either reviewer | clean |
 
 ## Sign-off
 
-**How to check:**
+**How to check:** in the worktree, about ten minutes.
+
+1. `scripts/worktree-setup.sh && npm run check`: ends without an error.
+2. `unzip -l out/H5P.AdvancedBlanks.h5p`: one folder each for the player and the editor, both 2.20.
+3. `echo 'const unused = 1;' > packages/core/src/bad.ts && git add packages/core/src/bad.ts && git commit -m 'test: probe'`:
+   the commit is refused. Then `git rm -f packages/core/src/bad.ts`.
+4. `cd legacy && npm ci && npm run build:prod`: the old version still builds.
 
 **Open:**
 
-**Checked / not checked:**
+- CI (P1.3) has not run: it needs a push.
+- Secret scanning (P1.6): a repository setting.
+- Renovate: enable the app. It reads `renovate.json` only from the default branch, now `master`.
+- For P3: the pack check rejects the numeric `highlight` values of 1.1. For P5: `legacy/language/af.json` has one
+  entry too many.
+- Noted, not counted by the reviewer: if the editor's `en.json` is not an object, its translations aren't
+  compared.
+
+**Checked / not checked:** see Implementation. Five review rounds with these findings (code + behaviour): 6 + 6, 2 + 2, 2 + 2, 0 + 1 and 0 + 0.
+Some were reported by both.
 
 **Result:**
 
@@ -132,3 +148,8 @@ the files. **Not checked:** CI and Renovate running on GitHub, installing the pa
 
 - The skill assumes requirement ids. A tooling session has none, so "refine the requirements" and "the
   requirement id in the title" don't fit.
+- The user may edit files in the worktree while the session runs. The skill should say to commit files by name.
+  I used `git add -A` until a reviewer noticed an edit; nothing of it was committed.
+- Reviewers make copies in `/tmp`, which is small here; it filled up in round 3. `reviewer.md` should say so.
+- All five rounds were needed. Rounds 1 to 3 found real gaps in the checks that I had written without tests
+  for bad input.
