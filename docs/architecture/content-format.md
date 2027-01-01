@@ -58,6 +58,18 @@ Status: draft. Decision: [ADR 0002](../decisions/0002-content-format.md). Based 
 
 ## Open
 
-- Highlights further than 3 away need more select options (requirements, Q6).
+To decide in S3, with the `change-content-format` skill:
+
+- Highlights at any distance (REQ-HLT-02): `highlight` is a select with the values -3 to 3, and servers check
+  selects against their options.
+- Highlights of any length (REQ-HLT-02): `!!` is also normal punctuation. 1.1 takes it as a mark only around 1 to 40
+  characters, so "Stop!! … Go!!" in old content must not become a highlight.
+- A highlight for the hint (REQ-HLT-01): new optional fields at the blank.
+- "Only the first answer counts" (REQ-SCO-03): new optional field in `behaviour`, off if missing.
+- Saved state (REQ-SCO-03, REQ-STA-01): 1.1 saves a list of answers. Ours also needs to know which blanks were
+  marked wrong, and must still read the old list.
+
+Others:
+
 - Does NDLA's version keep our extra fields when it saves? Probably not: unknown fields are dropped.
 - Number format of `tolerance`, and which decimal separators are read.
