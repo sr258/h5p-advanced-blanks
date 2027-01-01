@@ -47,6 +47,8 @@ Don't improve it; build the new code in `packages/`.
 - A group with only one field is stored without the group.
 - Language files must have the same structure as `semantics.json`.
 - Select values are strings.
+- Lumi's editor registers at the H5P Hub and loads the content types from there. Use the harness for trials, it prevents
+  that.
 - Several instances can be on one page. No fixed DOM ids, no global state, no lookups in `document`.
 - `getScore`, `showSolutions` and `getXAPIData` must not send xAPI or change answers.
 
@@ -64,7 +66,8 @@ Fresh checkouts and worktrees need `scripts/worktree-setup.sh` once (a session-s
 agents).
 
 ```bash
-npm run check                # everything that CI runs, in parallel
+npm run check                # everything that CI runs, in parallel (two minutes)
+npm run check:quick          # the same without package, browser tests and audit (seconds), for work in between
 npm test                     # unit tests; npx vitest run <name> for some of them
 npm run typecheck
 npm run lint                 # and: npm run format
