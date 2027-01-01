@@ -1,6 +1,6 @@
 # S3: Reading content
 
-Phase: implement
+Phase: review
 Branch: `session/s3-reading-content`, base: `94e23df`
 
 ## Plan
@@ -16,12 +16,12 @@ REQ-HLT-01, REQ-HLT-02, REQ-CNT-01, REQ-CNT-02, REQ-EDT-04.
 
 | Task | State | Tests |
 | --- | --- | --- |
-| P2.0 Findings of round 5 in S2 | ⬜ | e2e: new recordings; unit: label that contains another |
-| P2.1 Format: types, semantics, English and German | ⬜ | e2e: Lumi keeps every field; unit: semantics and types fit |
-| P2.2 Conversion of old content | ⬜ | Unit: every shape gives the same model; a second run changes nothing |
-| P2.3 Text: blanks and passages | ⬜ | Unit: each rule; all fixtures compared with the recordings |
-| P2.7 Snippets | ⬜ | Unit: each rule; fixtures compared with the recordings |
-| `npm run read` shows how a fixture or package is read | ⬜ | Unit: output for one fixture; run with the real packages |
+| P2.0 Findings of round 5 in S2 | ✅ | e2e: new recordings; unit: label that contains another |
+| P2.1 Format: types, semantics, English and German | ✅ | e2e: Lumi keeps every field; unit: semantics and types fit |
+| P2.2 Conversion of old content | ✅ | Unit: every shape gives the same model; a second run changes nothing |
+| P2.3 Text: blanks and passages | ✅ | Unit: each rule; all fixtures compared with the recordings |
+| P2.7 Snippets | ✅ | Unit: each rule; fixtures compared with the recordings |
+| `npm run read` shows how a fixture or package is read | ✅ | Unit: output for one fixture; run with the real packages |
 
 ### Acceptance criteria
 
@@ -74,6 +74,32 @@ against `semantics.json` in the same way (read, not run).
 ## Implementation
 
 **Assumptions:** (what, why, how to change it)
+
+- A blank for numbers becomes a blank for typing if one of its answers isn't a number. NDLA 1.5 does that, too.
+- A gap inside of `!!` that stays text gets two underscores instead of three, because three are a gap.
+- Entries without a correct answer and without a gap move to the end of the list if they have a hint or wrong answers.
+- Overlapping tags at the edge of an old passage are repaired. 1.1 then shows the rest of the text in the wrong format.
+- Snippets in tags, such as the address of a link, aren't replaced. Old versions do that, which breaks the link.
+- Of the paragraph around a snippet only `<p>` and `<div>` are left out. Old versions take away any single tag, also a list.
+- `semantics.json` has the texts of 1.1 and the message for no blanks. Texts for new functions come with the functions,
+  because every offered text must be used (REQ-L10N-01).
+- Choosing several options is an option in `semantics.json`, marked as not supported. Otherwise servers would replace the
+  value when saving.
+- New fixtures that the plan didn't name, because reading needs them: `missing-answer-unused`, `exclamation-marks-fit`,
+  `highlights-formatted`, `snippets-nested`, `labels-alike`, `all-fields`.
+- 12 requirements are no longer in the list of untested ones, but some are only tested for reading. What is left: points and
+  player for ANS-06, ANS-07, CHK-03, SCO-03 and FBK-04, and the display of passages and messages for HLT-01 and CNT-01.
+
+**Found:**
+
+- The focus in a dialog depended on the speed of the computer, in all tests with a dialog. Fixed.
+- `labels in 1.5.1` failed once, because a library was missing in the browser. It didn't happen again in two full runs
+  on a busier computer, so the reason isn't known. The harness now names scripts that aren't loaded.
+- `retry-confirm in 1.1.0` failed once before the fix for the dialogs was complete. Its difference wasn't kept.
+- Defects 30 to 34 are new.
+- Lumi keeps every field of the format, also when its plain form is opened and saved. It then adds empty fields to correct
+  answers and takes `<p>` away from short texts, which changes nothing for the reader. Not tested: what H5P's text editor does
+  with `<mark>` when an author clicks into the text. S5 replaces that field.
 
 **Parked:** (task, question, what was tried)
 

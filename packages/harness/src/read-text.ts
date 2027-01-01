@@ -28,17 +28,23 @@ export function describeExercise(exercise: Exercise): string {
         [
             plain(html),
             passage !== undefined &&
-                `{highlights: ${passages[passage]?.trim()}}`
+                `{highlights: ${plain(passages[passage] ?? '')}}`
         ]
             .filter(Boolean)
             .join(' ');
     const html = text
         .map((part) =>
-            typeof part === 'string'
-                ? part.replace(/<mark[^>]*>(.*?)<\/mark>/gs, '{$1}')
-                : `[${part.blank + 1}]`
+            typeof part === 'string' ? part : `[${part.blank + 1}]`
         )
-        .join('');
+        .join('')
+        .replace(/<\/t[dh]>/g, ' ')
+        // Tags that only format
+        .replace(/<\/?(?!mark\b|p\b|li\b|tr\b|h\d)[a-z][^>]*>/g, '')
+        // Marks of the same passage
+        .replace(
+            /<mark data-passage="(\d+)">([^<]*(?:<\/mark><mark data-passage="\1">[^<]*)*)<\/mark>/g,
+            (_, _passage, words: string) => `{${plain(words)}}`
+        );
     return [
         // One line for each paragraph, row or item
         ...html

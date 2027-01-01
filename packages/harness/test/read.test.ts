@@ -33,6 +33,8 @@ PROBLEM: entry 3: the passage for "stay" is missing`);
     it('shows hints, several answers, tolerance and what is not supported', () => {
         const text = show('all-fields');
         for (const line of [
+            '{Every} day, {last year}, {next week}, {often}: Stop!! Yesterday!! she [1] home.',
+            '{one} {two} [4]',
             '[1] went | ran (typing)',
             '    any other -> It is an irregular verb.',
             '    hint: Past tense: go, went, gone {highlights: last year}',

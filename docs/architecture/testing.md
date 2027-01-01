@@ -147,7 +147,7 @@ Result with its ten packages, all from 1.0.1 (2027-01-01): 1.0.1, 1.1.0 and 1.2.
 1.5.1 give the same points for the same answers, with two exceptions: 1.4 forgets the answers in dropdowns when the learner
 comes back, and a space can mix up the words with auto-check (defects 19 and 21).
 
-`test:real` also compares what our code reads with what 1.1.0 shows. REALRESULT
+`test:real` also compares what our code reads with what 1.1.0 shows. In S3 all ten were read the same (2027-01-01).
 
 In 1.0.1 asking for the score is the same as pressing "Check". Play it with `askForScore: false`.
 
