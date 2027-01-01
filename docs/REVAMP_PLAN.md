@@ -19,7 +19,7 @@ Related: [requirements](REQUIREMENTS.md), [architecture](architecture/README.md)
 | Phase | State | Starts after |
 | --- | --- | --- |
 | Setup: plan, requirements, docs, agent files | 👀 sign-off | – |
-| P1 Toolchain | 👀 sign-off | – |
+| P1 Toolchain | 🔄 P1.6 settings, P1.9 | – |
 | P0 Safety net | ⬜ | P1 |
 | P2 Core | ⬜ | P0 |
 | P3 Player | ⬜ | P2 |
@@ -31,6 +31,8 @@ Related: [requirements](REQUIREMENTS.md), [architecture](architecture/README.md)
 
 - ✅ **R1** The [requirements](REQUIREMENTS.md) are reviewed and Q1 to Q8 answered (2027-01-01). Each session still
       refines its own in the planning phase.
+- 👀 **R3** For P1.6: turn on secret scanning (still off on 2027-01-01), make `main` the default branch and
+      install the Renovate app.
 - ✅ **R2** Version number: 2.20.0 ([ADR 0003](decisions/0003-version-number.md)).
 
 ## Sessions
@@ -41,7 +43,7 @@ The split is a proposal; each planning phase can change it.
 
 | Session | Tasks | State | After | To check at sign-off |
 | --- | --- | --- | --- | --- |
-| S1 Toolchain | P1.1–P1.8 | 👀 | – | All checks pass locally, and in CI once you have pushed |
+| S1 Toolchain | P1.1–P1.8 | ✅ | – | All checks pass locally, and in CI once you have pushed |
 | S2 Harness and references | P0.1–P0.7 | ⬜ | S1 | Old versions run in Lumi; defect list confirmed |
 | S3 Reading content | P2.1–P2.3, P2.7 | ⬜ | S2 | Every old shape gives the same model |
 | S4 Evaluation and score | P2.4–P2.6 | ⬜ | S3 | Same results as the recordings |
@@ -81,14 +83,14 @@ Record what the existing versions do before anything is replaced.
 
 ## P1 Toolchain
 
-- 👀 P1.1 npm workspaces, `.nvmrc`, strict TypeScript, Vite, Vitest, ESLint, Prettier
-- 👀 P1.2 Script that packs `.h5p` files and checks `library.json`, `semantics.json` and languages
-- 👀 P1.3 CI: lint, types, unit, pack, docs check, `npm audit` (e2e comes with P0.1)
-- 👀 P1.4 Extend the Husky hooks: lint and format before a commit, tests before a push
-- 👀 P1.5 `scripts/worktree-setup.sh` and a session-start hook, as in h5p-nodejs-library
+- ✅ P1.1 npm workspaces, `.nvmrc`, strict TypeScript, Vite, Vitest, ESLint, Prettier
+- ✅ P1.2 Script that packs `.h5p` files and checks `library.json`, `semantics.json` and languages
+- ✅ P1.3 CI: lint, types, unit, pack, docs check, `npm audit` (e2e comes with P0.1)
+- ✅ P1.4 Extend the Husky hooks: lint and format before a commit, tests before a push
+- ✅ P1.5 `scripts/worktree-setup.sh` and a session-start hook, as in h5p-nodejs-library
 - 👀 P1.6 Grouped dependency updates; secret scanning (👀 needs a repository setting)
-- 👀 P1.7 Check that every requirement id is named by at least one test
-- 👀 P1.8 Size limit for the player bundle
+- ✅ P1.7 Check that every requirement id is named by at least one test
+- ✅ P1.8 Size limit for the player bundle
 - ⬜ P1.9 Delete `legacy/` and `.travis.yml` (once P3 replaces the old code)
 
 **Gate:** `npm ci` is clean; `npm audit` shows nothing high or critical; CI is green.

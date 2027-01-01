@@ -1,6 +1,6 @@
 # S1: Toolchain
 
-Phase: sign-off
+Phase: accepted
 Branch: `session/s1-toolchain`, base: `bbf69ee`
 
 ## Plan
@@ -15,15 +15,15 @@ deleting the old code (P1.9), pushing.
 
 | Task | State | Tests |
 | --- | --- | --- |
-| T0 Move 1.1 to `legacy/` | 👀 | Build output is the same before and after the move; root audit is clean |
-| P1.1 Workspaces and tools | 👀 | A unit test per package; build, types, lint and format pass |
-| P1.2 Pack script | 👀 | Unit tests with a broken `library.json`, `semantics.json` and language file |
-| P1.3 CI | 👀 | Workflow is valid; each of its commands passes locally. Seen running only after a push |
-| P1.4 Husky hooks | 👀 | A commit with a lint or format error and a push with a failing test are refused |
-| P1.5 Worktree setup | 👀 | Works in a fresh temporary worktree; a second run skips the install |
+| T0 Move 1.1 to `legacy/` | ✅ | Build output is the same before and after the move; root audit is clean |
+| P1.1 Workspaces and tools | ✅ | A unit test per package; build, types, lint and format pass |
+| P1.2 Pack script | ✅ | Unit tests with a broken `library.json`, `semantics.json` and language file |
+| P1.3 CI | ✅ | Workflow is valid; each of its commands passes locally. Seen running only after a push |
+| P1.4 Husky hooks | ✅ | A commit with a lint or format error and a push with a failing test are refused |
+| P1.5 Worktree setup | ✅ | Works in a fresh temporary worktree; a second run skips the install |
 | P1.6 Dependency updates | 👀 | Renovate's config validator. Secret scanning: Sebastian |
-| P1.7 Requirement check | 👀 | Unit tests for untested, unlisted, listed but tested, and unknown ids |
-| P1.8 Size limit | 👀 | Unit tests just below and above the limit |
+| P1.7 Requirement check | ✅ | Unit tests for untested, unlisted, listed but tested, and unknown ids |
+| P1.8 Size limit | ✅ | Unit tests just below and above the limit |
 
 ### Acceptance criteria
 
@@ -142,14 +142,17 @@ the files. **Not checked:** CI and Renovate running on GitHub, installing the pa
 **Checked / not checked:** see Implementation. Five review rounds with these findings (code + behaviour): 6 + 6, 2 + 2, 2 + 2, 0 + 1 and 0 + 0.
 Some were reported by both.
 
-**Result:**
+**Result:** 2027-01-01, "looks good, push", taken as the sign-off. CI then passed on GitHub (run 53165126380).
+P1.6 stays 👀: GitHub still reports secret scanning as off, and Renovate isn't installed.
 
-**Better next time:**
+**Better next time:** (suggestions; ✔ is already done with consent)
 
-- The skill assumes requirement ids. A tooling session has none, so "refine the requirements" and "the
-  requirement id in the title" don't fit.
-- The user may edit files in the worktree while the session runs. The skill should say to commit files by name.
-  I used `git add -A` until a reviewer noticed an edit; nothing of it was committed.
-- Reviewers make copies in `/tmp`, which is small here; it filled up in round 3. `reviewer.md` should say so.
-- All five rounds were needed. Rounds 1 to 3 found real gaps in the checks that I had written without tests
-  for bad input.
+- ✔ `run-session` now covers sessions without requirements, committing by name and small `/tmp` folders, and
+  ends with this step.
+- One session per worktree. A second one committed in this worktree while S1 ran. Costs one more worktree.
+- `run-session` should say which answers count as sign-off, or tell the agent to ask. "looks good, push" had to
+  be interpreted. Costs one sentence.
+- Check settings on GitHub that the user reports as done. Secret scanning was reported as on and is off. Costs
+  one request.
+- Name the main checkout of h5p-nodejs-library as the reference, not a worktree. The one named was gone. Costs
+  nothing.
