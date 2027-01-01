@@ -144,7 +144,7 @@ As a learner, I want to open the feedback of each wrong blank after "Check", so 
 As a learner, I want to ask for a hint, so that I can continue when I'm stuck.
 
 - [ ] Blanks with a hint have a button. Other blanks don't.
-- [ ] It can't be used once the blank is solved or the solution is shown.
+- [ ] 🆕 It can still be used once the blank is solved or the solution is shown (1.1: it can't; idea from 1.4).
 - [ ] Using a hint doesn't cost points.
 
 ### REQ-FBK-04 Reaction to any other answer 🟢 👍️
@@ -185,7 +185,7 @@ As a learner, I want a summary with my score, so that I know how I did.
 
 As a learner, I want one point for each correct blank, so that the score is easy to understand.
 
-- [ ] Blanks filled by "Show solution" give no points.
+- [ ] "Show solution" gives no points, also when I come back later.
 - [ ] The score is the same before and after "Check" (1.1: different case or spaces score 0 before).
 - [ ] Corrected mistakes give the point, unless the author turned that off (REQ-SCO-03).
 
@@ -217,7 +217,8 @@ The option is "Only the first answer counts".
 
 As a learner, I want to see the solution, so that I can learn from it.
 
-- [ ] Wrong and empty blanks show the first correct answer, marked as solution. My correct answers stay.
+- [ ] 🆕 The first correct answer appears next to each wrong or empty blank, marked as solution. My own answers stay, so
+      that I can compare (1.1: the solution replaces them; idea from 1.4).
 - [ ] The author can turn the button off.
 
 ### REQ-SOL-02 Try first 🟢 👍️
@@ -298,6 +299,7 @@ As an author, I want to add a task description, a formatted text and a medium.
       size, family and colours.
 - [ ] Image (zoom can be turned off) or video above the exercise. 🆕 Audio.
 - [ ] 🟠 Blanks work inside table cells (#22).
+- [ ] 🆕 An exercise without blanks shows a message instead of an empty exercise (idea from 1.4).
 
 ### REQ-CNT-02 Reusable feedback 🟢 👍️
 

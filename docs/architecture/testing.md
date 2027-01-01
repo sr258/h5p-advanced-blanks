@@ -100,6 +100,9 @@ Where our version won't do what the recordings say. Add a line with the requirem
 | The (i) button exists only in dropdowns | In every mode | REQ-FBK-02 |
 | "Show solution" is hidden without a reason while blanks are empty | A message says why | REQ-SOL-02 |
 | The solution gives points after coming back | It doesn't | REQ-SCO-01 |
+| The solution replaces the learner's wrong answer | It appears next to it, as in 1.4 | REQ-SOL-01 |
+| Hints can't be used at solved blanks and with the solution | They can, as in 1.4 | REQ-FBK-03 |
+| An exercise without blanks is empty and has a "Check" button | It shows a message, as in 1.4 | REQ-CNT-01 |
 | The label of the hint can't be translated | It can | REQ-L10N-01 |
 | 1.1: with auto-check, "answered" is sent after each blank; later versions send it when all blanks are filled | To decide in S4 | REQ-SCO-02 |
 | 1.1: the description in xAPI contains the `!!` of highlights | To decide in S4 | REQ-SCO-02 |
@@ -110,8 +113,6 @@ Where our version won't do what the recordings say. Add a line with the requirem
 | With auto-check, coming back marks empty blanks as wrong and locks them | The learner can go on | REQ-CHK-03, REQ-STA-01 |
 | With auto-check, a space already checks the answer | Only leaving the blank or Enter does | REQ-CHK-02 |
 | "Show solution" is offered although blanks are empty and an answer is required | The same if the exercise is locked. Otherwise a message says why not | REQ-CHK-03, REQ-SOL-02 |
-| The solution appears next to the learner's wrong answer | It replaces the answer, as in 1.1 | REQ-SOL-01 |
-| Hints can still be used at solved blanks and with the solution | They can't, as in 1.1 | REQ-FBK-03 |
 | Only the first answer marked as correct counts, so such content scores higher with us | All do | REQ-ANS-03 |
 | Enter doesn't move on, and Escape doesn't put the learner back | Both work | REQ-KEY-02, REQ-FBK-01 |
 | 1.4: answers in dropdowns are lost when the learner comes back | They are restored | REQ-STA-01 |

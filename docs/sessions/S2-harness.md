@@ -178,6 +178,8 @@ Round 5 was the last one, so its findings aren't fixed. Findings per round (code
 - "as in 1.4 and 1.5" is removed from REQ-CHK-03.
 - ADR 0008 is accepted: "yes, 1.1.0 ist the reference but I don't rule out idea of others".
 - The findings of round 5 are fixed at the start of S3 (P2.0). The blank without an answer is a question for its planning.
+- Three ideas from NDLA are taken over: the solution next to the answer (REQ-SOL-01), hints that stay usable (REQ-FBK-03),
+  and a message if there are no blanks (REQ-CNT-01).
 - CI: the new job has never run, it needs a push.
 
 **Checked / not checked:** `npm run check` passes: 293 unit tests and 260 browser tests, about two minutes. Each recording was
@@ -187,7 +189,7 @@ browsers, the report view of H5P (it is PHP).
 
 **Result:** 2027-01-01, "abgenommen".
 
-**Better next time:** (suggestions)
+**Better next time:** (all five are done with consent)
 
 - Before the reviews, go through the recordings or results once for every requirement and list what differs. Reviewers found
   missing entries in "Intended differences" in all five rounds. One more step in phase 2 of `run-session`, some minutes.
