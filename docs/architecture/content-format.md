@@ -68,6 +68,8 @@ To decide in S3, with the `change-content-format` skill:
   gap and later answers shift. Should old content keep that (fixture `exclamation-marks`)?
 - Special spaces (REQ-ANS-02, #69): which ones count as a normal space, and are stored answers changed or only compared
   differently?
+- A blank without a correct answer: the old versions skip it, so later answers shift (fixture `missing-answer`). If it keeps
+  its place, as the rules above say, such content scores differently, and saved answers don't fit. Which one for old content?
 - A slash at the start or end of an old answer gives an empty correct answer. Dropping it costs the point for an empty blank
   (fixture `slash-at-the-end`).
 - A highlight for the hint (REQ-HLT-01): new optional fields at the blank.

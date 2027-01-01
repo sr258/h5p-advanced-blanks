@@ -20,7 +20,7 @@ Related: [requirements](REQUIREMENTS.md), [architecture](architecture/README.md)
 | --- | --- | --- |
 | Setup: plan, requirements, docs, agent files | 👀 sign-off | – |
 | P1 Toolchain | 🔄 only P1.9 left, in S7 | – |
-| P0 Safety net | 👀 sign-off | P1 |
+| P0 Safety net | ✅ | P1 |
 | P2 Core | ⬜ | P0 |
 | P3 Player | ⬜ | P2 |
 | P4 Editor | ⬜ | P2 (parallel to P3) |
@@ -44,8 +44,8 @@ The split is a proposal; each planning phase can change it.
 | Session | Tasks | State | After | To check at sign-off |
 | --- | --- | --- | --- | --- |
 | S1 Toolchain | P1.1–P1.8 | ✅ | – | All checks pass locally, and in CI once you have pushed |
-| S2 Harness and references | P0.1–P0.7 | 👀 | S1 | Old versions run in Lumi; defect list confirmed |
-| S3 Reading content | P2.1–P2.3, P2.7 | ⬜ | S2 | Every old shape gives the same model |
+| S2 Harness and references | P0.1–P0.7 | ✅ | S1 | Old versions run in Lumi; defect list confirmed |
+| S3 Reading content | P2.0–P2.3, P2.7 | ⬜ | S2 | Every old shape gives the same model |
 | S4 Evaluation and score | P2.4–P2.6 | ⬜ | S3 | Same results as the recordings |
 | S5 Editor spike | P4.1 | ⬜ | S3 | Try a first blank in the Lumi editor |
 | S6 Player basics | P3.1–P3.3 | ⬜ | S4 | Solve an exercise in every mode |
@@ -67,17 +67,17 @@ The split is a proposal; each planning phase can change it.
 
 Record what the existing versions do before anything is replaced.
 
-- 👀 P0.1 `packages/harness`: Lumi server with H5P core and editor at pinned commits; Playwright, and the e2e
+- ✅ P0.1 `packages/harness`: Lumi server with H5P core and editor at pinned commits; Playwright, and the e2e
       step in CI
-- 👀 P0.2 Build and install the references: 1.1.0, h5p 1.2.7, NDLA 1.4.0, NDLA 1.5.1
+- ✅ P0.2 Build and install the references: 1.1.0, h5p 1.2.7, NDLA 1.4.0, NDLA 1.5.1
       (1.1.0 from its tag needs `npm install`, because its lock file is broken)
-- 👀 P0.3 Fixtures: the 17 cases in `tests/content`, plus new ones for highlights, feedback, snippets,
+- ✅ P0.3 Fixtures: the 17 cases in `tests/content`, plus new ones for highlights, feedback, snippets,
       hints, tables, several correct answers, missing answers, 10+ underscores, "any other answer",
       highlights over 40 characters, `!!` as punctuation
-- 👀 P0.4 Local-only run over the 10 real packages in the private `h5p-content-fixtures` repository
-- 👀 P0.5 Record score, feedback, saved state and xAPI per fixture and version
-- 👀 P0.6 Reproduce #69 "green blank" and confirm the [defects](#defects-of-the-old-versions)
-- 👀 P0.7 Skill `verify-in-lumi`: start the harness, load a fixture, check it, take a screenshot
+- ✅ P0.4 Local-only run over the 10 real packages in the private `h5p-content-fixtures` repository
+- ✅ P0.5 Record score, feedback, saved state and xAPI per fixture and version
+- ✅ P0.6 Reproduce #69 "green blank" and confirm the [defects](#defects-of-the-old-versions)
+- ✅ P0.7 Skill `verify-in-lumi`: start the harness, load a fixture, check it, take a screenshot
 
 **Gate:** all references load in Lumi and their results are stored in the repository.
 
@@ -97,6 +97,8 @@ Record what the existing versions do before anything is replaced.
 
 ## P2 Core (`packages/core`, no DOM)
 
+- ⬜ P2.0 First: fix the findings of round 5 in [S2](sessions/S2-harness.md#review) (missing fixtures and entries, labels that
+      contain each other)
 - ⬜ P2.1 Types for the [content format](architecture/content-format.md); settle its open points first
 - ⬜ P2.2 Normaliser for every known input shape
 - ⬜ P2.3 Text parser: blanks, and highlights of any length and distance; `!!` in old content stays as it was

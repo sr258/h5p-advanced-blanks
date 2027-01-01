@@ -119,7 +119,8 @@ The option is "After checking": "Learners can correct their answers" or "Answers
 - [ ] Locked: after "Check", no blank can be changed, not even an empty one. Feedback can still be opened.
 - [ ] "Retry" unlocks all blanks. If the author turned it off, the first check is final.
 - [ ] Locked exercises stay locked when I come back later (1.4 and 1.5: unlocked).
-- [ ] It has no effect with auto-check, as in 1.4 and 1.5.
+- [ ] The solution is available after "Check", also if blanks are empty, because they can't be filled any more.
+- [ ] It has no effect with auto-check.
 
 ### REQ-FBK-01 Feedback for a specific wrong answer 🟢 👍️
 
@@ -223,7 +224,8 @@ As a learner, I want to see the solution, so that I can learn from it.
 
 As a teacher, I want learners to answer before they see the solution, so that they think about it.
 
-- [ ] On by default: the solution is available only when all blanks have been answered and checked.
+- [ ] On by default: the solution is available only when all blanks have been answered and checked. Exception: locked
+      exercises (REQ-CHK-03).
 - [ ] 🆕 While blanks are empty, the button says "Please fill in all blanks to view solution" (1.1: the button is
       hidden without a reason).
 

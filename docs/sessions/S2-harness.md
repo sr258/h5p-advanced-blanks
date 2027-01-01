@@ -1,6 +1,6 @@
 # S2: Harness and references
 
-Phase: sign-off
+Phase: accepted
 Branch: `session/s2-harness`, base: `58129f1`
 
 ## Plan
@@ -172,17 +172,30 @@ Round 5 was the last one, so its findings aren't fixed. Findings per round (code
 6. Read the [defects](../REVAMP_PLAN.md#defects-of-the-old-versions) and the
    [intended differences](../architecture/testing.md#intended-differences).
 
-**Open:**
+**Open:** (answers by Sebastian, 2027-01-01)
 
-- REQ-CHK-03 with REQ-SOL-02: in a locked exercise with an empty blank the solution can never be seen. Suggestion: offer it
-  after "Check" if the exercise is locked, as 1.4 and 1.5 do.
-- REQ-CHK-03: "as in 1.4 and 1.5" is wrong for coming back with auto-check. Suggestion: remove these words.
-- ADR 0008: 1.1.0 decides where old versions disagree.
-- The findings of round 5. Suggestion: fix them at the start of S3, except for the blank without an answer, which needs a
-  decision when S3 is planned.
+- In a locked exercise with an empty blank the solution could never be seen: it is offered after "Check" (REQ-CHK-03).
+- "as in 1.4 and 1.5" is removed from REQ-CHK-03.
+- ADR 0008, that 1.1.0 decides where old versions disagree: not answered yet, it stays proposed (R4 in the plan).
+- The findings of round 5 are fixed at the start of S3 (P2.0). The blank without an answer is a question for its planning.
 - CI: the new job has never run, it needs a push.
 
 **Checked / not checked:** `npm run check` passes: 293 unit tests and 260 browser tests, about two minutes. Each recording was
 played again many times with the same result. A fresh clone with an empty cache worked after the implementation (before the
 reviews), and the reviewers built everything again. The ten real packages were played. Not checked: CI on GitHub, other
 browsers, the report view of H5P (it is PHP).
+
+**Result:** 2027-01-01, "abgenommen".
+
+**Better next time:** (suggestions)
+
+- Before the reviews, go through the recordings or results once for every requirement and list what differs. Reviewers found
+  missing entries in "Intended differences" in all five rounds. One more step in phase 2 of `run-session`, some minutes.
+- Check a new requirement against the others that mention the same button or state. The dead end between REQ-CHK-03 and
+  REQ-SOL-02 was only found by a reviewer. One sentence in phase 1.
+- After round five, allow fixes that only touch documentation. Two of the six open findings are at least partly missing
+  entries. One sentence in phase 3; the reviewers don't see these last changes.
+- Write into `AGENTS.md` that Lumi's editor registers at the H5P Hub, and that trials must use the harness. It happened while
+  trying things out. One line.
+- A quick `npm run check` without browser tests for work in between. The full one takes two minutes instead of a few seconds.
+  One more script.

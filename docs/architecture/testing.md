@@ -109,7 +109,7 @@ Where our version won't do what the recordings say. Add a line with the requirem
 | Coming back unlocks the blanks | They stay locked | REQ-CHK-03 |
 | With auto-check, coming back marks empty blanks as wrong and locks them | The learner can go on | REQ-CHK-03, REQ-STA-01 |
 | With auto-check, a space already checks the answer | Only leaving the blank or Enter does | REQ-CHK-02 |
-| "Show solution" is offered although blanks are empty and an answer is required | Open, see REQ-CHK-03 | REQ-SOL-02 |
+| "Show solution" is offered although blanks are empty and an answer is required | The same if the exercise is locked. Otherwise a message says why not | REQ-CHK-03, REQ-SOL-02 |
 | The solution appears next to the learner's wrong answer | It replaces the answer, as in 1.1 | REQ-SOL-01 |
 | Hints can still be used at solved blanks and with the solution | They can't, as in 1.1 | REQ-FBK-03 |
 | Only the first answer marked as correct counts, so such content scores higher with us | All do | REQ-ANS-03 |
