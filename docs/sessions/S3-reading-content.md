@@ -1,6 +1,6 @@
 # S3: Reading content
 
-Phase: review
+Phase: sign-off
 Branch: `session/s3-reading-content`, base: `94e23df`
 
 ## Plan
@@ -140,14 +140,37 @@ against `semantics.json` in the same way (read, not run).
 | 4 | The comparison doesn't notice a wrong passage if it was highlighted before | fixed |
 | 4 | Some rules have no test: unused entries with only wrong answers, empty wrong answers, entries that offer nothing | tests added |
 | 4 | Question: an empty paragraph with `&nbsp;` splits a passage | fixed, it counts as white space |
+| 5 | Old content with more entries than gaps and more gaps than answers can lose an answer: `A ___ B ___ C ___` with `one`, empty, empty, `four` has 2 points in 1.1 and 1 with us | accepted, open |
+| 5 | No test protects the rule "nothing changes if the old reading fits". The code is right | accepted, open |
+| 5 | Problems of old content count entries after the upgrade, which moves unused ones to the end. `npm run read` then names another entry than the file | accepted, open |
+
+Round 5 was the last one, so its findings aren't fixed. Findings per round (code + behaviour): 6 + 6, 4 + 4, 2 + 3, 3 + 1, 3 + 0.
+Some were reported by both. All checks passed on the final code.
 
 ## Sign-off
 
-**How to check:**
+**How to check:** in the worktree, about ten minutes.
+
+1. `npm run read -- highlights hints ndla-1.4`: text with its blanks as `[1]` and passages as `{...}`, then answers, feedback and
+   hints. Entry 2 and 3 of `highlights` each report a missing passage.
+2. `npm run read -- missing-answer`: "one" is at A, "three" at C, nothing at B, 2 points. For comparison run `npm run harness`,
+   open http://127.0.0.1:8090 and play `missing-answer` in 1.1.0: there B wants "three".
+3. `npm run read -- missing-answer-unused exclamation-marks exclamation-marks-unused`: the first and the last are as in 1.1.0.
+   In the second one the gap in `!!` counts, and there are 3 points.
+4. `npm run read -- all-fields`: our own format with every field. Blank 5 is "not supported", 4 points.
+5. `npm run pack && npm run e2e -- -g "keeps every field"`: a real Lumi server saves this exercise without a loss.
+6. If you like, `npm run read -- <file.h5p>` with an exercise of your own.
 
 **Open:**
 
-**Checked / not checked:**
+- The three findings of round 5.
+- In 1.1, a correct answer that is only `/` or a space makes a blank that should stay empty. We hide it, and it doesn't count.
+  This follows from the decision about the slash, but it wasn't asked for this case.
+- Not known: why the browsers of all workers closed once in one of the full runs.
+
+**Checked / not checked:** `npm run check` passes with 755 unit tests and 309 browser tests. What we read is compared with all
+recordings, also after NDLA's upgrades. The ten real packages are read like 1.1.0. Not checked: what H5P's text editor does with
+`<mark>` (S5), H5P's PHP code, and CI on GitHub, because nothing was pushed.
 
 **Result:**
 

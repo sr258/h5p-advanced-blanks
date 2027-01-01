@@ -46,7 +46,7 @@ The split is a proposal; each planning phase can change it.
 | --- | --- | --- | --- | --- |
 | S1 Toolchain | P1.1–P1.8 | ✅ | – | All checks pass locally, and in CI once you have pushed |
 | S2 Harness and references | P0.1–P0.7 | ✅ | S1 | Old versions run in Lumi; defect list confirmed |
-| S3 Reading content | P2.0–P2.3, P2.7 | 🔄 | S2 | Every old shape gives the same model |
+| S3 Reading content | P2.0–P2.3, P2.7 | 👀 | S2 | Every old shape gives the same model |
 | S4 Evaluation and score | P2.4–P2.6 | ⬜ | S3 | Same results as the recordings |
 | S5 Editor spike | P4.1 | ⬜ | S3 | Try a first blank in the Lumi editor |
 | S6 Player basics | P3.1–P3.3 | ⬜ | S4 | Solve an exercise in every mode |
