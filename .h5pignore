@@ -26,3 +26,12 @@ TODO
 h5p-hub-metadata.md
 package-lock.json
 .vscode
+docs
+scripts
+.agents
+.claude
+AGENTS.md
+CLAUDE.md
+
+.husky
+commitlint.config.js

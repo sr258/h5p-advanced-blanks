@@ -7,7 +7,9 @@
     "test": "npx ava",
     "build": "cross-env NODE_ENV='development' webpack --mode=development && cp node_modules/ractive/ractive.min.js ./dist",
     "build:prod": "cross-env NODE_ENV='production' webpack --mode=production && cp node_modules/ractive/ractive.min.js ./dist",
-    "watch": "webpack --watch"
+    "watch": "webpack --watch",
+    "lint:docs": "node scripts/check-docs.mjs",
+    "prepare": "husky"
   },
   "repository": {
     "type": "git",
@@ -20,6 +22,7 @@
   "author": "Joubel",
   "license": "MIT",
   "devDependencies": {
+    "@commitlint/config-conventional": "21.3.0",
     "@types/diff": "^5.0.0",
     "@types/jquery": "^3.5.5",
     "@types/ractive": "^0.7.27",
@@ -30,10 +33,12 @@
     "babel-loader": "^8.0.6",
     "babel-plugin-transform-object-assign": "^6.22.0",
     "babel-preset-latest": "^6.24.1",
+    "commitlint": "21.3.0",
     "cross-env": "^7.0.3",
     "css-loader": "^3.2.0",
     "diff": "^5.0.0",
     "html-loader": "^0.5.5",
+    "husky": "9.1.7",
     "postcss": "^7.0.36",
     "postcss-loader": "^3.0.0",
     "style-loader": "^1.0.0",
