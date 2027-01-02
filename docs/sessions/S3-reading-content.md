@@ -1,6 +1,6 @@
 # S3: Reading content
 
-Phase: sign-off
+Phase: accepted
 Branch: `session/s3-reading-content`, base: `94e23df`
 
 ## Plan
@@ -156,7 +156,7 @@ New count, for the changes since `9a1d2bf`. New fixtures: `missing-answer-last` 
 | --- | --- | --- |
 | 1 | If a gap in `!!` counts and the last answer then has no gap, both answers land in other gaps than in 1.1 (both) | fixed: read as before then. New fixture `exclamation-marks-last`, and a test with every mix of up to 4 gaps and 5 entries |
 | 1 | An unused entry that moves to the end can take a gap that is left over, and become a blank (both) | fixed: an empty entry fills the gap. New fixture `ndla-1.5-unused` |
-| 1 | Question: REQ-EDT-04 doesn't name the exception if an answer would have no gap | open for the sign-off, with a suggested wording |
+| 1 | Question: REQ-EDT-04 doesn't name the exception if an answer would have no gap | added at the sign-off |
 | 1 | Found while fixing: the comparison excused the whole text of fixtures with `!!`, which hid the first finding | fixed: only the two underscores are excused |
 | 2 | An entry of 1.5 whose first correct answer is empty is a blank in its own place, and 1.5.1 skips it | rejected: "Intended differences" has it (1.5 only counts the first correct answer, ours all), and the author wrote it for this gap. It only happens if gaps and answers don't line up |
 | 2 | The number in "gap without answer" doesn't count gaps in passages that stay text, so the file has another one | documented in `content-format.md`. Only this message is concerned |
@@ -183,14 +183,26 @@ blanks.
 
 **Open:**
 
-- Suggested wording for REQ-EDT-04, after "each answer goes to the gap it was written for": "If an answer would have no gap
-  then, the exercise is read as before."
 - Not known: why the browsers of all workers closed once in one of the full runs.
 
 **Checked / not checked:** `npm run check` passes with 779 unit tests and 322 browser tests. What we read is compared with all
 recordings, also after NDLA's upgrades. The ten real packages are read like 1.1.0. Not checked: what H5P's text editor does with
 `<mark>` (S5), H5P's PHP code, and CI on GitHub, because nothing was pushed.
 
-**Result:**
+**Result:** 2027-01-02, "Abgenommen".
 
-**Better next time:**
+**Better next time:** (suggested, not decided yet)
+
+- When a rule combines several cases, test every small mix from the start instead of single examples. The rule for gaps and
+  answers that don't line up had findings in most rounds; the test with all mixes takes less than a second. One sentence in
+  phase 2 of `run-session`.
+- An entry in the list of intended differences may only excuse what it names. Excusing the whole text hid a mistake twice. One
+  sentence at rule 4 in `AGENTS.md`.
+- Before the handover, compare the result of each step with what the handover says. One step claimed the same result as in
+  1.1.0, and that was wrong. One sentence in phase 4 of `run-session`.
+- Requirements leave the list of untested ones as soon as one test names them. 12 did so here although only reading is tested.
+  A mark for "partly tested" in the list, and a small change to `check:requirements`.
+- Write into `reviewer.md` that reviewers don't stop processes or delete files of others, and don't run the whole browser suite.
+  It had to be in every prompt. Two lines.
+- Write into `AGENTS.md` that `npm run record -- -g <fixture>` records only some. It takes 4 seconds instead of 3 minutes. One
+  line.

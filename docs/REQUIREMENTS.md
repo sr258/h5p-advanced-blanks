@@ -347,4 +347,5 @@ As an author, I want my existing exercises to keep working, so that I don't have
 - [ ] Content from 1.0, 1.1, 1.2, 1.4 and 1.5 can be upgraded and scores as before.
 - [ ] If an old version finds as many gaps as answers, all of them stay where they are. Otherwise each answer goes to the
       gap it was written for, also if an answer is missing before it or a gap is between `!!` (1.1: later ones shift).
+      If an answer would have no gap then, the exercise is read as before.
 - [ ] Opening and saving without a change doesn't change the exercise.

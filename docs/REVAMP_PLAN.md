@@ -46,7 +46,7 @@ The split is a proposal; each planning phase can change it.
 | --- | --- | --- | --- | --- |
 | S1 Toolchain | P1.1–P1.8 | ✅ | – | All checks pass locally, and in CI once you have pushed |
 | S2 Harness and references | P0.1–P0.7 | ✅ | S1 | Old versions run in Lumi; defect list confirmed |
-| S3 Reading content | P2.0–P2.3, P2.7 | 👀 | S2 | Every old shape gives the same model |
+| S3 Reading content | P2.0–P2.3, P2.7 | ✅ | S2 | Every old shape gives the same model |
 | S4 Evaluation and score | P2.4–P2.6 | ⬜ | S3 | Same results as the recordings |
 | S5 Editor spike | P4.1 | ⬜ | S3 | Try a first blank in the Lumi editor |
 | S6 Player basics | P3.1–P3.3 | ⬜ | S4 | Solve an exercise in every mode |
@@ -98,16 +98,16 @@ Record what the existing versions do before anything is replaced.
 
 ## P2 Core (`packages/core`, no DOM)
 
-- 👀 P2.0 First: fix the findings of round 5 in [S2](sessions/S2-harness.md#review) (missing fixtures and entries, labels that
+- ✅ P2.0 First: fix the findings of round 5 in [S2](sessions/S2-harness.md#review) (missing fixtures and entries, labels that
       contain each other)
-- 👀 P2.1 Types for the [content format](architecture/content-format.md); settle its open points first
-- 👀 P2.2 Normaliser for every known input shape
-- 👀 P2.3 Text parser: blanks, and highlights of any length and distance; `!!` in old content stays as it was
+- ✅ P2.1 Types for the [content format](architecture/content-format.md); settle its open points first
+- ✅ P2.2 Normaliser for every known input shape
+- ✅ P2.3 Text parser: blanks, and highlights of any length and distance; `!!` in old content stays as it was
 - ⬜ P2.4 Evaluation: typing, number, selection
 - ⬜ P2.5 Scoring with the option "Only the first answer counts" (#16); attempt state; save and restore, also of
       state from 1.1
 - ⬜ P2.6 xAPI statements
-- 👀 P2.7 Snippets
+- ✅ P2.7 Snippets
 
 **Gate:** same results as the P0 recordings, except for a written list of intended changes.
 
