@@ -73,7 +73,7 @@ npm test                     # unit tests; npx vitest run <name> for some of the
 npm run typecheck
 npm run lint                 # and: npm run format
 npm run lint:docs            # agent files, links, requirement and decision ids
-npm run check:requirements   # every requirement is tested or listed in tests/requirements-untested.txt
+npm run check:requirements   # every requirement is tested or listed in tests/untested.txt
 npm run pack                 # build and write out/H5P.AdvancedBlanks.h5p
 npm run check:size           # player size, after a build
 npm run test:e2e             # pack, then Playwright tests in the Lumi harness; npm run e2e -- -g <title> for some

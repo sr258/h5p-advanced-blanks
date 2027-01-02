@@ -9,7 +9,7 @@ import { checkRequirements, listedTests, ranTests } from './requirements.ts';
 const root = path.resolve(import.meta.dirname, '../../..');
 const files = {
     requirements: 'docs/REQUIREMENTS.md',
-    untested: 'tests/requirements-untested.txt'
+    untested: 'tests/untested.txt'
 };
 
 /** Runs the tests, because only a run knows the expanded titles and what was skipped. */
