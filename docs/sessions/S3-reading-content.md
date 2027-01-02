@@ -44,6 +44,7 @@ REQ-HLT-01, REQ-HLT-02, REQ-CNT-01, REQ-CNT-02, REQ-EDT-04.
 - Blanks with several options to choose: content is kept, they don't count and are reported.
 - Snippets: the longest name that fits. Snippets may contain others.
 - A gap without a correct answer isn't shown, as before.
+- An old correct answer that is only `/` or a space is hidden and doesn't count (2027-01-02).
 - The complete `semantics.json` with English and German belongs to this session.
 - The ten real packages are cloned into a temporary folder, which is deleted at the end. Only counts are committed.
 
@@ -129,13 +130,13 @@ against `semantics.json` in the same way (read, not run).
 | 2 | The last word of a paragraph and the first of the next one become one word in passages | fixed |
 | 2 | An empty medium isn't left out in our own format | fixed |
 | 2 | Question: what H5P's text editor does with `<mark>` | added to P4.1 (S5) |
-| 2 | Question: a correct answer that is only `/` makes a blank in 1.1 that should stay empty. We don't show it | open for the sign-off |
+| 2 | Question: a correct answer that is only `/` makes a blank in 1.1 that should stay empty. We don't show it | kept, decided by Sebastian (2027-01-02) |
 | 3 | The order of the options gets lost, so a dropdown with a fixed order can't be shown (both) | fixed, with a new fixture. The comparison now checks the order |
 | 3 | Entries without a gap are options of other dropdowns in old versions, and were missing in the model | fixed, with a new fixture |
 | 3 | Of two wrong answers without text, 1.1 only looks at the first, even if it has no feedback. Ours shows that of the second | kept, it is what the author wanted (REQ-FBK-04). Added to "Intended differences" |
 | 3 | `npm run read` drops `<` and `>` in highlighted passages | fixed |
 | 4 | HTML in hints looks different from the old versions, and isn't listed | added to "Intended differences" |
-| 4 | Question: a correct answer that is only a space is hidden, like the one that is only `/` | open for the sign-off, together with that |
+| 4 | Question: a correct answer that is only a space is hidden, like the one that is only `/` | kept, decided together with that |
 | 4 | The tolerance is set for blanks that aren't for numbers | fixed |
 | 4 | The comparison doesn't notice a wrong passage if it was highlighted before | fixed |
 | 4 | Some rules have no test: unused entries with only wrong answers, empty wrong answers, entries that offer nothing | tests added |
@@ -153,6 +154,10 @@ New count, for the changes since `9a1d2bf`. New fixtures: `missing-answer-last` 
 
 | Round | Finding | Answer |
 | --- | --- | --- |
+| 1 | If a gap in `!!` counts and the last answer then has no gap, both answers land in other gaps than in 1.1 (both) | fixed: read as before then. New fixture `exclamation-marks-last`, and a test with every mix of up to 4 gaps and 5 entries |
+| 1 | An unused entry that moves to the end can take a gap that is left over, and become a blank (both) | fixed: an empty entry fills the gap. New fixture `ndla-1.5-unused` |
+| 1 | Question: REQ-EDT-04 doesn't name the exception if an answer would have no gap | open for the sign-off, with a suggested wording |
+| 1 | Found while fixing: the comparison excused the whole text of fixtures with `!!`, which hid the first finding | fixed: only the two underscores are excused |
 
 ## Sign-off
 
@@ -162,16 +167,17 @@ New count, for the changes since `9a1d2bf`. New fixtures: `missing-answer-last` 
    hints. Entry 2 and 3 of `highlights` each report a missing passage.
 2. `npm run read -- missing-answer`: "one" is at A, "three" at C, nothing at B, 2 points. For comparison run `npm run harness`,
    open http://127.0.0.1:8090 and play `missing-answer` in 1.1.0: there B wants "three".
-3. `npm run read -- missing-answer-unused exclamation-marks exclamation-marks-unused`: the first and the last are as in 1.1.0.
-   In the second one the gap in `!!` counts, and there are 3 points.
+3. `npm run read -- missing-answer-unused missing-answer-last exclamation-marks exclamation-marks-unused`: the first two are as
+   in 1.1.0. In the third one the gap in `!!` counts, and there are 3 points. In the last one it stays text, and the second
+   answer is at "I ... it", where 1.1.0 has it at "He ... here".
 4. `npm run read -- all-fields`: our own format with every field. Blank 5 is "not supported", 4 points.
 5. `npm run pack && npm run e2e -- -g "keeps every field"`: a real Lumi server saves this exercise without a loss.
 6. If you like, `npm run read -- <file.h5p>` with an exercise of your own.
 
 **Open:**
 
-- In 1.1, a correct answer that is only `/` or a space makes a blank that should stay empty. We hide it, and it doesn't count.
-  This follows from the decision about the slash, but it wasn't asked for this case.
+- Suggested wording for REQ-EDT-04, after "each answer goes to the gap it was written for": "If an answer would have no gap
+  then, the exercise is read as before."
 - Not known: why the browsers of all workers closed once in one of the full runs.
 
 **Checked / not checked:** `npm run check` passes with 755 unit tests and 309 browser tests. What we read is compared with all

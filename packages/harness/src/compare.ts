@@ -11,9 +11,12 @@ import type { Moment } from './play.ts';
 import type { Recording } from './recordings.ts';
 import type { Params } from './upgrade.ts';
 
+/** REQ-EDT-04: a gap that stays text has two underscores in our version, because three are a gap */
+const asText = (gap: string) => gap.replaceAll('___', '__');
+
 /** Words without spaces, because browsers join the words of two paragraphs */
 const wordsOf = (passages: string[]) =>
-    passages.map((words) => words.replace(/\s+/g, ''));
+    passages.map((words) => asText(words).replace(/\s+/g, ''));
 
 /** Without the elements that the versions put around the text, the blanks and the passages */
 const bare = (html: string) =>
@@ -46,9 +49,6 @@ const intended: [fixture: string, versions: string[], what: string[]][] = [
     ['missing-answer', all, ['text']],
     ['exclamation-marks', all, ['text', 'points', 'feedback, passage']],
     ['exclamation-marks-unused', all, ['text']],
-    // REQ-EDT-04: two underscores instead of three, because three are a gap
-    ['exclamation-marks-fit', all, ['text', 'feedback, passage']],
-    ['exclamation-marks-skipped', all, ['text']],
     // REQ-HLT-02: valid HTML, and formatting instead of visible tags
     ['highlights-formatted', all, ['text']],
     ['highlights-formatted', ndla, ['feedback, passage']],
@@ -150,7 +150,11 @@ export function differences(params: Params, recording: Recording): string[] {
     };
 
     compare('task', exercise.task, recording.exercise.task);
-    compare('text', bare(textOf(exercise)), bare(recording.exercise.text));
+    compare(
+        'text',
+        bare(textOf(exercise)),
+        asText(bare(recording.exercise.text))
+    );
     let highlighted: string[] = [];
     for (const moment of recording.moments) {
         if (!('blanks' in moment)) {

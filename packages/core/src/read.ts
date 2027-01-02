@@ -280,7 +280,7 @@ export function readContent(params: unknown): Exercise {
     const blanks: Blank[] = [];
     /** The blank in each gap */
     const inGap = cloze.gaps.map((_, gap) => {
-        if (gap >= entries.length) {
+        if (order[gap] === undefined) {
             problems.push({ type: 'gap without answer', gap });
             return undefined;
         }

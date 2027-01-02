@@ -89,11 +89,16 @@ In all old versions:
 - **`!!passages!!`** become marks, but only those that the old versions found: 1 to 40 characters of HTML in one line. Other
   exclamation marks stay. A passage that is only tags gets a space, because passages are counted.
 - **Gaps and answers that don't line up:** the old versions skip entries without a correct answer, and don't see a gap in a
-  passage. If that leaves as many gaps as answers, nothing changes; a gap in a passage gets two underscores, so that it
-  isn't one. Otherwise such gaps count if there are entries for all gaps, and the passage stays around them. If there are
-  still more gaps than answers, the entries without an answer keep their place. They move to the end of the list, or are left
-  out if they are empty, if there are enough answers or if the last answer would have no gap otherwise. Blanks and problems
-  in the model always name the position in the content that was read.
+  passage. `upgradeContent` takes the first of these that fits:
+  1. As many gaps as answers: nothing changes.
+  2. There are entries for all gaps, also those in passages: each answer goes to the gap it was written for, and a passage
+     stays around its gap. If there are also answers for all gaps, they follow each other.
+  3. The same without the gaps in passages.
+  4. As before. That is the case if an answer would have no gap in its own place.
+
+  A gap in a passage that doesn't count gets two underscores, so that it isn't one. If answers follow each other, unused
+  entries move behind the last gap, or are left out if they are empty. An empty entry fills each gap that is left over.
+  Blanks and problems in the model name the position in the content that was read.
 - **Empty answers** from a slash at the start or end are left out, and wrong answers with neither text, feedback nor highlight.
 - **Missing switches** are off, as the old versions read them. Only the random order is on.
 - **Hints:** if several correct answers of NDLA have one, the first is used.

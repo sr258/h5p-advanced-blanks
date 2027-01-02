@@ -1,0 +1,13 @@
+{
+    "shows": "Content made with NDLA 1.5: an entry is skipped because its first answer is empty",
+    "format": "1.5",
+    "steps": [
+        {
+            "answer": [
+                "one",
+                "four"
+            ]
+        },
+        "check"
+    ]
+}

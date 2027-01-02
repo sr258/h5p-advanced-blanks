@@ -191,40 +191,46 @@ const textOf = (html: string): string =>
 /**
  * Old versions give the gaps to the entries one after the other, without skipped entries and gaps
  * inside of passages. If that leaves no gap or answer over, the author saw a working exercise, and
- * nothing changes. Otherwise each answer belongs to the gap it was written for, unless that leaves an
- * answer without a gap. Gaps inside of passages only count if there are entries for all gaps. If not, the
+ * nothing changes. Otherwise each answer belongs to the gap it was written for, unless an answer would
+ * have no gap then. Gaps inside of passages only count if there are entries for all gaps. If not, the
  * author didn't mean them.
  */
 function convertBlanks(
     text: string,
     entries: OldBlank[]
-): { text: string; blanks: OldBlank[] } {
+): { text: string; blanks: (OldBlank | undefined)[] } {
     const used = entries.filter(({ isSkipped }) => !isSkipped);
     const skipped = entries.filter(({ isSkipped }) => isSkipped);
+    const canKeepPlaces = (gaps: number) =>
+        gaps > used.length &&
+        entries.slice(gaps).every(({ isSkipped }) => isSkipped);
+
     const asBefore = convertText(text, false);
     const withAllGaps = convertText(text, true);
+    const allGaps = gapsIn(withAllGaps);
     const converted =
         gapsIn(asBefore) !== used.length &&
-        gapsIn(withAllGaps) <= entries.length
+        allGaps <= entries.length &&
+        (allGaps <= used.length || canKeepPlaces(allGaps))
             ? withAllGaps
             : asBefore;
     const gaps = gapsIn(converted);
-    const keepsPlaces =
-        gaps > used.length &&
-        entries.slice(gaps).every(({ isSkipped }) => isSkipped);
+    if (canKeepPlaces(gaps)) {
+        return { text: converted, blanks: entries };
+    }
+    const leftOver = Math.max(0, gaps - used.length);
     return {
         text: converted,
-        blanks: keepsPlaces
-            ? entries
-            : // At the end they take no gap, but what the author wrote isn't lost
-              [
-                  ...used,
-                  ...skipped.filter(
-                      ({ blank }) =>
-                          blank.hint !== undefined ||
-                          blank.alternativesList.length > 0
-                  )
-              ]
+        blanks: [
+            ...used,
+            ...Array.from({ length: leftOver }, () => undefined),
+            // After the last gap they have no effect, but what the author wrote isn't lost
+            ...skipped.filter(
+                ({ blank }) =>
+                    blank.hint !== undefined ||
+                    blank.alternativesList.length > 0
+            )
+        ]
     };
 }
 
@@ -287,10 +293,13 @@ export function readMedia(
 export const upgradeContent = (params: unknown): StoredContent =>
     upgradeWithOrder(params).content;
 
-/** `order` has the position in the original list for each entry, because some entries move. */
+/**
+ * `order` has the position in the original list for each entry, because some entries move. It is
+ * `undefined` for an entry that only fills a gap.
+ */
 export function upgradeWithOrder(params: unknown): {
     content: StoredContent;
-    order: number[];
+    order: (number | undefined)[];
 } {
     if (isOurs(params)) {
         const entries = list(object(params.content)['blanksList']);
@@ -314,13 +323,15 @@ export function upgradeWithOrder(params: unknown): {
         string(content['blanksText']),
         oldBlanks
     );
-    const upgraded = {
+    const upgraded: StoredContent = {
         ...old,
         media: readMedia(object(old['media']), behaviour),
         content: {
             task: string(content['task']),
             blanksText: text,
-            blanksList: blanks.map(({ blank }) => blank)
+            blanksList: blanks.map(
+                (old) => old?.blank ?? { mode: 'global', alternativesList: [] }
+            )
         },
         snippets: list(old['snippets'])
             .map(object)
@@ -332,6 +343,6 @@ export function upgradeWithOrder(params: unknown): {
     };
     return {
         content: upgraded,
-        order: blanks.map((blank) => oldBlanks.indexOf(blank))
+        order: blanks.map((blank) => blank && oldBlanks.indexOf(blank))
     };
 }

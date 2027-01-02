@@ -585,6 +585,96 @@ describe('gaps and answers that do not line up', () => {
         expect(several('global', 'typing')).toEqual(['A ', { blank: 0 }]);
     });
 
+    it('REQ-EDT-04: unused entries never get a gap that is left over', () => {
+        const answers = (...texts: string[]) => ({
+            alternativesList: texts.map((text) => ({ text, isCorrect: true }))
+        });
+        const params = {
+            content: {
+                blanksText: 'A ___ B ___ C ___',
+                blanksList: [
+                    answers('one'),
+                    answers('', 'not used'),
+                    answers(''),
+                    answers('four')
+                ]
+            }
+        };
+        expect(look(params)).toBe('A [one] B [four] C ');
+        expect(look(upgradeContent(params))).toBe('A [one] B [four] C ');
+        expect(readContent(params).problems).toEqual([
+            { type: 'gap without answer', gap: 2 },
+            { type: 'answer without gap', entry: 1 }
+        ]);
+    });
+
+    it('REQ-EDT-04: every mix of gaps and entries has one of the known readings, and never fewer points', () => {
+        const mixes = <T>(kinds: T[], length: number): T[][] =>
+            length === 0
+                ? [[]]
+                : mixes(kinds, length - 1).flatMap((mix) =>
+                      kinds.map((kind) => [...mix, kind])
+                  );
+        const upTo = (length: number) =>
+            Array.from({ length }, (_, index) =>
+                mixes([true, false], index + 1)
+            ).flat();
+        for (const gaps of upTo(4)) {
+            // Each gap has its number before it, and may be in a passage
+            const html = gaps
+                .map((isPassage, gap) =>
+                    isPassage ? `!!${gap} ___!! and` : `${gap} ___ and`
+                )
+                .join(' ');
+            const all = gaps.map((_, gap) => gap);
+            const outside = all.filter((gap) => !gaps[gap]);
+            for (const entries of upTo(5)) {
+                const used = entries.flatMap((isUsed, entry) =>
+                    isUsed ? [entry] : []
+                );
+                const show = (order: number[], places: number[]) =>
+                    places
+                        .map((gap, index) => [gap, order[index]])
+                        .filter(
+                            ([, entry]) => entry !== undefined && entries[entry]
+                        )
+                        .map(([gap, entry]) => `${gap} [${entry}]`);
+                const inPlace = entries.map((_, entry) => entry);
+                const before = show(used, outside);
+                const found =
+                    look({
+                        content: {
+                            blanksText: html,
+                            blanksList: entries.map((isUsed, entry) =>
+                                isUsed
+                                    ? { correctAnswerText: String(entry) }
+                                    : { hint: 'x' }
+                            )
+                        }
+                    })
+                        .replace(/<[^>]*>/g, '')
+                        .match(/\d \[\d\]/g) ?? [];
+                const readings =
+                    outside.length === used.length
+                        ? [before]
+                        : [
+                              before,
+                              show(inPlace, all),
+                              show(inPlace, outside),
+                              // One after the other in all gaps, if none is left over
+                              ...(all.length <= used.length
+                                  ? [show(used, all)]
+                                  : [])
+                          ];
+                const what = `${html} with ${entries.join()}`;
+                expect(readings, what).toContainEqual(found);
+                expect(found.length, what).toBeGreaterThanOrEqual(
+                    before.length
+                );
+            }
+        }
+    });
+
     it('REQ-EDT-04: blanks and problems name the entry of the original', () => {
         const read = (blanksList: unknown[]) =>
             readContent({
@@ -627,6 +717,12 @@ describe('gaps and answers that do not line up', () => {
         expect(several.problems).toEqual([
             { type: 'several options', entry: 1 }
         ]);
+    });
+
+    it('REQ-EDT-04: an empty entry without a gap is left out', () => {
+        expect(
+            upgradeContent(old('___', ['one', ''])).content.blanksList
+        ).toHaveLength(1);
     });
 
     it('REQ-EDT-04: what the author wrote for an unused entry is kept', () => {
