@@ -19,7 +19,7 @@ Status: accepted
 - Passages are stored as `<mark>`. An empty mark separates two that touch. Positions stay relative to the blank, as in NDLA's
   format.
 - Old content is read as before if that leaves as many gaps as answers. Otherwise each answer goes to the gap it was written
-  for (Sebastian, 2027-01-01).
+  for (Sebastian, 2027-01-01). If the last answer would have no gap then, the answers follow each other as before.
 - `behaviour.afterCheck` is always written. It tells our content from that of NDLA 1.5, which looks the same otherwise.
 
 ## Alternatives

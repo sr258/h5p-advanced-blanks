@@ -76,6 +76,12 @@ PROBLEM: entry 3: the passage for "stay" is missing`);
         expect(text).toContain('{highlights: a <b> c}');
     });
 
+    it('names the entry of the file, also if reading moves it', () => {
+        expect(show('missing-answer-unused')).toContain(
+            'PROBLEM: entry 2 has no gap in the text'
+        );
+    });
+
     it('keeps the words of two paragraphs apart', () => {
         expect(show('exclamation-marks-unused')).toContain(
             'Stop {Fill the __ now}'

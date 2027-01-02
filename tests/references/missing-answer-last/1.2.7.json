@@ -1,0 +1,158 @@
+{
+ "exercise": {
+  "task": "<p>Fill in the missing words.</p>\n",
+  "text": "<div class=\"h5p-advanced-blanks\"><div class=\"h5p-advanced-blanks-type-mode\"><p>A <span>[0]</span> B <span>[1]</span> C <span></span></p>\n</div></div>"
+ },
+ "moments": [
+  {
+   "after": "start",
+   "score": 0,
+   "maxScore": 2,
+   "answerGiven": false,
+   "blanks": [
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [
+    "Check"
+   ],
+   "overallFeedback": null,
+   "scoreBar": null,
+   "dialog": null,
+   "focus": null,
+   "savedState": [
+    "",
+    ""
+   ],
+   "answered": []
+  },
+  {
+   "after": {
+    "answer": [
+     "one",
+     "four"
+    ]
+   },
+   "score": 2,
+   "maxScore": 2,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "one",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "four",
+     "mark": null,
+     "locked": false,
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [
+    "Check"
+   ],
+   "overallFeedback": null,
+   "scoreBar": null,
+   "dialog": null,
+   "focus": null,
+   "savedState": [
+    "one",
+    "four"
+   ],
+   "answered": []
+  },
+  {
+   "after": "check",
+   "score": 2,
+   "maxScore": 2,
+   "answerGiven": true,
+   "blanks": [
+    {
+     "value": "one",
+     "mark": "correct",
+     "locked": true,
+     "feedbackButton": false,
+     "hintButton": null
+    },
+    {
+     "value": "four",
+     "mark": "correct",
+     "locked": true,
+     "feedbackButton": false,
+     "hintButton": null
+    }
+   ],
+   "message": null,
+   "highlighted": [],
+   "buttons": [
+    "Retry"
+   ],
+   "overallFeedback": "Feedback",
+   "scoreBar": "You got 2 out of 2 points 2/2",
+   "dialog": null,
+   "focus": "Retry",
+   "savedState": [
+    "one",
+    "four"
+   ],
+   "answered": [
+    {
+     "result": {
+      "score": {
+       "min": 0,
+       "max": 2,
+       "raw": 2,
+       "scaled": 1
+      },
+      "completion": true,
+      "response": "one[,]four"
+     },
+     "definition": {
+      "extensions": {
+       "https://h5p.org/x-api/case-sensitivity": false,
+       "https://h5p.org/x-api/alternatives": [
+        [
+         "one"
+        ],
+        [
+         "four"
+        ]
+       ]
+      },
+      "name": {
+       "en-US": "Harness"
+      },
+      "description": {
+       "en-US": "<p><p>Fill in the missing words.</p>\n</p><p>A __________ B __________ C __________</p>\n"
+      },
+      "type": "http://adlnet.gov/expapi/activities/cmi.interaction",
+      "interactionType": "fill-in",
+      "correctResponsesPattern": [
+       "{case_matters=false}one[,]four"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

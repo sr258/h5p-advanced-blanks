@@ -1,0 +1,13 @@
+{
+    "shows": "More entries than gaps, and more gaps than answers",
+    "format": "1.1",
+    "steps": [
+        {
+            "answer": [
+                "one",
+                "four"
+            ]
+        },
+        "check"
+    ]
+}

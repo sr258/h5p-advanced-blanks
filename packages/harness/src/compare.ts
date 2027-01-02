@@ -48,6 +48,7 @@ const intended: [fixture: string, versions: string[], what: string[]][] = [
     ['exclamation-marks-unused', all, ['text']],
     // REQ-EDT-04: two underscores instead of three, because three are a gap
     ['exclamation-marks-fit', all, ['text', 'feedback, passage']],
+    ['exclamation-marks-skipped', all, ['text']],
     // REQ-HLT-02: valid HTML, and formatting instead of visible tags
     ['highlights-formatted', all, ['text']],
     ['highlights-formatted', ndla, ['feedback, passage']],

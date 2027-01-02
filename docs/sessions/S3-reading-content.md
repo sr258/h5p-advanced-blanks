@@ -1,6 +1,6 @@
 # S3: Reading content
 
-Phase: sign-off
+Phase: review (changes after the sign-off talk)
 Branch: `session/s3-reading-content`, base: `94e23df`
 
 ## Plan
@@ -140,12 +140,19 @@ against `semantics.json` in the same way (read, not run).
 | 4 | The comparison doesn't notice a wrong passage if it was highlighted before | fixed |
 | 4 | Some rules have no test: unused entries with only wrong answers, empty wrong answers, entries that offer nothing | tests added |
 | 4 | Question: an empty paragraph with `&nbsp;` splits a passage | fixed, it counts as white space |
-| 5 | Old content with more entries than gaps and more gaps than answers can lose an answer: `A ___ B ___ C ___` with `one`, empty, empty, `four` has 2 points in 1.1 and 1 with us | accepted, open |
-| 5 | No test protects the rule "nothing changes if the old reading fits". The code is right | accepted, open |
-| 5 | Problems of old content count entries after the upgrade, which moves unused ones to the end. `npm run read` then names another entry than the file | accepted, open |
+| 5 | Old content with more entries than gaps and more gaps than answers can lose an answer: `A ___ B ___ C ___` with `one`, empty, empty, `four` has 2 points in 1.1 and 1 with us | fixed after the handover, on Sebastian's request, with a test |
+| 5 | No test protects the rule "nothing changes if the old reading fits". The code is right | fixed after the handover, on Sebastian's request, with a test |
+| 5 | Problems of old content count entries after the upgrade, which moves unused ones to the end. `npm run read` then names another entry than the file | fixed after the handover, on Sebastian's request, with a test |
 
-Round 5 was the last one, so its findings aren't fixed. Findings per round (code + behaviour): 6 + 6, 4 + 4, 2 + 3, 3 + 1, 3 + 0.
+Round 5 was the last one, so its findings were fixed only after Sebastian said so (2027-01-02, "Fix the issues"). Findings per round (code + behaviour): 6 + 6, 4 + 4, 2 + 3, 3 + 1, 3 + 0.
 Some were reported by both. All checks passed on the final code.
+
+### After the handover
+
+New count, for the changes since `9a1d2bf`. New fixtures: `missing-answer-last` and `exclamation-marks-skipped`.
+
+| Round | Finding | Answer |
+| --- | --- | --- |
 
 ## Sign-off
 
@@ -163,7 +170,6 @@ Some were reported by both. All checks passed on the final code.
 
 **Open:**
 
-- The three findings of round 5.
 - In 1.1, a correct answer that is only `/` or a space makes a blank that should stay empty. We hide it, and it doesn't count.
   This follows from the decision about the slash, but it wasn't asked for this case.
 - Not known: why the browsers of all workers closed once in one of the full runs.

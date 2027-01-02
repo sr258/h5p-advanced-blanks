@@ -1,0 +1,13 @@
+{
+    "shows": "An empty entry, and a gap between exclamation marks",
+    "format": "1.1",
+    "steps": [
+        {
+            "answer": [
+                "went",
+                "did"
+            ]
+        },
+        "check"
+    ]
+}

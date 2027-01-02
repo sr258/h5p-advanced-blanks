@@ -191,13 +191,14 @@ const textOf = (html: string): string =>
 /**
  * Old versions give the gaps to the entries one after the other, without skipped entries and gaps
  * inside of passages. If that leaves no gap or answer over, the author saw a working exercise, and
- * nothing changes. Otherwise each answer belongs to the gap it was written for. Gaps inside of passages
- * only count if there are entries for all gaps. If not, the author didn't mean them.
+ * nothing changes. Otherwise each answer belongs to the gap it was written for, unless that leaves an
+ * answer without a gap. Gaps inside of passages only count if there are entries for all gaps. If not, the
+ * author didn't mean them.
  */
 function convertBlanks(
     text: string,
     entries: OldBlank[]
-): { text: string; blanks: StoredBlank[] } {
+): { text: string; blanks: OldBlank[] } {
     const used = entries.filter(({ isSkipped }) => !isSkipped);
     const skipped = entries.filter(({ isSkipped }) => isSkipped);
     const asBefore = convertText(text, false);
@@ -207,10 +208,13 @@ function convertBlanks(
         gapsIn(withAllGaps) <= entries.length
             ? withAllGaps
             : asBefore;
-    const keepsPlaces = gapsIn(converted) > used.length;
+    const gaps = gapsIn(converted);
+    const keepsPlaces =
+        gaps > used.length &&
+        entries.slice(gaps).every(({ isSkipped }) => isSkipped);
     return {
         text: converted,
-        blanks: (keepsPlaces
+        blanks: keepsPlaces
             ? entries
             : // At the end they take no gap, but what the author wrote isn't lost
               [
@@ -221,7 +225,6 @@ function convertBlanks(
                           blank.alternativesList.length > 0
                   )
               ]
-        ).map(({ blank }) => blank)
     };
 }
 
@@ -281,9 +284,17 @@ export function readMedia(
 }
 
 /** Gives content in our format. Content that is already in it stays the same. Never changes `params`. */
-export function upgradeContent(params: unknown): StoredContent {
+export const upgradeContent = (params: unknown): StoredContent =>
+    upgradeWithOrder(params).content;
+
+/** `order` has the position in the original list for each entry, because some entries move. */
+export function upgradeWithOrder(params: unknown): {
+    content: StoredContent;
+    order: number[];
+} {
     if (isOurs(params)) {
-        return params;
+        const entries = list(object(params.content)['blanksList']);
+        return { content: params, order: entries.map((_, entry) => entry) };
     }
     const old = object(params);
     const behaviour = object(old['behaviour']);
@@ -296,17 +307,20 @@ export function upgradeContent(params: unknown): StoredContent {
             (entry) =>
                 Array.isArray(entry) || 'alternativesList' in object(entry)
         );
+    const oldBlanks = entries.map((entry) =>
+        readBlank(entry, behaviour['mode'])
+    );
     const { text, blanks } = convertBlanks(
         string(content['blanksText']),
-        entries.map((entry) => readBlank(entry, behaviour['mode']))
+        oldBlanks
     );
-    return {
+    const upgraded = {
         ...old,
         media: readMedia(object(old['media']), behaviour),
         content: {
             task: string(content['task']),
             blanksText: text,
-            blanksList: blanks
+            blanksList: blanks.map(({ blank }) => blank)
         },
         snippets: list(old['snippets'])
             .map(object)
@@ -315,5 +329,9 @@ export function upgradeContent(params: unknown): StoredContent {
                 snippetText: string(snippet['snippetText'])
             })),
         behaviour: convertBehaviour(behaviour, isNdla)
+    };
+    return {
+        content: upgraded,
+        order: blanks.map((blank) => oldBlanks.indexOf(blank))
     };
 }

@@ -13,7 +13,7 @@ import {
 } from './format.ts';
 import { insertSnippets } from './snippets.ts';
 import { cleanText, decodeEntities, escapeHtml, parseNumber } from './text.ts';
-import { isObject, list, readMedia, upgradeContent } from './upgrade.ts';
+import { isObject, list, readMedia, upgradeWithOrder } from './upgrade.ts';
 
 /** A feedback or a hint */
 export interface Message {
@@ -29,7 +29,7 @@ export interface WrongAnswer {
 }
 
 export interface Blank {
-    /** Position in the stored list */
+    /** Position in the list of the content that was read, also if the upgrade moves it */
     entry: number;
     mode: 'typing' | 'typingNumber' | 'selection';
     /** At least one. The first one is shown as the solution. */
@@ -48,7 +48,10 @@ export interface Blank {
 /** What a message belongs to. Any other answer is the one without text. */
 type MessageOwner = { of: 'hint' } | { of: 'feedback'; answer: string };
 
-/** `entry` is a position in the stored list, `gap` one in the text. Both start with 0. */
+/**
+ * `entry` is a position in the list of the content that was read, also if the upgrade moves it, and `gap`
+ * one in the text. Both start with 0.
+ */
 export type Problem =
     /** The learner doesn't see this gap */
     | { type: 'gap without answer'; gap: number }
@@ -258,7 +261,8 @@ function readBlank(
 }
 
 export function readContent(params: unknown): Exercise {
-    const stored = upgradeContent(params);
+    const { content: stored, order } = upgradeWithOrder(params);
+    const original = (entry: number) => order[entry] ?? entry;
     const content: Record<string, unknown> = isObject(stored.content)
         ? stored.content
         : {};
@@ -317,13 +321,22 @@ export function readContent(params: unknown): Exercise {
             if (blank !== undefined) {
                 return [{ blank }];
             }
-            return unsupported.has(part.gap) ? [{ unsupported: part.gap }] : [];
+            return unsupported.has(part.gap)
+                ? [{ unsupported: original(part.gap) }]
+                : [];
         }),
         passages: cloze.passages,
-        blanks,
+        blanks: blanks.map((blank) => ({
+            ...blank,
+            entry: original(blank.entry)
+        })),
         correctAnswers: [...new Set(entries.flatMap(correctAnswersOf))],
         media: readMedia(isObject(stored.media) ? stored.media : {}, {}),
         behaviour,
-        problems
+        problems: problems.map((problem) =>
+            'entry' in problem
+                ? { ...problem, entry: original(problem.entry) }
+                : problem
+        )
     };
 }

@@ -450,7 +450,9 @@ describe('gaps and answers that do not line up', () => {
         ['A ___ B ___ C ___', ['one', '', 'three'], 'A [one] B  C [three]'],
         // More gaps or answers than the other
         ['A ___ B ___', ['one'], 'A [one] B '],
-        ['A ___', ['one', 'two'], 'A [one]']
+        ['A ___', ['one', 'two'], 'A [one]'],
+        // If the entries kept their place, the last answer would have no gap
+        ['A ___ B ___ C ___', ['one', '', '', 'four'], 'A [one] B [four] C ']
     ])('REQ-EDT-04: %s with %j is %s', (html, answers, expected) => {
         expect(look(old(html, answers))).toBe(expected);
     });
@@ -477,6 +479,12 @@ describe('gaps and answers that do not line up', () => {
             'Stop!! Fill the ___ now!! She ___. He ___. I ___.',
             ['went', '', 'did'],
             'Stop Fill the __ now She [went]. He . I [did].'
+        ],
+        // The same, and there are entries for all gaps
+        [
+            'Stop!! ___ Go!! She ___. He ___.',
+            ['went', '', 'did'],
+            'Stop __ Go She [went]. He [did].'
         ],
         // Not enough entries for all gaps
         [
@@ -575,6 +583,50 @@ describe('gaps and answers that do not line up', () => {
             { unsupported: 0 }
         ]);
         expect(several('global', 'typing')).toEqual(['A ', { blank: 0 }]);
+    });
+
+    it('REQ-EDT-04: blanks and problems name the entry of the original', () => {
+        const read = (blanksList: unknown[]) =>
+            readContent({
+                content: { blanksText: 'A ___ B ___', blanksList }
+            });
+        const { blanks, problems } = read([
+            { hint: 'Not used' },
+            { correctAnswerText: 'one' },
+            {},
+            {
+                correctAnswerText: 'two',
+                incorrectAnswersList: [
+                    {
+                        incorrectAnswerText: 'x',
+                        showHighlight: true,
+                        highlight: 1
+                    }
+                ]
+            }
+        ]);
+        expect(blanks.map(({ entry }) => entry)).toEqual([1, 3]);
+        expect(problems).toEqual([
+            { type: 'missing passage', entry: 3, of: 'feedback', answer: 'x' },
+            { type: 'answer without gap', entry: 0 }
+        ]);
+        const several = read([
+            { alternativesList: [] },
+            {
+                mode: 'selectionMultiple',
+                alternativesList: [{ text: 'one', isCorrect: true }]
+            },
+            { alternativesList: [{ text: 'two', isCorrect: true }] }
+        ]);
+        expect(several.text).toEqual([
+            'A ',
+            { unsupported: 1 },
+            ' B ',
+            { blank: 0 }
+        ]);
+        expect(several.problems).toEqual([
+            { type: 'several options', entry: 1 }
+        ]);
     });
 
     it('REQ-EDT-04: what the author wrote for an unused entry is kept', () => {
