@@ -1,6 +1,6 @@
 # S3: Reading content
 
-Phase: review (changes after the sign-off talk)
+Phase: sign-off
 Branch: `session/s3-reading-content`, base: `94e23df`
 
 ## Plan
@@ -158,6 +158,13 @@ New count, for the changes since `9a1d2bf`. New fixtures: `missing-answer-last` 
 | 1 | An unused entry that moves to the end can take a gap that is left over, and become a blank (both) | fixed: an empty entry fills the gap. New fixture `ndla-1.5-unused` |
 | 1 | Question: REQ-EDT-04 doesn't name the exception if an answer would have no gap | open for the sign-off, with a suggested wording |
 | 1 | Found while fixing: the comparison excused the whole text of fixtures with `!!`, which hid the first finding | fixed: only the two underscores are excused |
+| 2 | An entry of 1.5 whose first correct answer is empty is a blank in its own place, and 1.5.1 skips it | rejected: "Intended differences" has it (1.5 only counts the first correct answer, ours all), and the author wrote it for this gap. It only happens if gaps and answers don't line up |
+| 2 | The number in "gap without answer" doesn't count gaps in passages that stay text, so the file has another one | documented in `content-format.md`. Only this message is concerned |
+| 2 | The numbers of tests in this file are outdated | fixed |
+
+Findings per round (code + behaviour): 2 + 2, 2 + 1. After round 2 only documentation changed, which nobody has reviewed. One
+reviewer compared 150,000 random exercises with the rules of 1.1: the same wherever gaps and answers line up, and never fewer
+blanks.
 
 ## Sign-off
 
@@ -180,7 +187,7 @@ New count, for the changes since `9a1d2bf`. New fixtures: `missing-answer-last` 
   then, the exercise is read as before."
 - Not known: why the browsers of all workers closed once in one of the full runs.
 
-**Checked / not checked:** `npm run check` passes with 755 unit tests and 309 browser tests. What we read is compared with all
+**Checked / not checked:** `npm run check` passes with 779 unit tests and 322 browser tests. What we read is compared with all
 recordings, also after NDLA's upgrades. The ten real packages are read like 1.1.0. Not checked: what H5P's text editor does with
 `<mark>` (S5), H5P's PHP code, and CI on GitHub, because nothing was pushed.
 

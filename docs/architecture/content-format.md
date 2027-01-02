@@ -98,7 +98,8 @@ In all old versions:
 
   A gap in a passage that doesn't count gets two underscores, so that it isn't one. If answers follow each other, unused
   entries move behind the last gap, or are left out if they are empty. An empty entry fills each gap that is left over.
-  Blanks and problems in the model name the position in the content that was read.
+  Blanks and problems in the model name the position of an entry in the content that was read. Gaps are counted in the
+  upgraded text, where a gap in a passage that stays text isn't one.
 - **Empty answers** from a slash at the start or end are left out, and wrong answers with neither text, feedback nor highlight.
 - **Missing switches** are off, as the old versions read them. Only the random order is on.
 - **Hints:** if several correct answers of NDLA have one, the first is used.
