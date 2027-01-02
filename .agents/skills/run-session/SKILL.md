@@ -69,7 +69,8 @@ depend on it. If all remaining tasks depend on it, go to phase 3 with what is th
 For each task:
 
 1. Write tests from the acceptance criteria, with the requirement id in the title if there is one. A check or
-   validator also needs tests with bad input. See them fail for the right reason.
+   validator also needs tests with bad input. If a rule combines several cases, test every small mix of them instead of
+   single examples. See the tests fail for the right reason.
 2. Implement the smallest solution that passes.
 3. Run the checks that concern it. Look at visible changes in the running harness.
 4. Update the architecture page and write an ADR if it limits later work.
@@ -100,7 +101,8 @@ that.
 
 ## 4. Sign-off (Abnahme)
 
-Mark the session 👀 in the plan and hand over, short and in this order:
+Run each step of "How to check it" yourself, and compare its result with what the handover says, also what it says about
+older versions. Then mark the session 👀 in the plan and hand over, short and in this order:
 
 1. What works now, by requirement id
 2. **How to check it:** the command to start, then steps with the expected result, at most ten minutes

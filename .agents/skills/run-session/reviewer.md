@@ -9,6 +9,8 @@ with these changes.
 - **Read-only.** Don't change, commit, push or stash anything in the repository. You may run tests and try things
   in a temporary directory outside of it. The temporary folder may be small and held in memory: make few
   copies and delete them when you are done.
+- **Leave others alone.** Another reviewer works at the same time. Stop only processes and delete only files that you started
+  or made yourself. Don't run the whole browser suite; the coordinator did that. Single browser tests are fine.
 - **Decisions by the user** in the session file are not findings, unless the code does something else.
 - **Assumptions** in the session file are open to review. Say so if one is wrong.
 - **Rejected findings** in your prompt: repeat one only if you can show that the reason is wrong.

@@ -191,7 +191,7 @@ recordings, also after NDLA's upgrades. The ten real packages are read like 1.1.
 
 **Result:** 2027-01-02, "Abgenommen".
 
-**Better next time:** (suggested, not decided yet)
+**Better next time:** (all six are done with consent)
 
 - When a rule combines several cases, test every small mix from the start instead of single examples. The rule for gaps and
   answers that don't line up had findings in most rounds; the test with all mixes takes less than a second. One sentence in

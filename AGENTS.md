@@ -32,6 +32,7 @@ Don't improve it; build the new code in `packages/`.
 3. **Existing content must keep working.** Content made with any earlier version must load, look the
    same to learners and score the same. Changes to stored data need the `change-content-format` skill.
 4. **Never change a recorded reference to make a test pass.** Intended differences are listed with a reason.
+   Such an entry excuses only what it names, not the whole text or result around it.
 5. **Every bug fix has a test that failed before the fix.**
 6. **Lumi only.** Develop and test on `@lumieducation/h5p-server` and `h5p-express`. Never use the PHP
    implementation. Those packages are GPL-3 and this project is MIT: dev dependencies only, never bundled.
@@ -79,10 +80,11 @@ npm run test:e2e             # pack, then Playwright tests in the Lumi harness; 
 npm run harness              # local Lumi server with the old versions and all fixtures
 npm run harness:show -- <fixture> <version>  # play a fixture, print the result, take pictures
 npm run read -- <fixture or .h5p file>  # print how packages/core reads an exercise
-npm run record               # add recordings that are missing; never changes one
+npm run record               # add recordings that are missing; never changes one; -- -g <fixture> for some (seconds)
 ```
 
-A requirement counts as tested if the title of a test names its id. Then remove the id from the list.
+A requirement counts as tested if the title of a test names its id. Then remove the id from the list, or write
+`<id> partly: <what is missing>` if the tests don't cover all of its criteria yet.
 The first e2e run downloads and builds the old versions into `~/.cache/h5p-advanced-blanks`. It needs a browser:
 `npm run harness:setup` installs both.
 

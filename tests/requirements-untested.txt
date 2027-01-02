@@ -1,15 +1,25 @@
-# Requirements without a test. The list only shrinks: remove an id when a test names it.
+# Requirements without a test, or "<id> partly: <what is missing>" if only a part is tested. The list only shrinks:
+# when a test names an id, remove it or write what is missing. When everything is tested, remove it.
 REQ-ANS-01
+REQ-ANS-02 partly: comparing what learners enter, and the author's spelling after the check
+REQ-ANS-03 partly: points for each correct answer, and none for an empty blank
 REQ-ANS-04
 REQ-ANS-05
+REQ-ANS-06 partly: modes in the player, and what learners see and can do with several options
+REQ-ANS-07 partly: comparing numbers, and the tolerance
 REQ-CHK-01
 REQ-CHK-02
+REQ-CHK-03 partly: locking, "Retry", the solution and coming back in the player
 REQ-FBK-01
 REQ-FBK-02
 REQ-FBK-03
+REQ-FBK-04 partly: when it applies in the player, and its name in the editor
+REQ-HLT-01 partly: the highlight in the player, and that nothing gives it away before
+REQ-HLT-02 partly: the link in the editor, and what the author is told
 REQ-FBK-05
 REQ-SCO-01
 REQ-SCO-02
+REQ-SCO-03 partly: the option itself
 REQ-SOL-01
 REQ-SOL-02
 REQ-RET-01
@@ -20,6 +30,8 @@ REQ-A11Y-01
 REQ-UI-01
 REQ-INT-01
 REQ-L10N-01
+REQ-CNT-01 partly: text, medium and the message without blanks in the player, and the fields in the editor
 REQ-EDT-01
 REQ-EDT-02
 REQ-EDT-03
+REQ-EDT-04 partly: points, the upgrade on the server, and our editor
