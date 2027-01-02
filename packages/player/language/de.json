@@ -1,7 +1,336 @@
 {
     "semantics": [
         {
-            "label": "Text"
+            "label": "Medium",
+            "fields": [
+                {
+                    "label": "Typ",
+                    "description": "Medium, das wahlweise oberhalb der Aufgabe angezeigt wird."
+                },
+                {
+                    "label": "Bildzoom deaktivieren"
+                }
+            ]
+        },
+        {
+            "label": "Inhalt",
+            "fields": [
+                {
+                    "label": "Aufgabenbeschreibung",
+                    "default": "Trage die fehlenden Wörter ein.",
+                    "description": "Eine Anleitung, die dem Nutzer erklärt, wie die Aufgabe zu beantworten ist."
+                },
+                {
+                    "label": "Text mit Lücken",
+                    "description": "Lücken werden durch drei oder mehr Unterstriche gekennzeichnet."
+                },
+                {
+                    "label": "Lücken",
+                    "entity": "Lücke",
+                    "field": {
+                        "label": "Lücke",
+                        "fields": [
+                            {
+                                "label": "Antwortmodus",
+                                "options": [
+                                    {
+                                        "label": "Wie in der ganzen Aufgabe"
+                                    },
+                                    {
+                                        "label": "Text eintippen"
+                                    },
+                                    {
+                                        "label": "Zahl eintippen"
+                                    },
+                                    {
+                                        "label": "Eine Möglichkeit auswählen"
+                                    },
+                                    {
+                                        "label": "Mehrere Möglichkeiten auswählen (wird noch nicht unterstützt)"
+                                    }
+                                ]
+                            },
+                            {
+                                "label": "Tipp"
+                            },
+                            {
+                                "label": "Position der Hervorhebung, die mit dem Tipp angezeigt wird",
+                                "description": "-1 ist die nächste Hervorhebung vor der Lücke, -2 die davor, 1 die erste nach der Lücke."
+                            },
+                            {
+                                "label": "Toleranz bei Zahlen",
+                                "description": "Antworten, die höchstens so weit abweichen, sind noch richtig."
+                            },
+                            {
+                                "label": "Antworten",
+                                "entity": "Antwort",
+                                "field": {
+                                    "label": "Antwort",
+                                    "fields": [
+                                        {
+                                            "label": "Antwort",
+                                            "description": "Eine falsche Antwort ohne Text gilt für jede andere Antwort."
+                                        },
+                                        {
+                                            "label": "Richtig"
+                                        },
+                                        {
+                                            "label": "Wenn die Antwort falsch ist",
+                                            "fields": [
+                                                {
+                                                    "label": "Rückmeldung",
+                                                    "description": "Die Rückmeldung sollte dabei helfen, die richtige Antwort zu finden, und auf die eingegebene Antwort eingehen."
+                                                },
+                                                {
+                                                    "label": "Mit der Rückmeldung eine Hervorhebung im Text anzeigen"
+                                                },
+                                                {
+                                                    "label": "Position der Hervorhebung",
+                                                    "description": "-1 ist die nächste Hervorhebung vor der Lücke, -2 die davor, 1 die erste nach der Lücke."
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                }
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "label": "Textbausteine",
+            "fields": [
+                {
+                    "label": "Textbausteinliste",
+                    "description": "Textbausteine kannst du in Rückmeldungen und Tipps einfügen, indem du dort @Name eingibst.",
+                    "entity": "Textbaustein",
+                    "field": {
+                        "label": "Textbaustein",
+                        "fields": [
+                            {
+                                "label": "Name",
+                                "description": "Nur Buchstaben ohne Umlaute, Ziffern und Unterstriche."
+                            },
+                            {
+                                "label": "Text"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "label": "Gesamtrückmeldung",
+            "fields": [
+                {
+                    "widgets": [
+                        {
+                            "label": "Voreinstellung"
+                        }
+                    ],
+                    "label": "Lege Rückmeldungen für einzelne Punktebereiche fest",
+                    "description": "Klicke auf den \"Bereich hinzufügen\"-Button, um so viele Bereiche hinzuzufügen, wie du brauchst. Beispiel: 0-20% Schlechte Punktzahl, 21-91% Durchschnittliche Punktzahl, 91-100% Großartige Punktzahl!",
+                    "entity": "Bereich",
+                    "field": {
+                        "fields": [
+                            {
+                                "label": "Punktebereich"
+                            },
+                            {},
+                            {
+                                "label": "Rückmeldung für jeweiligen Punktebereich",
+                                "placeholder": "Trage die Rückmeldung ein"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "label": "Verhaltenseinstellungen",
+            "description": "Diese Optionen legen fest, wie die Aufgabe im Detail funktioniert.",
+            "fields": [
+                {
+                    "label": "Antwortmodus",
+                    "options": [
+                        {
+                            "label": "Text eintippen"
+                        },
+                        {
+                            "label": "Zahl eintippen"
+                        },
+                        {
+                            "label": "Eine Möglichkeit auswählen"
+                        },
+                        {
+                            "label": "Mehrere Möglichkeiten auswählen (wird noch nicht unterstützt)"
+                        }
+                    ]
+                },
+                {
+                    "label": "Einstellungen für die Auswahl",
+                    "fields": [
+                        {
+                            "label": "Angebotene Möglichkeiten",
+                            "options": [
+                                {
+                                    "label": "Die falschen Antworten der Lücke"
+                                },
+                                {
+                                    "label": "Die richtigen Antworten aller anderen Lücken"
+                                }
+                            ]
+                        },
+                        {
+                            "label": "Zufällige Reihenfolge"
+                        },
+                        {
+                            "label": "Höchstzahl der Möglichkeiten, wenn sie aus anderen Lücken kommen",
+                            "description": "Gib 0 ein, um keine Begrenzung zu setzen."
+                        }
+                    ]
+                },
+                {
+                    "label": "Einstellungen für das Eintippen",
+                    "fields": [
+                        {
+                            "label": "Tippfehler",
+                            "options": [
+                                {
+                                    "label": "Als richtige Antwort akzeptieren"
+                                },
+                                {
+                                    "label": "Vor dem Fehler warnen"
+                                },
+                                {
+                                    "label": "Wie jeden anderen Fehler behandeln"
+                                }
+                            ]
+                        },
+                        {
+                            "label": "Auf Groß-/Kleinschreibung achten",
+                            "description": "Eine andere Groß- oder Kleinschreibung als in der Lösung gilt als Fehler."
+                        }
+                    ]
+                },
+                {
+                    "label": "Antworten nach Eingabe automatisch prüfen"
+                },
+                {
+                    "label": "Nach dem Überprüfen",
+                    "description": "Das hat keine Wirkung, wenn Antworten automatisch geprüft werden.",
+                    "options": [
+                        {
+                            "label": "Antworten können verbessert werden"
+                        },
+                        {
+                            "label": "Antworten sind bis zum Wiederholen gesperrt"
+                        }
+                    ]
+                },
+                {
+                    "label": "Nur die erste Antwort zählt",
+                    "description": "Ein verbesserter Fehler gibt keinen Punkt."
+                },
+                {
+                    "label": "\"Lösung anzeigen\"-Button anzeigen"
+                },
+                {
+                    "label": "Alle Lücken müssen ausgefüllt sein, bevor die Lösung angesehen werden kann"
+                },
+                {
+                    "label": "\"Wiederholen\" zulassen"
+                },
+                {
+                    "label": "\"Wiederholen\" bei voller Punktzahl ausblenden"
+                },
+                {
+                    "label": "\"Überprüfen\"-Button anzeigen"
+                },
+                {
+                    "label": "Bestätigungsdialog beim Klicken auf \"Überprüfen\" anzeigen",
+                    "description": "Das hat keine Wirkung, wenn Antworten automatisch geprüft werden."
+                },
+                {
+                    "label": "Bestätigungsdialog beim Klicken auf \"Wiederholen\" anzeigen"
+                }
+            ]
+        },
+        {
+            "label": "Beschriftung des \"Lösung anzeigen\"-Buttons",
+            "default": "Lösung anzeigen"
+        },
+        {
+            "label": "Beschriftung des \"Wiederholen\"-Buttons",
+            "default": "Wiederholen"
+        },
+        {
+            "label": "Beschriftung des \"Überprüfen\"-Buttons",
+            "default": "Überprüfen"
+        },
+        {
+            "label": "Text der \"Nicht ausgefüllt\"-Nachricht",
+            "default": "Bitte fülle alle Lücken aus, um die Lösung ansehen zu können"
+        },
+        {
+            "label": "Beschriftung des Tipp-Symbols",
+            "default": "Tipp"
+        },
+        {
+            "label": "Warnung bei Tippfehlern",
+            "description": "Diese Nachricht wird angezeigt, wenn ein Tippfehler erkannt wurde. Indem du @mistake in die Warnung einfügst, kannst du genauere Informationen zu dem Fehler geben.",
+            "default": "Überprüfe die Rechtschreibung: @mistake"
+        },
+        {
+            "label": "Nachricht, wenn es keine Lücken gibt",
+            "default": "Es wurden für diese Aufgabe noch keine Lücken angelegt."
+        },
+        {
+            "label": "Bestätigungsdialog beim Prüfen",
+            "fields": [
+                {
+                    "label": "Text der Überschrift",
+                    "default": "Beenden?"
+                },
+                {
+                    "label": "Text des Hauptteils",
+                    "default": "Ganz sicher beenden?"
+                },
+                {
+                    "label": "Beschriftung des \"Abbrechen\"-Buttons",
+                    "default": "Abbrechen"
+                },
+                {
+                    "label": "Beschriftung des \"Beenden\"-Buttons",
+                    "default": "Beenden"
+                }
+            ]
+        },
+        {
+            "label": "Bestätigungsdialog beim Wiederholen",
+            "fields": [
+                {
+                    "label": "Text der Überschrift",
+                    "default": "Wiederholen?"
+                },
+                {
+                    "label": "Text des Hauptteils",
+                    "default": "Ganz sicher wiederholen?"
+                },
+                {
+                    "label": "Beschriftung des \"Abbrechen\"-Buttons",
+                    "default": "Abbrechen"
+                },
+                {
+                    "label": "Beschriftung des \"Bestätigen\"-Buttons",
+                    "default": "Bestätigen"
+                }
+            ]
+        },
+        {
+            "label": "Anzeigetext als Ersatz für den Punktebalken in Vorlesewerkzeugen (Barrierefreiheit)",
+            "default": "Du hast :num von :total Punkten erreicht"
         }
     ]
 }

@@ -52,6 +52,47 @@ describe('checkRequirements', () => {
         );
     });
 
+    it('accepts a requirement that is partly tested and says what is missing', () => {
+        expect(
+            check(
+                ['REQ-AA-1: reads it'],
+                'REQ-AA-1 partly: the player\nREQ-AA-10',
+                { untested: 'REQ-AA-1\nREQ-AA-10' }
+            )
+        ).toBe('');
+    });
+
+    it.each(['partly', 'partly:', 'the player'])(
+        'reports an id with %j, because it does not say what is missing',
+        (rest) => {
+            expect(
+                check(['REQ-AA-1: reads it'], `REQ-AA-1 ${rest}\nREQ-AA-10`)
+            ).toMatch(
+                /"REQ-AA-1.*" should be "<id>" or "<id> partly: <what is missing>"/
+            );
+        }
+    );
+
+    it('reports a requirement that is called partly tested without a test', () => {
+        expect(check([], 'REQ-AA-1 partly: the player\nREQ-AA-10')).toMatch(
+            /REQ-AA-1 has no test, but is listed as partly tested/
+        );
+    });
+
+    it('reports a requirement that had more tests before', () => {
+        const before = { untested: 'REQ-AA-1 partly: the player\nREQ-AA-10' };
+        expect(check([], 'REQ-AA-1\nREQ-AA-10', before)).toMatch(
+            /REQ-AA-1 was added/
+        );
+        expect(
+            check(
+                ['REQ-AA-1: reads it'],
+                'REQ-AA-1 partly: the player\nREQ-AA-10',
+                { untested: 'REQ-AA-10' }
+            )
+        ).toMatch(/REQ-AA-1 was added/);
+    });
+
     it('reports an id that is put back on the list', () => {
         const result = check([], 'REQ-AA-1\nREQ-AA-10', {
             untested: 'REQ-AA-10'

@@ -3,6 +3,7 @@
 // Plays real exercises in the version they came with and in all others, and lists where the results
 // differ. Only for this machine: the packages are private, so nothing of them may be committed.
 import { chromium } from '@playwright/test';
+import { differences, kindsOf } from './compare.ts';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import {
@@ -59,6 +60,9 @@ if (files.length > 0) {
         { same: number; different: number; impossible: number }
     >();
 
+    /** How often our own code reads the same as 1.1.0 shows */
+    const readings = { same: 0, different: 0 };
+
     const playPackage = async (file: string) => {
         const name = path.basename(file, '.h5p');
         const { format, params } = readPackage(file, path.join(media, name));
@@ -93,7 +97,25 @@ if (files.length > 0) {
                 await player.open(
                     `${(version === own ? original : pinned).url}/exercise/${id}`
                 );
+                const exercise = await player.describe();
                 played[version] = await player.play(steps);
+                if (version === '1.1.0') {
+                    const found = differences(params, {
+                        exercise,
+                        moments: played[version]
+                    });
+                    readings[found.length === 0 ? 'same' : 'different']++;
+                    if (found.length > 0) {
+                        console.log(
+                            `${name}: we read it differently: ${kindsOf(found).join('; ')}`
+                        );
+                        mkdirSync(results, { recursive: true });
+                        writeFileSync(
+                            path.join(results, `${name}.reading.txt`),
+                            found.join('\n')
+                        );
+                    }
+                }
             } catch (error) {
                 if (!(error instanceof DoesNotStart)) {
                     throw error;
@@ -183,6 +205,9 @@ if (files.length > 0) {
                 `  ${label}: the same in ${same}, different in ${different}, not possible in ${impossible}`
             );
         }
+        console.log(
+            `Our code reads ${readings.same} like 1.1.0 and ${readings.different} differently.`
+        );
         console.log(`Details: ${results}`);
     } finally {
         await browser.close();

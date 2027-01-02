@@ -1,0 +1,13 @@
+{
+    "shows": "An empty entry that the text has no gap for",
+    "format": "1.1",
+    "steps": [
+        {
+            "answer": [
+                "one",
+                "two"
+            ]
+        },
+        "check"
+    ]
+}

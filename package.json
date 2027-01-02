@@ -24,7 +24,8 @@
         "record": "RECORD=1 playwright test references",
         "test:real": "node packages/harness/src/real.ts",
         "package:checked": "npm run pack && concurrently -g npm:check:size npm:e2e",
-        "harness:show": "node packages/harness/src/show.ts"
+        "harness:show": "node packages/harness/src/show.ts",
+        "read": "node packages/harness/src/read.ts"
     },
     "repository": {
         "type": "git",

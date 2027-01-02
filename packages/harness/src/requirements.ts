@@ -1,5 +1,5 @@
 /**
- * Every requirement is named by a test, or listed as untested. The list only shrinks.
+ * Every requirement is named by a test, or listed as untested or as partly tested. The list only shrinks.
  */
 export interface Snapshot {
     /** Content of docs/REQUIREMENTS.md */
@@ -49,11 +49,25 @@ const definedIds = (markdown: string) =>
         (match) => match[1] ?? ''
     );
 
-const listedIds = (list: string) =>
+interface Entry {
+    id: string;
+    /** It has a test, but not for everything */
+    isPartly: boolean;
+    line: string;
+    isValid: boolean;
+}
+
+/** Each line is "REQ-ABC-01" or "REQ-ABC-01 partly: what is missing" */
+const entriesOf = (list: string): Entry[] =>
     list
         .split('\n')
         .map((line) => line.trim())
-        .filter((line) => line !== '' && !line.startsWith('#'));
+        .filter((line) => line !== '' && !line.startsWith('#'))
+        .map((line) => {
+            const [id = '', ...rest] = line.split(/\s+/);
+            const isPartly = /^partly: \S/.test(rest.join(' '));
+            return { id, isPartly, line, isValid: isPartly || !rest.length };
+        });
 
 export function checkRequirements({
     requirements,
@@ -63,7 +77,8 @@ export function checkRequirements({
 }: Input): string[] {
     const errors: string[] = [];
     const defined = new Set(definedIds(requirements));
-    const listed = listedIds(untested);
+    const entries = entriesOf(untested);
+    const listed = entries.map(({ id }) => id);
     const tested = new Set(
         testNames.flatMap((name) => name.match(/REQ-[A-Z0-9]+-\d+/g) ?? [])
     );
@@ -75,15 +90,21 @@ export function checkRequirements({
             );
         }
     }
-    listed.forEach((id, index) => {
-        if (listed.indexOf(id) !== index) {
+    entries.forEach(({ id, isPartly, line, isValid }, index) => {
+        if (!isValid) {
+            errors.push(
+                `"${line}" should be "<id>" or "<id> partly: <what is missing>"`
+            );
+        } else if (listed.indexOf(id) !== index) {
             errors.push(`${id} is listed twice`);
         } else if (!defined.has(id)) {
             errors.push(`${id} doesn't exist, but is listed as untested`);
-        } else if (tested.has(id)) {
+        } else if (tested.has(id) && !isPartly) {
             errors.push(
-                `${id} has a test. Remove it from the list of untested requirements.`
+                `${id} has a test. Remove it from the list of untested requirements, or write "${id} partly: <what is missing>".`
             );
+        } else if (!tested.has(id) && isPartly) {
+            errors.push(`${id} has no test, but is listed as partly tested`);
         }
     });
     for (const id of tested) {
@@ -91,12 +112,17 @@ export function checkRequirements({
             errors.push(`${id} doesn't exist, but a test names it`);
         }
     }
-    for (const id of new Set(listed)) {
-        const added = bases.some(
-            (base) =>
+    for (const { id, isPartly } of entries) {
+        const added = bases.some((base) => {
+            const before = entriesOf(base.untested).filter(
+                (entry) => entry.id === id
+            );
+            return (
                 definedIds(base.requirements).includes(id) &&
-                !listedIds(base.untested).includes(id)
-        );
+                // From untested to partly tested is progress, the other way isn't
+                !before.some((entry) => isPartly || !entry.isPartly)
+            );
+        });
         if (added) {
             errors.push(`${id} was added to the list of untested requirements`);
         }

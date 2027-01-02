@@ -293,6 +293,45 @@ describe('defects of the old versions', () => {
         const { after } = played('snippets-special', version);
         expect(after(opener(version, 0)).message).toContain('It costs $5');
     });
+
+    it.each(all)(
+        '30: overall feedback replaces @score and @total once (%s)',
+        (version) => {
+            expect(
+                played('score-twice', version).after('check').overallFeedback
+            ).toBe('1 of 2, that is @score/@total');
+        }
+    );
+
+    it.each(all)(
+        '31: an answer of only spaces counts as an answer (%s)',
+        (version) => {
+            const check = played('only-spaces', version).after('check');
+            expect(check.blanks[1]).toMatchObject({
+                value: '   ',
+                mark: 'wrong'
+            });
+            // Only shown if all blanks are filled
+            expect(check.buttons).toContain('Show solution');
+        }
+    );
+
+    it.each(all)(
+        '32: the score bar has no text for screen readers while blanks are empty (%s)',
+        (version) => {
+            const bar = (fixture: string) =>
+                played(fixture, version).after('check').scoreBar;
+            expect(bar('solution-unanswered')).toBe('0/2');
+            expect(bar('only-spaces')).toBe('You got 1 out of 2 points 1/2');
+        }
+    );
+
+    it.each(all)('33: a snippet with a list loses the list (%s)', (version) => {
+        const { after } = played('snippets-nested', version);
+        expect(after(opener(version, 1)).message?.trim()).toBe(
+            '<li>first</li>'
+        );
+    });
 });
 
 describe('defects of NDLA only', () => {
@@ -381,6 +420,16 @@ describe('defects of NDLA only', () => {
             expect(moments[1]?.answered).toHaveLength(3);
             // What is left of "we could" depends on the typing speed
             expect(moments[3]?.blanks[0]?.mark).toBe('wrong');
+        }
+    );
+
+    it.each(ndla)(
+        '34: formatting in a passage is shown as tags (%s)',
+        (version) => {
+            const { after } = played('highlights-formatted', version);
+            expect(after({ open: 0 }).highlighted).toEqual([
+                'very <strong>big</strong> word'
+            ]);
         }
     );
 });

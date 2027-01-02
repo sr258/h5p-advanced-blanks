@@ -1,7 +1,336 @@
 {
     "semantics": [
         {
-            "label": "Text"
+            "label": "Media",
+            "fields": [
+                {
+                    "label": "Type",
+                    "description": "Optional media to display above the question."
+                },
+                {
+                    "label": "Disable image zooming for question image"
+                }
+            ]
+        },
+        {
+            "label": "Content",
+            "fields": [
+                {
+                    "label": "Task description",
+                    "description": "A guide telling the user how to answer this task.",
+                    "default": "Fill in the missing words."
+                },
+                {
+                    "label": "Text with blanks",
+                    "description": "Blanks are marked by three or more underscores."
+                },
+                {
+                    "label": "Blanks",
+                    "entity": "blank",
+                    "field": {
+                        "label": "Blank",
+                        "fields": [
+                            {
+                                "label": "Answer mode",
+                                "options": [
+                                    {
+                                        "label": "As in the whole exercise"
+                                    },
+                                    {
+                                        "label": "Type text"
+                                    },
+                                    {
+                                        "label": "Type a number"
+                                    },
+                                    {
+                                        "label": "Choose one option"
+                                    },
+                                    {
+                                        "label": "Choose several options (not supported yet)"
+                                    }
+                                ]
+                            },
+                            {
+                                "label": "Hint"
+                            },
+                            {
+                                "label": "Position of the highlight that is shown with the hint",
+                                "description": "-1 is the nearest highlight before the blank, -2 the one before it, 1 the first one after the blank."
+                            },
+                            {
+                                "label": "Tolerance for numbers",
+                                "description": "Answers that differ by this much are still correct."
+                            },
+                            {
+                                "label": "Answers",
+                                "entity": "answer",
+                                "field": {
+                                    "label": "Answer",
+                                    "fields": [
+                                        {
+                                            "label": "Answer",
+                                            "description": "A wrong answer without text applies to any other answer."
+                                        },
+                                        {
+                                            "label": "Correct"
+                                        },
+                                        {
+                                            "label": "If the answer is wrong",
+                                            "fields": [
+                                                {
+                                                    "label": "Feedback",
+                                                    "description": "The feedback should help the user find the correct answer and ideally be tailored to the answer the user has entered."
+                                                },
+                                                {
+                                                    "label": "Show a highlight in the text with the feedback"
+                                                },
+                                                {
+                                                    "label": "Position of the highlight",
+                                                    "description": "-1 is the nearest highlight before the blank, -2 the one before it, 1 the first one after the blank."
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                }
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "label": "Snippets",
+            "fields": [
+                {
+                    "label": "Snippet list",
+                    "description": "Snippets are texts that can be reused in feedback and hints by inserting @name.",
+                    "entity": "snippet",
+                    "field": {
+                        "label": "Snippet",
+                        "fields": [
+                            {
+                                "label": "Name",
+                                "description": "Only letters without accents, digits and underscores."
+                            },
+                            {
+                                "label": "Text"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "label": "Overall Feedback",
+            "fields": [
+                {
+                    "label": "Define custom feedback for any score range",
+                    "description": "Click the \"Add range\" button to add as many ranges as you need. Example: 0-20% Bad score, 21-91% Average Score, 91-100% Great Score!",
+                    "entity": "range",
+                    "widgets": [
+                        {
+                            "label": "Default"
+                        }
+                    ],
+                    "field": {
+                        "fields": [
+                            {
+                                "label": "Score Range"
+                            },
+                            {},
+                            {
+                                "label": "Feedback for defined score range",
+                                "placeholder": "Fill in the feedback"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "label": "Behavioural settings",
+            "description": "These options will let you control how the task behaves.",
+            "fields": [
+                {
+                    "label": "Answer mode",
+                    "options": [
+                        {
+                            "label": "Type text"
+                        },
+                        {
+                            "label": "Type a number"
+                        },
+                        {
+                            "label": "Choose one option"
+                        },
+                        {
+                            "label": "Choose several options (not supported yet)"
+                        }
+                    ]
+                },
+                {
+                    "label": "Settings for choosing",
+                    "fields": [
+                        {
+                            "label": "Options to choose from",
+                            "options": [
+                                {
+                                    "label": "The wrong answers of the blank"
+                                },
+                                {
+                                    "label": "The correct answers of all other blanks"
+                                }
+                            ]
+                        },
+                        {
+                            "label": "Random order"
+                        },
+                        {
+                            "label": "Maximum number of options if they come from other blanks",
+                            "description": "Enter 0 to set no limit."
+                        }
+                    ]
+                },
+                {
+                    "label": "Settings for typing",
+                    "fields": [
+                        {
+                            "label": "Spelling mistakes",
+                            "options": [
+                                {
+                                    "label": "Accept the answer as correct"
+                                },
+                                {
+                                    "label": "Warn about the mistake"
+                                },
+                                {
+                                    "label": "Treat them like any other mistake"
+                                }
+                            ]
+                        },
+                        {
+                            "label": "Case sensitive",
+                            "description": "If enabled, capitalization that is different from the solution is considered an error."
+                        }
+                    ]
+                },
+                {
+                    "label": "Automatically check answers after input"
+                },
+                {
+                    "label": "After checking",
+                    "description": "This has no effect if answers are checked automatically.",
+                    "options": [
+                        {
+                            "label": "Learners can correct their answers"
+                        },
+                        {
+                            "label": "Answers are locked until Retry"
+                        }
+                    ]
+                },
+                {
+                    "label": "Only the first answer counts",
+                    "description": "A corrected mistake gives no point."
+                },
+                {
+                    "label": "Enable \"Show solutions\" button"
+                },
+                {
+                    "label": "Require all fields to be answered before the solution can be viewed"
+                },
+                {
+                    "label": "Enable \"Retry\""
+                },
+                {
+                    "label": "Hide \"Retry\" after a full score"
+                },
+                {
+                    "label": "Enable \"Check\" button"
+                },
+                {
+                    "label": "Show confirmation dialog on \"Check\"",
+                    "description": "This has no effect if answers are checked automatically."
+                },
+                {
+                    "label": "Show confirmation dialog on \"Retry\""
+                }
+            ]
+        },
+        {
+            "label": "Text for \"Show solutions\" button",
+            "default": "Show solution"
+        },
+        {
+            "label": "Text for \"Retry\" button",
+            "default": "Retry"
+        },
+        {
+            "label": "Text for \"Check\" button",
+            "default": "Check"
+        },
+        {
+            "label": "Text for \"Not filled out\" message",
+            "default": "Please fill in all blanks to view solution"
+        },
+        {
+            "label": "Tip icon label",
+            "default": "Tip"
+        },
+        {
+            "label": "Spelling mistake warning",
+            "description": "This is the message shown to users when they make a spelling mistake. Insert @mistake to show them what they did wrong.",
+            "default": "Check your spelling: @mistake"
+        },
+        {
+            "label": "Message if there are no blanks",
+            "default": "No blanks were defined for this exercise."
+        },
+        {
+            "label": "Check confirmation dialog",
+            "fields": [
+                {
+                    "label": "Header text",
+                    "default": "Finish?"
+                },
+                {
+                    "label": "Body text",
+                    "default": "Are you sure you wish to finish?"
+                },
+                {
+                    "label": "Cancel button label",
+                    "default": "Cancel"
+                },
+                {
+                    "label": "Confirm button label",
+                    "default": "Finish"
+                }
+            ]
+        },
+        {
+            "label": "Retry confirmation dialog",
+            "fields": [
+                {
+                    "label": "Header text",
+                    "default": "Retry?"
+                },
+                {
+                    "label": "Body text",
+                    "default": "Are you sure you wish to retry?"
+                },
+                {
+                    "label": "Cancel button label",
+                    "default": "Cancel"
+                },
+                {
+                    "label": "Confirm button label",
+                    "default": "Confirm"
+                }
+            ]
+        },
+        {
+            "label": "Textual representation of the score bar for those using a readspeaker",
+            "default": "You got :num out of :total points"
         }
     ]
 }

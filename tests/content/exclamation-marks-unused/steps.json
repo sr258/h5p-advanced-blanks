@@ -1,0 +1,14 @@
+{
+    "shows": "A gap between exclamation marks that is only text, and an entry without an answer",
+    "format": "1.1",
+    "steps": [
+        {
+            "answer": [
+                "went",
+                "did"
+            ]
+        },
+        "check",
+        "solution"
+    ]
+}

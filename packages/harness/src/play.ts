@@ -1,7 +1,7 @@
 /**
  * Plays an exercise the way a learner does and writes down what happens. Works with every old version.
  */
-import type { Locator, Page } from '@playwright/test';
+import type { Locator, Page, Request, Response } from '@playwright/test';
 import type { Step } from './fixtures.ts';
 import { decodeText } from './text.ts';
 import type { Params } from './upgrade.ts';
@@ -29,6 +29,7 @@ export interface Exercise {
     image?: { alt: string; canZoom: boolean };
     /** Names of the files */
     video?: string[];
+    audio?: string[];
 }
 
 /** A step that wasn't possible, so nothing has changed */
@@ -93,17 +94,21 @@ function describe(container: Element): Exercise {
         element.removeAttribute('id');
     }
     const image = container.querySelector('.h5p-question-image img');
-    const video = [
-        ...container.querySelectorAll<HTMLVideoElement | HTMLSourceElement>(
-            '.h5p-question-video video[src], .h5p-question-video source'
-        )
-    ].map(({ src }) => src.split('/').pop() ?? '');
+    const files = (kind: 'video' | 'audio') =>
+        [
+            ...container.querySelectorAll<HTMLMediaElement | HTMLSourceElement>(
+                `.h5p-question-${kind} ${kind}[src], .h5p-question-${kind} source`
+            )
+        ].map(({ src }) => src.split('/').pop() ?? '');
+    const video = files('video');
+    const audio = files('audio');
     return {
         task:
             container.querySelector('.h5p-question-introduction')?.innerHTML ??
             null,
         text: copy.innerHTML,
         ...(video.length > 0 && { video }),
+        ...(audio.length > 0 && { audio }),
         ...(image && {
             image: {
                 alt: image.getAttribute('alt') ?? '',
@@ -226,6 +231,60 @@ function look(
     };
 }
 
+/**
+ * Opens a page of the harness with all its scripts. Chromium drops requests when the network of the computer
+ * changes, for example because a container starts, so it tries again. `ready` waits for more than the page.
+ */
+export async function load(
+    page: Page,
+    url: string,
+    {
+        ready = async () => {},
+        again = () => {}
+    }: { ready?: () => Promise<void>; again?: () => void } = {}
+): Promise<void> {
+    for (let left = 2; ; left--) {
+        const missing: string[] = [];
+        const isScript = (request: Request) =>
+            request.resourceType() === 'script';
+        const onFailed = (request: Request) => {
+            if (isScript(request)) {
+                missing.push(
+                    `${request.url()} (${request.failure()?.errorText})`
+                );
+            }
+        };
+        const onResponse = (response: Response) => {
+            if (response.status() >= 400 && isScript(response.request())) {
+                missing.push(`${response.url()} (${response.status()})`);
+            }
+        };
+        page.on('requestfailed', onFailed);
+        page.on('response', onResponse);
+        try {
+            await page.goto(url);
+            if (missing.length === 0) {
+                await ready();
+            }
+        } catch (error) {
+            if (missing.length === 0 && !/ERR_NETWORK/.test(String(error))) {
+                throw error;
+            }
+            missing.push((error as Error).message);
+        } finally {
+            page.off('requestfailed', onFailed);
+            page.off('response', onResponse);
+        }
+        if (missing.length === 0) {
+            return;
+        }
+        if (left === 0) {
+            throw new Error(`Not loaded: ${missing.join(', ')}`);
+        }
+        again();
+    }
+}
+
 /** Prepares a page before it is opened: the same "random" numbers each time, and a clock we control */
 export async function preparePage(page: Page): Promise<void> {
     // Tall, because H5P's dialogs expect that the whole exercise can be seen
@@ -286,10 +345,17 @@ export class Player {
     }
 
     async open(url: string): Promise<void> {
-        await this.#page.goto(url);
+        await load(this.#page, url, {
+            again: () => this.#errors.splice(0)
+        });
         // Playwright only clicks what stands still, and the (i) button wiggles for seconds
         await this.#page.addStyleTag({
-            content: '* { animation: none !important; }'
+            content: `
+                * { animation: none !important; }
+                /* H5P moves the focus when one of these ends, and they take real time */
+                .h5p-confirmation-dialog-background,
+                .h5p-confirmation-dialog-background * { transition: none !important; }
+            `
         });
         try {
             await settle(this.#page);
@@ -393,11 +459,16 @@ export class Player {
 
     /** Does a step and says whether it was possible */
     async #do(step: Step): Promise<boolean> {
-        const button = (label: string) =>
-            this.#container
+        const button = (name: string) => {
+            const label = decodeText(String(this.#content[name])).trim();
+            // The whole text, because one label can be part of another
+            return this.#container
                 .locator('.h5p-question-buttons button')
-                .filter({ hasText: decodeText(String(this.#content[label])) })
+                .filter({
+                    hasText: new RegExp(`^\\s*${RegExp.escape(label)}\\s*$`)
+                })
                 .first();
+        };
         const dialogButton = (name: 'confirm' | 'cancel') =>
             this.#page
                 .locator(

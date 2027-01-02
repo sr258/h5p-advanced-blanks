@@ -1,0 +1,17 @@
+{
+    "shows": "The solution can be seen after \"Check\" although nothing was answered",
+    "format": "1.1",
+    "steps": [
+        "solution",
+        "check",
+        "solution",
+        "retry",
+        {
+            "answer": [
+                "one"
+            ]
+        },
+        "check",
+        "solution"
+    ]
+}

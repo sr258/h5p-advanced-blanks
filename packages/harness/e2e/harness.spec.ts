@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import type { Page } from '@playwright/test';
 import { readFixture } from '../src/fixtures.ts';
-import { Player, preparePage } from '../src/play.ts';
+import { load, Player, preparePage } from '../src/play.ts';
 import { versions } from '../src/references.ts';
 import { startHarness, type Harness } from '../src/server.ts';
 import { expect, test } from './harness.ts';
@@ -22,9 +22,10 @@ async function stored(page: Page, harness: Harness, id: string) {
 }
 
 async function openEditor(page: Page, harness: Harness, id: string) {
-    await page.goto(`${harness.url}/edit/${id}`);
     const form = page.frameLocator('iframe');
-    await form.locator('.field-name-blanksText').waitFor();
+    await load(page, `${harness.url}/edit/${id}`, {
+        ready: () => form.locator('.field-name-blanksText').waitFor()
+    });
     return form;
 }
 
@@ -62,6 +63,55 @@ test('a dialog in a long exercise can be reached in a normal window', async ({
     await exercise.getByRole('button', { name: 'Check' }).click();
     await exercise.getByRole('button', { name: 'Finish' }).click();
     await expect(exercise.getByRole('button', { name: 'Retry' })).toBeVisible();
+});
+
+test('the recorded focus in a dialog does not depend on the speed of the computer', async ({
+    page,
+    harness
+}) => {
+    await preparePage(page);
+    const fixture = readFixture('check-confirm');
+    const player = new Player(page, fixture.content, fixture);
+    const id = await harness.addFixture(fixture, '1.4.0');
+    await player.open(`${harness.url}/exercise/${id}`);
+    await player.play(['check']);
+    // H5P would move it after 0.1 seconds
+    await page.waitForTimeout(500);
+    const { dialog, focus } = await player.look('check');
+    expect({ dialog, focus }).toEqual({ dialog: 'Finish ?', focus: 'Check' });
+});
+
+test('a script that is not loaded is not taken for a fault of the exercise', async ({
+    page,
+    harness
+}) => {
+    const fixture = readFixture('hints');
+    const id = await harness.addFixture(fixture, '1.5.1');
+    await page.route(/H5P\.Components.*\.js/, (route) => route.abort());
+    await preparePage(page);
+    const player = new Player(page, fixture.content, fixture);
+    await expect(player.open(`${harness.url}/exercise/${id}`)).rejects.toThrow(
+        /Not loaded: .*H5P\.Components/
+    );
+});
+
+test('an exercise is loaded again if the network of the computer changes', async ({
+    page,
+    harness
+}) => {
+    const fixture = readFixture('hints');
+    const id = await harness.addFixture(fixture, '1.5.1');
+    let failures = 0;
+    await page.route(/H5P\.Components.*\.js/, (route) =>
+        failures++ === 0 ? route.abort() : route.continue()
+    );
+    await preparePage(page);
+    const player = new Player(page, fixture.content, fixture);
+    await player.open(`${harness.url}/exercise/${id}`);
+    const start = await player.look('start');
+    expect(start.blanks).toHaveLength(3);
+    expect(start.errors).toBeUndefined();
+    expect(failures).toBe(2);
 });
 
 test('unknown fixtures, versions and actions are refused', async ({
@@ -208,6 +258,45 @@ test('the package of the new version can be installed', async () => {
             'H5P.AdvancedBlanks 2.20',
             'H5PEditor.AdvancedBlanksWysiwyg 2.20'
         ]);
+    } finally {
+        await harness.close();
+    }
+});
+
+test('REQ-EDT-04: a Lumi server keeps every field of our format', async ({
+    page
+}) => {
+    const harness = await startHarness({ versions: [] });
+    try {
+        await harness.install(packed);
+        const { content, folder } = readFixture('all-fields');
+        const library = 'H5P.AdvancedBlanks 2.20';
+        const id = await harness.add(content, library, folder);
+        const read = async () => {
+            const response = await page.request.get(
+                `${harness.url}/h5p/params/${id}`
+            );
+            return response.json();
+        };
+        // What the editor sends when the author presses "Save"
+        const saved = await page.request.post(`${harness.url}/edit/${id}`, {
+            data: {
+                library,
+                params: {
+                    params: {
+                        ...content,
+                        // Proof that the server cleans what it gets
+                        tipLabel: 'Tip<script>alert(1)</script>'
+                    },
+                    metadata: (await read()).params.metadata
+                }
+            }
+        });
+        expect(saved.ok()).toBe(true);
+        expect((await read()).params.params).toEqual({
+            ...content,
+            tipLabel: 'Tip'
+        });
     } finally {
         await harness.close();
     }

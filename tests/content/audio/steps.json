@@ -1,0 +1,13 @@
+{
+    "shows": "An audio above the exercise, which only NDLA's versions can have",
+    "format": "1.4",
+    "steps": [
+        {
+            "answer": [
+                "one",
+                "two"
+            ]
+        },
+        "check"
+    ]
+}

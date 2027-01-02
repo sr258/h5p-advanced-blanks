@@ -1,0 +1,13 @@
+{
+    "shows": "Gaps are left over, one is between exclamation marks, and the last answer has no gap",
+    "format": "1.1",
+    "steps": [
+        {
+            "answer": [
+                "went",
+                "did"
+            ]
+        },
+        "check"
+    ]
+}

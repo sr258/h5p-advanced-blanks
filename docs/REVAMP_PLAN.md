@@ -46,7 +46,7 @@ The split is a proposal; each planning phase can change it.
 | --- | --- | --- | --- | --- |
 | S1 Toolchain | P1.1–P1.8 | ✅ | – | All checks pass locally, and in CI once you have pushed |
 | S2 Harness and references | P0.1–P0.7 | ✅ | S1 | Old versions run in Lumi; defect list confirmed |
-| S3 Reading content | P2.0–P2.3, P2.7 | ⬜ | S2 | Every old shape gives the same model |
+| S3 Reading content | P2.0–P2.3, P2.7 | ✅ | S2 | Every old shape gives the same model |
 | S4 Evaluation and score | P2.4–P2.6 | ⬜ | S3 | Same results as the recordings |
 | S5 Editor spike | P4.1 | ⬜ | S3 | Try a first blank in the Lumi editor |
 | S6 Player basics | P3.1–P3.3 | ⬜ | S4 | Solve an exercise in every mode |
@@ -98,21 +98,22 @@ Record what the existing versions do before anything is replaced.
 
 ## P2 Core (`packages/core`, no DOM)
 
-- ⬜ P2.0 First: fix the findings of round 5 in [S2](sessions/S2-harness.md#review) (missing fixtures and entries, labels that
+- ✅ P2.0 First: fix the findings of round 5 in [S2](sessions/S2-harness.md#review) (missing fixtures and entries, labels that
       contain each other)
-- ⬜ P2.1 Types for the [content format](architecture/content-format.md); settle its open points first
-- ⬜ P2.2 Normaliser for every known input shape
-- ⬜ P2.3 Text parser: blanks, and highlights of any length and distance; `!!` in old content stays as it was
+- ✅ P2.1 Types for the [content format](architecture/content-format.md); settle its open points first
+- ✅ P2.2 Normaliser for every known input shape
+- ✅ P2.3 Text parser: blanks, and highlights of any length and distance; `!!` in old content stays as it was
 - ⬜ P2.4 Evaluation: typing, number, selection
 - ⬜ P2.5 Scoring with the option "Only the first answer counts" (#16); attempt state; save and restore, also of
       state from 1.1
 - ⬜ P2.6 xAPI statements
-- ⬜ P2.7 Snippets
+- ✅ P2.7 Snippets
 
 **Gate:** same results as the P0 recordings, except for a written list of intended changes.
 
 ## P3 Player (`packages/player`)
 
+- ⬜ P3.0 Decide about `h5p-types` (unofficial types, needs `type-fest`) as dev dependency; also for S5
 - ⬜ P3.1 Shell on H5P.Question 1.5, buttons, media, overall feedback; say why the solution isn't available yet
 - ⬜ P3.2 Blank views: text, number, dropdown that can show formulas
 - ⬜ P3.3 Feedback, hint and highlight display, also highlights for hints; mark corrected blanks without a point
@@ -126,6 +127,7 @@ Record what the existing versions do before anything is replaced.
 ## P4 Editor (`packages/editor`)
 
 - ⬜ P4.1 **Spike:** chip, popover, save and reload in the Lumi editor, standalone and inside a container.
+      Passages must survive, also the empty `<mark></mark>` between two. H5P's own text editor wasn't tested with them.
       If it fails, stop and reopen [ADR 0005](decisions/0005-prosemirror-editor.md)
 - ⬜ P4.2 Text formatting equal to the current field
 - ⬜ P4.3 Blank chips: insert, convert selection, move, copy, delete, undo
@@ -176,7 +178,7 @@ All lineages use the machine name `H5P.AdvancedBlanks`. None is in the public Hu
 
 ### Defects of the old versions
 
-Confirmed in S2. Each has a test in `packages/harness/test/defects.test.ts`; 1 and 6 are in
+Confirmed in S2 and S3. Each has a test in `packages/harness/test/defects.test.ts`; 1 and 6 are in
 `packages/harness/e2e/harness.spec.ts`. The fixtures are in `tests/content`.
 
 | No. | Defect | In | Fixture |
@@ -210,6 +212,11 @@ Confirmed in S2. Each has a test in `packages/harness/test/defects.test.ts`; 1 a
 | 27 | With accepted typos, a wrong answer close to the right one is marked as wrong, but gives the point | all | `typos-accept` |
 | 28 | **A snippet that isn't a paragraph stops the whole exercise.** The editor stores a snippet of one sentence like that | all | `snippets-plain` |
 | 29 | `$$` and `$&` in a snippet are replaced by something else | all | `snippets-special` |
+| 30 | `@score` and `@total` are replaced only once in the overall feedback | all | `score-twice` |
+| 31 | An answer of only spaces counts as an answer, so the solution can be seen | all | `only-spaces` |
+| 32 | The score bar has no text for screen readers if blanks were empty at the check | all | `solution-unanswered` |
+| 33 | A snippet that is one list loses the list around its items | all | `snippets-nested` |
+| 34 | Formatting inside of a highlighted passage is shown as tags, such as `<strong>` | 1.4, 1.5 | `highlights-formatted` |
 
 ### Risks
 

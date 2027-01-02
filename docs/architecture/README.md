@@ -1,6 +1,6 @@
 # Architecture overview
 
-Status: target picture. The packages in `packages/` are placeholders.
+Status: target picture. `core` reads content. `player` and `editor` are placeholders.
 
 ```mermaid
 flowchart LR
@@ -24,8 +24,9 @@ flowchart LR
 
 ## Data flow
 
-1. Stored content goes through the normaliser in `core` and becomes one typed model.
-2. `core` parses the text and links blanks and highlights.
+1. Stored content of any version goes through `readContent` in `core` and becomes one typed model, the `Exercise`. It
+   also lists problems of the content.
+2. The text in it is HTML in parts, with the numbers of the blanks between them and marks around the highlights.
 3. The view sends input to `core` and draws the returned state. It makes no decisions about correctness.
 4. Reading functions such as `getScore` only read.
 

@@ -1,0 +1,78 @@
+{
+    "media": {
+        "disableImageZooming": false
+    },
+    "content": {
+        "task": "<p>Fill in the missing words.</p>\n",
+        "blanksText": "<p>He _____ here.</p>\n",
+        "blanksList": [
+            [
+                {
+                    "text": "am/be",
+                    "isCorrect": false,
+                    "optionsIncorrect": {
+                        "incorrectAnswerFeedback": "No.",
+                        "showHighlight": false,
+                        "highlight": "-1"
+                    }
+                },
+                {
+                    "text": "is",
+                    "isCorrect": true,
+                    "optionsIncorrect": {}
+                },
+                {
+                    "text": "are",
+                    "isCorrect": false,
+                    "optionsIncorrect": {
+                        "incorrectAnswerFeedback": "No.",
+                        "showHighlight": false,
+                        "highlight": "-1"
+                    }
+                }
+            ]
+        ]
+    },
+    "overallFeedback": [
+        {
+            "from": 0,
+            "to": 100,
+            "feedback": "Feedback"
+        }
+    ],
+    "behaviour": {
+        "mode": "selection",
+        "selectAlternatives": "alternatives",
+        "randomAnswers": false,
+        "selectAlternativeRestriction": 5,
+        "spellingErrorBehaviour": "mistake",
+        "caseSensitive": false,
+        "autoCheck": false,
+        "enableSolutionsButton": true,
+        "showSolutionsRequiresInput": true,
+        "enableRetry": true,
+        "enableCheckButton": true,
+        "confirmCheckDialog": false,
+        "confirmRetryDialog": false
+    },
+    "showSolutions": "Show solution",
+    "tryAgain": "Retry",
+    "checkAnswer": "Check",
+    "notFilledOut": "Please fill in all blanks to view solution",
+    "tipLabel": "Tip",
+    "spellingMistakeWarning": "You've made a spelling mistake: @mistake",
+    "confirmCheck": {
+        "header": "Finish ?",
+        "body": "Are you sure you wish to finish ?",
+        "cancelLabel": "Cancel",
+        "confirmLabel": "Finish"
+    },
+    "confirmRetry": {
+        "header": "Retry ?",
+        "body": "Are you sure you wish to retry ?",
+        "cancelLabel": "Cancel",
+        "confirmLabel": "Confirm"
+    },
+    "scoreBarLabel": "You got :num out of :total points",
+    "noBlanks": "No blanks were defined for this exercise."
+}

@@ -1,0 +1,22 @@
+{
+    "shows": "Labels of buttons that are part of other labels",
+    "format": "1.1",
+    "steps": [
+        {
+            "answer": [
+                "one",
+                "x"
+            ]
+        },
+        "check",
+        "retry",
+        {
+            "answer": [
+                "one",
+                "x"
+            ]
+        },
+        "check",
+        "solution"
+    ]
+}
